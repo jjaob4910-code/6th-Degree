@@ -25,6 +25,20 @@ def main():
     bios = load("bios.json") if (OUT / "bios.json").exists() else {}
     images = load("images.json") if (OUT / "images.json").exists() else {}
 
+    # Photo check: the file must exist, be a real image, and come from the exact Commons
+    # file Wikidata lists as this person's portrait (P18). Anything else is dropped.
+    from urllib.parse import unquote
+    bad_images = []
+    for pid, im in list(images.items()):
+        path = OUT / "images" / im.get("file", "")
+        want = (raw.get(pid, {}).get("imageFile") or "").replace(" ", "_")
+        got = unquote(im.get("sourceUrl", "").rsplit("File:", 1)[-1]).replace(" ", "_")
+        head = path.read_bytes()[:12] if path.is_file() else b""
+        is_image = head[:3] == b"\xff\xd8\xff" or head[:8] == b"\x89PNG\r\n\x1a\n" or head[:4] in (b"GIF8", b"RIFF")
+        if not (is_image and want and want == got):
+            bad_images.append(raw.get(pid, {}).get("name", pid))
+            del images[pid]
+
     alive = {pid for pid in raw if pid in bios}
     while True:
         links = [l for l in links if l["a"] in alive and l["b"] in alive]
@@ -63,7 +77,9 @@ def main():
         print(f"links/person:    min {degs[0]}  median {statistics.median(degs)}  max {degs[-1]}")
     print(f"components:      {len(comps)} before trimming, kept largest")
     cov = 100 * sum(1 for p in people if "image" in p) / max(1, len(people))
-    print(f"image coverage:  {cov:.1f}%")
+    print(f"image coverage:  {cov:.1f}%  (dropped {len(bad_images)} photos that failed the match check)")
+    if bad_images:
+        print("  dropped:", ", ".join(bad_images[:15]))
     print("top 20 hubs:")
     names = {p["id"]: p["name"] for p in people}
     for pid in sorted(keep, key=lambda i: -len(adj[i]))[:20]:
