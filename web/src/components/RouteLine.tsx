@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Image } from "../../../shared/game";
 import { hueFor } from "./look";
 import { Portrait } from "./Portrait";
@@ -20,9 +20,21 @@ export function RouteLine({ nodes, target, reached }: { nodes: Node[]; target: N
   });
   const box = useRef<HTMLElement>(null);
   // When the route is wider than the screen, keep the newest steps in view.
-  useEffect(() => { const el = box.current; if (el) el.scrollLeft = el.scrollWidth; }, [n]);
+  const [edges, setEdges] = useState({ left: false, right: false });
+  const measure = () => {
+    const el = box.current;
+    if (el) setEdges({ left: el.scrollLeft > 4, right: el.scrollLeft + el.clientWidth < el.scrollWidth - 4 });
+  };
+  useEffect(() => {
+    const el = box.current;
+    if (el) el.scrollLeft = el.scrollWidth;
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [n]);
   return (
-    <section className="route" aria-label="Your route" ref={box}>
+    <div className={`route-wrap${edges.left ? " more-left" : ""}${edges.right ? " more-right" : ""}`}>
+    <section className="route" aria-label="Your route" ref={box} onScroll={measure}>
       <div className="route-track" style={{ minWidth: `${n * 76}px` }}>
       <svg className="route-svg" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true">
         {segs.map((s, i) => (
@@ -41,5 +53,6 @@ export function RouteLine({ nodes, target, reached }: { nodes: Node[]; target: N
       </ol>
       </div>
     </section>
+    </div>
   );
 }

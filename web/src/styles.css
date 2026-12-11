@@ -76,7 +76,12 @@ button { font: inherit; color: inherit; }
 }
 
 /* Route line */
-.route { position: relative; margin: 6px 0 18px; padding: 6px 0; border-block: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; scroll-behavior: smooth; }
+.route-wrap { position: relative; margin: 6px 0 18px; border-block: 1px solid var(--line); }
+.route-wrap::before, .route-wrap::after { content: ""; position: absolute; top: 0; bottom: 0; width: 56px; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .2s; }
+.route-wrap::before { left: 0; background: linear-gradient(to right, var(--paper), transparent); }
+.route-wrap::after { right: 0; background: linear-gradient(to left, var(--paper), transparent); }
+.route-wrap.more-left::before, .route-wrap.more-right::after { opacity: 1; }
+.route { position: relative; padding: 6px 0; overflow-x: auto; scrollbar-width: none; scroll-behavior: smooth; }
 .route::-webkit-scrollbar { display: none; }
 .route-track { position: relative; }
 .route-svg { position: absolute; left: 0; right: 0; top: 0; width: 100%; height: 120px; pointer-events: none; }
