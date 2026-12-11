@@ -11,6 +11,14 @@ export function TargetHero({ target, steps, done }: { target: Person; steps: num
         <p className="cap">Find this person</p>
         <h1 className="hero-name">{target.name}</h1>
         <p className="hero-known">{target.knownFor}</p>
+        {target.bio && (
+          <p className="hero-bio">
+            {target.bio}
+            {target.bioSource === "wikipedia" && (
+              <span className="hero-bio-src"> From <a href={`https://en.wikipedia.org/wiki/${encodeURIComponent((target.wikiTitle ?? target.name).replace(/ /g, "_"))}`} target="_blank" rel="noreferrer">Wikipedia</a>, CC BY-SA</span>
+            )}
+          </p>
+        )}
         <dl className="hero-facts">
           <div><dt>Lived</dt><dd>{lifespan(target)}</dd></div>
           {origins(target) && <div><dt>From</dt><dd>{origins(target)}</dd></div>}

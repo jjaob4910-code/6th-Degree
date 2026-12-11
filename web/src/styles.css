@@ -58,6 +58,9 @@ button { font: inherit; color: inherit; }
 .hero-photo { aspect-ratio: 4 / 3.4; max-height: 52vh; width: 100%; }
 .hero-name { font-size: clamp(38px, 7vw, 76px); line-height: 1; letter-spacing: -.035em; font-weight: 600; margin: 6px 0 8px; text-wrap: balance; }
 .hero-known { font-size: 18px; margin: 0 0 14px; max-width: 46ch; }
+.hero-bio { font-size: 15px; line-height: 1.5; margin: 0 0 16px; max-width: 60ch; color: var(--ink, inherit); }
+.hero-bio-src { font: 500 11px/1 var(--mono); text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.hero-bio-src a { color: inherit; }
 .hero-facts { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; margin: 0 0 18px; border-top: 1px solid var(--line); padding-top: 12px; }
 .hero-facts div { display: contents; }
 .hero-facts dt { font: 500 12px/1.9 var(--mono); text-transform: uppercase; color: var(--muted); }
