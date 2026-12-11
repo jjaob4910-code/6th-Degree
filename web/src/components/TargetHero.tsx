@@ -1,9 +1,11 @@
+import { useState } from "react";
 import { MAX_STEPS, type Person } from "../../../shared/game";
 import { origins } from "./format";
 import { lifespan } from "./look";
 import { Portrait } from "./Portrait";
 
 export function TargetHero({ target, steps, done }: { target: Person; steps: number; done: boolean }) {
+  const [bioOpen, setBioOpen] = useState(false);
   return (
     <section className="hero" aria-label="Today's target">
       <Portrait id={target.id} name={target.name} image={target.image} className="hero-photo" credit />
@@ -12,7 +14,12 @@ export function TargetHero({ target, steps, done }: { target: Person; steps: num
         <h1 className="hero-name">{target.name}</h1>
         <p className="hero-known">{target.knownFor}</p>
         {target.bio && (
-          <p className="hero-bio">
+          <button type="button" className="link-btn bio-toggle" aria-expanded={bioOpen} onClick={() => setBioOpen((o) => !o)}>
+            {bioOpen ? "Less about them" : "More about them"}
+          </button>
+        )}
+        {target.bio && (
+          <p className={`hero-bio${bioOpen ? " open" : ""}`}>
             {target.bio}
             {target.bioSource === "wikipedia" && (
               <span className="hero-bio-src"> From <a href={`https://en.wikipedia.org/wiki/${encodeURIComponent((target.wikiTitle ?? target.name).replace(/ /g, "_"))}`} target="_blank" rel="noreferrer">Wikipedia</a>, CC BY-SA</span>

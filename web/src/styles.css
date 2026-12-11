@@ -123,7 +123,7 @@ button { font: inherit; color: inherit; }
 .front-reason { font: 500 11.5px/1.3 var(--mono); text-transform: uppercase; color: var(--muted); }
 .front-name { font-weight: 600; font-size: 16px; line-height: 1.2; }
 .back { position: absolute; inset: 0; transform: rotateY(180deg); background: var(--card); border: 1.5px solid var(--ink); padding: 12px; display: flex; flex-direction: column; gap: 5px; overflow: auto; }
-.back-close { border: 0; background: none; padding: 0; text-align: left; cursor: pointer; min-height: 28px; }
+.back-close { border: 0; background: none; padding: 0; text-align: left; cursor: pointer; min-height: 44px; }
 .back-name { margin: 0; font-size: clamp(16px, 4.4vw, 20px); line-height: 1.1; letter-spacing: -.02em; }
 .back-known { margin: 0; font-size: 13.5px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .back-meta { margin: 0; font: 12px/1.35 var(--mono); color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
@@ -175,3 +175,23 @@ button { font: inherit; color: inherit; }
   .flip-inner { transition: none; }
   .flip, .seg { animation: none; }
 }
+
+/* Phones: compact target strip so the choices sit near the top */
+@media (max-width: 759px) {
+  .hero { grid-template-columns: 104px minmax(0, 1fr); gap: 14px; align-items: start; padding-bottom: 12px; }
+  .hero-photo { aspect-ratio: 4 / 5; max-height: none; width: 104px; }
+  .hero-name { font-size: clamp(26px, 7.5vw, 36px); margin: 2px 0 4px; }
+  .hero-known { font-size: 14px; margin: 0; }
+  .hero-facts { font-size: 13px; gap: 0 10px; margin: 6px 0 8px; padding-top: 6px; }
+  .hero-facts dt { font-size: 10px; }
+  .bio-toggle { min-height: 44px; }
+  .hero-bio { font-size: 14px; margin: 0 0 8px; }
+  .hero-bio:not(.open) { display: none; }
+  .moves { gap: 6px; }
+  .moves li { width: 14px; height: 14px; }
+  .moves-left { font-size: 13px; }
+  .credit-btn { width: 30px; height: 30px; right: 4px; bottom: 4px; }
+  .credit-btn::before { inset: -7px; }
+  .route-nodes li { min-height: 104px; }
+}
+@media (min-width: 760px) { .bio-toggle { display: none; } }

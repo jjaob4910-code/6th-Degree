@@ -88,9 +88,13 @@ export default function App() {
     setGame(next);
     if (practice == null) saveGame(next);
     setFlipped(null);
-    window.scrollTo({ top: 0 });
     const last = next.stack[next.stack.length - 1];
-    if (today && (last === today.target.id || next.path.length - 1 >= MAX_STEPS)) finish(today, next);
+    const ending = !!today && (last === today.target.id || next.path.length - 1 >= MAX_STEPS);
+    // On phones, keep the route and the next choices in view instead of jumping back to the target.
+    const route = document.querySelector(".here") ?? document.querySelector(".route");
+    if (!ending && route && window.matchMedia("(max-width: 759px)").matches) route.scrollIntoView({ block: "start" });
+    else window.scrollTo({ top: 0 });
+    if (ending && today) finish(today, next);
   }
   const pick = (id: string) => game && !done && move({ ...game, path: [...game.path, id], stack: [...game.stack, id] });
   const back = () => {
