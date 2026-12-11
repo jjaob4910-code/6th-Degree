@@ -13,7 +13,10 @@ def allowed(lic):
     l = lic.lower().strip()
     return (l.startswith("public domain") or l in ("pd", "cc0", "cc-zero") or l.startswith("cc0")
             or l.startswith("pd-") or re.match(r"cc[ -]by(-sa)?[ -]\d", l) is not None
-            or l in ("cc by", "cc by-sa"))
+            or l in ("cc by", "cc by-sa")
+            # Attribution-only and public-domain-style licences (credited the same way).
+            or l in ("attribution", "godl-india", "no restrictions", "copyrighted free use")
+            or l.startswith(("ogl", "kogl type 1", "pdm")))
 
 
 def plain(html):

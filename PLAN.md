@@ -108,7 +108,7 @@ Pull humans (`P31 = Q5`) with a date of birth (`P569`), ranked by `wikibase:site
 
 ### 03 Images (Commons API, https://commons.wikimedia.org/w/api.php)
 For each P18 file: `action=query&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=400`.
-- Keep a file only if `LicenseShortName` is Public domain, CC0, CC BY *or CC BY-SA*. Otherwise use no image.
+- Keep a file only if `LicenseShortName` is Public domain (or a public-domain-style label: No restrictions, Copyrighted free use, PDM), CC0, CC BY, CC BY-SA, or an attribution-only licence (Commons "Attribution", UK OGL, GODL-India, KOGL Type 1). Copyleft licences such as GFDL and FAL are excluded. Otherwise use no image.
 - Download the 400px thumbnail to `out/images/<QID>.jpg`. Store author, licence and the file page URL.
 - Players see a generated illustrated placeholder (initials on a colour) when there's no image.
 
