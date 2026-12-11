@@ -13,7 +13,8 @@ from lib.wiki import load, save
 DAYS = int(os.environ.get("DAYS", "365"))
 START = dt.date.fromisoformat(os.environ.get("START_DATE", dt.date.today().isoformat()))
 FAMOUS = int(os.environ.get("FAMOUS", "700"))
-GAP_DAYS = 60
+GAP_DAYS = int(os.environ.get("GAP_DAYS", "60"))
+MIN_LEN = int(os.environ.get("MIN_LEN", "3"))
 # Monday .. Sunday target difficulty
 TARGET = [3.6, 4.0, 4.4, 4.8, 5.2, 5.8, 6.2]
 
@@ -33,7 +34,7 @@ def main():
             if t <= s:
                 continue
             d = dist.get(t)
-            if d is None or not 3 <= d <= 6 or count[t] < 2:
+            if d is None or not MIN_LEN <= d <= 6 or count[t] < 2:
                 continue
             obscurity = 1 - ((fame[s] + fame[t]) / 2 - fmin) / max(1, fmax - fmin)
             diff = d + 1.5 * obscurity + 1.0 / count[t] * 2

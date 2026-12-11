@@ -19,7 +19,7 @@ export function localDateISO(d = new Date()) {
 }
 
 export const imageUrl = (file: string) =>
-  `${import.meta.env.VITE_IMAGE_BASE ?? (USE_API ? "/img/" : "/data/images/")}${file}`;
+  `${import.meta.env.VITE_IMAGE_BASE ?? (USE_API ? "/img/" : `${import.meta.env.BASE_URL}data/images/`)}${file}`;
 
 const USE_API = import.meta.env.VITE_DATA === "api";
 
@@ -30,7 +30,7 @@ class LocalSource implements DataSource {
   private load() {
     this.loaded ??= (async () => {
       const [people, links, puzzles] = await Promise.all(
-        ["people", "links", "puzzles"].map((n) => fetch(`/data/${n}.json`).then((r) => {
+        ["people", "links", "puzzles"].map((n) => fetch(`${import.meta.env.BASE_URL}data/${n}.json`).then((r) => {
           if (!r.ok) throw new Error(`Could not load ${n}`);
           return r.json();
         })),

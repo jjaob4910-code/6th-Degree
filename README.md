@@ -15,6 +15,7 @@ A free daily web game: link today's start person to today's target person throug
 cd pipeline
 pip install -r requirements.txt
 export SIXTH_DEGREE_CONTACT="you@example.com"   # sent in the User-Agent, as Wikimedia asks
+export PYTHONUNBUFFERED=1   # so progress shows when logging to a file
 python 01_people.py      # POOL=2500 by default
 python 02_links.py       # set ANTHROPIC_API_KEY for LLM reason labels; otherwise keyword rules
 python 03_images.py

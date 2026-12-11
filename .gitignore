@@ -6,3 +6,6 @@ pipeline/out/images/
 __pycache__/
 *.pyc
 .env
+pipeline/out/*
+!pipeline/out/labels_review.csv
+web/public/data/

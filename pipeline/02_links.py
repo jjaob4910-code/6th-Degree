@@ -5,6 +5,7 @@
 Output: out/links_raw.json, out/labels_review.csv
 """
 import csv
+import os
 import importlib
 import re
 
@@ -123,14 +124,16 @@ def main():
     new = [k for k in mutual if k not in links]
     by_id = {p["id"]: p for p in people}
     texts = {}
+    intros = load("bios.json") if os.environ.get("LABEL_FROM_INTRO") else None
     review = []
     for i, (a, b) in enumerate(sorted(new)):
         if i % 500 == 0:
             print(f"  labelling {i}/{len(new)}")
         pa, pb = by_id[a], by_id[b]
-        for t in (pa["title"], pb["title"]):
+        for t, pid in ((pa["title"], a), (pb["title"], b)):
             if t not in texts:
-                texts[t] = extract(t)
+                # LABEL_FROM_INTRO=1 uses the bios from step 04 (far fewer API calls)
+                texts[t] = intros.get(pid, "") if intros is not None else extract(t)
         sab = sentence_about(texts[pa["title"]], pb)
         sba = sentence_about(texts[pb["title"]], pa)
         rab, rba = labels.label(pa["name"], pb["name"], sab), labels.label(pb["name"], pa["name"], sba)
