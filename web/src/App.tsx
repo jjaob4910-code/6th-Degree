@@ -27,6 +27,8 @@ export default function App() {
   const names = useRef(new Map<string, string>());
   const info = useRef(new Map<string, Node>());
   const [flipped, setFlipped] = useState<string | null>(null);
+  // Test mode: play random puzzles back to back. Not counted in streak or history.
+  const [practice, setPractice] = useState<number | null>(null);
   const views = useRef(new Map<string, PersonView>());
 
   useEffect(() => {
@@ -37,17 +39,18 @@ export default function App() {
 
   const load = useCallback(() => {
     setError(null);
-    source.today().then((t) => {
+    setResult(null); setView(null); setReviewing(false); setFlipped(null); views.current.clear();
+    source.today(practice ?? undefined).then((t) => {
       setToday(t);
       names.current.set(t.start.id, t.start.name).set(t.target.id, t.target.name);
       info.current.set(t.start.id, t.start).set(t.target.id, t.target);
-      const saved = loadGame(t.date);
+      const saved = practice != null ? null : loadGame(t.date);
       const g = saved ?? { date: t.date, path: [t.start.id], stack: [t.start.id], startedAt: Date.now() };
       setGame(g);
       if (saved?.finished) finish(t, g);
     }).catch((e) => setError(e.message));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [practice]);
   useEffect(load, [load]);
 
   const current = game?.stack[game.stack.length - 1];
@@ -69,19 +72,19 @@ export default function App() {
 
   function finish(t: Today, g: SavedGame) {
     const fin = { ...g, finished: true };
-    saveGame(fin);
+    if (practice == null) saveGame(fin);
     source.finish({ date: t.date, playerId: playerId(), path: g.path, seconds: Math.round((Date.now() - g.startedAt) / 1000) })
       .then((r) => {
         r.shortestRoute.forEach((id) => names.current.set(id, r.routeNames[id]));
         setResult(r);
-        addHistory({ date: t.date, number: t.number, solved: r.solved, steps: r.steps, shortest: r.shortest });
+        if (practice == null) addHistory({ date: t.date, number: t.number, solved: r.solved, steps: r.steps, shortest: r.shortest });
       })
       .catch((e) => setError(e.message));
   }
 
   function move(next: SavedGame) {
     setGame(next);
-    saveGame(next);
+    if (practice == null) saveGame(next);
     setFlipped(null);
     window.scrollTo({ top: 0 });
     const last = next.stack[next.stack.length - 1];
@@ -121,7 +124,7 @@ export default function App() {
     <div className="app">
       <header className="top">
         <a className="brand" href="#" aria-label="The Sixth Degree home"><Logo /><span>The Sixth Degree</span></a>
-        {today && <span className="cap issue">No. {today.number}</span>}
+        {today && <span className="cap issue">{practice != null ? "Test mode" : `No. ${today.number}`}</span>}
         <div className="top-actions">
           <button className="icon-btn" aria-label="How to play" onClick={() => setDialog("help")}><HelpIcon /></button>
           <button className="icon-btn" aria-label="Your record" onClick={() => setDialog("stats")}><ChartIcon /></button>
@@ -142,7 +145,8 @@ export default function App() {
             <RouteLine nodes={routeNodes} target={{ id: today.target.id, name: today.target.name, image: today.target.image }}
               reached={current === today.target.id} />
             {done && !reviewing ? (
-              result ? <EndScreen number={today.number} result={result} onReview={() => setReviewing(true)} /> : <p className="loading">Checking your route...</p>
+              result ? <EndScreen number={today.number} result={result} onReview={() => setReviewing(true)}
+                onAnother={() => { setPractice((p) => { let n; do { n = Math.floor(Math.random() * 1e6); } while (n === p); return n; }); window.scrollTo({ top: 0 }); }} practice={practice != null} /> : <p className="loading">Checking your route...</p>
             ) : done ? (
               <section className="end">
                 <h2 className="cap">Every move you made</h2>

@@ -1,4 +1,5 @@
 """Step 03: fetch freely licensed Commons photos (400px) with author and licence."""
+import os
 import re
 from html import unescape
 
@@ -21,6 +22,9 @@ def plain(html):
 
 def main():
     people = load("people_raw.json")
+    if os.environ.get("ONLY_FINAL") and (OUT / "people.json").exists():
+        keep = {p["id"] for p in load("people.json")}
+        people = [p for p in people if p["id"] in keep]
     files = {p["imageFile"]: p["id"] for p in people if p.get("imageFile")}
     images = {}
     for chunk in batches(list(files), 50):

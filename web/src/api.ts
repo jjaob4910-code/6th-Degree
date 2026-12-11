@@ -8,7 +8,8 @@ export type Today = { date: string; number: number; start: Person; target: Perso
 export type PersonView = { person: Person; cards: Card[] };
 
 export interface DataSource {
-  today(): Promise<Today>;
+  /** practice: index of a puzzle to play in test mode instead of today's. */
+  today(practice?: number): Promise<Today>;
   person(id: string, date: string): Promise<PersonView>;
   finish(body: { date: string; playerId: string; path: string[]; seconds: number }): Promise<FinishResult>;
 }
@@ -56,10 +57,10 @@ class LocalSource implements DataSource {
     return d;
   }
 
-  async today() {
+  async today(practice?: number) {
     const { people, puzzles } = await this.load();
-    const date = localDateISO();
-    const p = this.puzzleFor(puzzles, date);
+    const p = practice != null ? puzzles[practice % puzzles.length] : this.puzzleFor(puzzles, localDateISO());
+    const date = p.date;
     return { date, number: p.number, start: people.get(p.start)!, target: people.get(p.target)! };
   }
 
@@ -98,7 +99,7 @@ class ApiSource implements DataSource {
     }
     return r.json();
   }
-  today() { return this.call<Today>(`/api/today?date=${localDateISO()}`); }
+  today() { return this.call<Today>(`/api/today?date=${localDateISO()}`); } // test mode is local-only
   person(id: string, date: string) {
     return this.call<PersonView>(`/api/person/${encodeURIComponent(id)}?date=${date}`);
   }

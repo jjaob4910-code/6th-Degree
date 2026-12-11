@@ -16,7 +16,9 @@ function useCountdown() {
   return t;
 }
 
-export function EndScreen({ number, result, onReview }: { number: number; result: FinishResult; onReview?: () => void }) {
+export function EndScreen({ number, result, onReview, onAnother, practice }: {
+  number: number; result: FinishResult; onReview?: () => void; onAnother?: () => void; practice?: boolean;
+}) {
   const countdown = useCountdown();
   const [copied, setCopied] = useState(false);
   const text = shareText(number, result.solved, result.steps, result.shortest);
@@ -47,8 +49,11 @@ export function EndScreen({ number, result, onReview }: { number: number; result
       <div className="end-actions">
         <button className="btn primary" onClick={share}><ShareIcon size={18} /> {copied ? "Copied" : "Share result"}</button>
         {onReview && <button className="btn" onClick={onReview}>See my route</button>}
+        {onAnother && <button className="btn" onClick={onAnother}>Play another puzzle</button>}
       </div>
-      <p className="countdown">Next puzzle in <time>{countdown}</time></p>
+      {practice
+        ? <p className="countdown">Test mode: this game is not counted in your streak.</p>
+        : <p className="countdown">Next puzzle in <time>{countdown}</time></p>}
     </section>
   );
 }
