@@ -44,7 +44,9 @@ export default function App() {
       setToday(t);
       names.current.set(t.start.id, t.start.name).set(t.target.id, t.target.name);
       info.current.set(t.start.id, t.start).set(t.target.id, t.target);
-      const saved = practice != null ? null : loadGame(t.date);
+      const prev = practice != null ? null : loadGame(t.date);
+      // A save from an older data build can name a different start: start fresh then.
+      const saved = prev?.path[0] === t.start.id && prev.stack[0] === t.start.id ? prev : null;
       const g = saved ?? { date: t.date, path: [t.start.id], stack: [t.start.id], startedAt: Date.now() };
       setGame(g);
       if (saved?.finished) finish(t, g);
