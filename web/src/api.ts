@@ -1,6 +1,6 @@
 // Data source. Phase 2 reads the pipeline JSON in the browser; Phase 3 calls the Worker API.
 import {
-  buildGraph, checkPath, distancesFrom, shortestRoute, visibleNeighbours,
+  buildGraph, checkPath, toCard, distancesFrom, shortestRoute, visibleNeighbours,
   type Card, type FinishResult, type Graph, type Link, type Person, type Puzzle,
 } from "../../shared/game";
 
@@ -70,7 +70,7 @@ class LocalSource implements DataSource {
     if (!person) throw new Error("Unknown person");
     const cards = visibleNeighbours(g, id, date, this.distFor(g, pz.target)).map((n) => {
       const p = people.get(n.id)!;
-      return { id: p.id, name: p.name, knownFor: p.knownFor, image: p.image, reason: n.reason };
+      return toCard(p, n.reason);
     });
     return { person, cards };
   }

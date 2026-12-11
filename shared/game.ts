@@ -39,7 +39,15 @@ export type Puzzle = {
   difficulty: number;
 };
 
-export type Card = { id: string; name: string; knownFor: string; image?: Image; reason: string };
+export type Card = {
+  id: string; name: string; knownFor: string; image?: Image; reason: string;
+  born: string; died?: string; birthplace?: string; country?: string;
+};
+
+export const toCard = (p: Person, reason: string): Card => ({
+  id: p.id, name: p.name, knownFor: p.knownFor, image: p.image, reason,
+  born: p.born, died: p.died, birthplace: p.birthplace, country: p.country,
+});
 
 export type Stats = { players: number; solvedPct: number; avgSteps: number | null };
 

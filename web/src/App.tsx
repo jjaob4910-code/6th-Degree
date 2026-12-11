@@ -1,15 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { MAX_STEPS, type Card, type FinishResult } from "../../shared/game";
 import { source, type PersonView, type Today } from "./api";
-import { Cards } from "./components/Cards";
+import { FlipCard } from "./components/FlipCard";
+import { HereStrip } from "./components/HereStrip";
+import { RouteLine, type Node } from "./components/RouteLine";
+import { TargetHero } from "./components/TargetHero";
 import { Credits } from "./components/Credits";
 import { EndScreen } from "./components/EndScreen";
 import { HowToPlay } from "./components/HowToPlay";
-import { PersonPanel } from "./components/PersonPanel";
 import { StatsDialog } from "./components/StatsDialog";
-import { TargetBar } from "./components/TargetBar";
-import { Trail } from "./components/Trail";
-import { BackIcon, ChartIcon, HelpIcon, Logo, SearchIcon } from "./icons";
+import { BackIcon, ChartIcon, HelpIcon, Logo } from "./icons";
 import { addHistory, loadGame, markHelpSeen, playerId, saveGame, seenHelp, type SavedGame } from "./storage";
 
 type Dialogs = "help" | "stats" | null;
@@ -25,6 +25,8 @@ export default function App() {
   const [busy, setBusy] = useState(false);
   const [dialog, setDialog] = useState<Dialogs>(seenHelp() ? null : "help");
   const names = useRef(new Map<string, string>());
+  const info = useRef(new Map<string, Node>());
+  const [flipped, setFlipped] = useState<string | null>(null);
   const views = useRef(new Map<string, PersonView>());
 
   useEffect(() => {
@@ -38,6 +40,7 @@ export default function App() {
     source.today().then((t) => {
       setToday(t);
       names.current.set(t.start.id, t.start.name).set(t.target.id, t.target.name);
+      info.current.set(t.start.id, t.start).set(t.target.id, t.target);
       const saved = loadGame(t.date);
       const g = saved ?? { date: t.date, path: [t.start.id], stack: [t.start.id], startedAt: Date.now() };
       setGame(g);
@@ -58,7 +61,8 @@ export default function App() {
     setBusy(true);
     source.person(current, today.date).then((v) => {
       views.current.set(current, v);
-      v.cards.forEach((c: Card) => names.current.set(c.id, c.name));
+      v.cards.forEach((c: Card) => { names.current.set(c.id, c.name); if (!info.current.has(c.id)) info.current.set(c.id, c); });
+      info.current.set(v.person.id, v.person);
       setView(v);
     }).catch((e) => setError(e.message)).finally(() => setBusy(false));
   }, [today, current, done]);
@@ -78,6 +82,7 @@ export default function App() {
   function move(next: SavedGame) {
     setGame(next);
     saveGame(next);
+    setFlipped(null);
     window.scrollTo({ top: 0 });
     const last = next.stack[next.stack.length - 1];
     if (today && (last === today.target.id || next.path.length - 1 >= MAX_STEPS)) finish(today, next);
@@ -93,7 +98,8 @@ export default function App() {
     const onKey = (e: KeyboardEvent) => {
       if (dialog || done || !view || e.target instanceof HTMLInputElement) return;
       const n = Number(e.key);
-      if (n >= 1 && n <= view.cards.length) pick(view.cards[n - 1].id);
+      if (n >= 1 && n <= view.cards.length) setFlipped(view.cards[n - 1].id);
+      if (e.key === "Escape") setFlipped(null);
       if (e.key === "Backspace") back();
     };
     addEventListener("keydown", onKey);
@@ -105,24 +111,22 @@ export default function App() {
 
   if (route === "#credits") return <Credits onBack={() => { location.hash = ""; }} />;
 
-  const trailNames = (game?.path ?? []).map((id) => names.current.get(id) ?? "...");
-  const searchText = done ? (result?.solved ? today?.target.name : "Out of steps") : view?.person.name ?? "";
+  const routeNodes: Node[] = (game?.stack ?? []).map((id, i, st) => {
+    const base = info.current.get(id) ?? { id, name: names.current.get(id) ?? "..." };
+    const reason = i === 0 ? "Start" : views.current.get(st[i - 1])?.cards.find((c) => c.id === id)?.reason;
+    return { id, name: base.name, image: base.image, reason };
+  });
 
   return (
     <div className="app">
       <header className="top">
         <a className="brand" href="#" aria-label="The Sixth Degree home"><Logo /><span>The Sixth Degree</span></a>
-        <div className="search" role="search" aria-label="Current person">
-          <SearchIcon size={18} />
-          <input value={searchText} readOnly aria-readonly="true" tabIndex={-1} aria-label="Current person" />
-        </div>
+        {today && <span className="cap issue">No. {today.number}</span>}
         <div className="top-actions">
           <button className="icon-btn" aria-label="How to play" onClick={() => setDialog("help")}><HelpIcon /></button>
           <button className="icon-btn" aria-label="Your record" onClick={() => setDialog("stats")}><ChartIcon /></button>
         </div>
       </header>
-
-      {today && <TargetBar target={today.target} steps={steps} />}
 
       <main className="page">
         {error && (
@@ -134,30 +138,36 @@ export default function App() {
         {!today && !error && <p className="loading">Loading today's puzzle...</p>}
         {today && game && (
           <>
-            <Trail names={trailNames} />
+            <TargetHero target={today.target} steps={steps} done={done} />
+            <RouteLine nodes={routeNodes} target={{ id: today.target.id, name: today.target.name, image: today.target.image }}
+              reached={current === today.target.id} />
             {done && !reviewing ? (
               result ? <EndScreen number={today.number} result={result} onReview={() => setReviewing(true)} /> : <p className="loading">Checking your route...</p>
             ) : done ? (
               <section className="end">
-                <h2 className="section-h">Your route</h2>
-                <ol className="trail-static">{trailNames.map((n, i) => <li key={i}>{n}</li>)}</ol>
+                <h2 className="cap">Every move you made</h2>
+                <ol className="trail-static">{game.path.map((id, i) => <li key={i}>{names.current.get(id) ?? id}</li>)}</ol>
                 <button className="btn" onClick={() => setReviewing(false)}>Back to results</button>
               </section>
-            ) : (
-              <div className="layout">
-                <div className="col-main">
-                  <div className="row-actions">
-                    <button className="btn" onClick={back} disabled={game.stack.length < 2 || busy}>
-                      <BackIcon size={18} /> Back <span className="muted">(counts as a step)</span>
-                    </button>
-                  </div>
-                  {view && view.person.id === current ? (
-                    <Cards cards={view.cards} onPick={pick} disabled={busy} />
-                  ) : <p className="loading">Loading...</p>}
+            ) : view && view.person.id === current ? (
+              <>
+                <HereStrip person={view.person} isStart={game.stack.length === 1} />
+                <div className="pick-head">
+                  <h2>Who next?</h2>
+                  <p className="muted">Tap a card to see clues, then go. {view.cards.length} connections.</p>
+                  <button className="btn" onClick={back} disabled={game.stack.length < 2 || busy}>
+                    <BackIcon size={18} /> Back <span className="muted">(uses a move)</span>
+                  </button>
                 </div>
-                <aside className="col-side">{view && view.person.id === current && <PersonPanel person={view.person} />}</aside>
-              </div>
-            )}
+                <ol className="grid">
+                  {view.cards.map((c, i) => (
+                    <FlipCard key={`${current}-${c.id}`} card={c} target={today.target} index={i}
+                      flipped={flipped === c.id} disabled={busy}
+                      onFlip={() => setFlipped((f) => (f === c.id ? null : c.id))} onGo={() => pick(c.id)} />
+                  ))}
+                </ol>
+              </>
+            ) : <p className="loading">Loading...</p>}
           </>
         )}
         {/* Reserved for a single ad slot later. Intentionally empty. */}

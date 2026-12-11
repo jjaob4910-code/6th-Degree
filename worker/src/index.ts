@@ -1,7 +1,7 @@
 // The Sixth Degree API. The full graph stays on the server; the browser only sees
 // the current person and the cards it is allowed to show.
 import {
-  buildGraph, checkPath, distancesFrom, shortestRoute, visibleNeighbours,
+  buildGraph, checkPath, toCard, distancesFrom, shortestRoute, visibleNeighbours,
   type Graph, type Link, type Person, type Puzzle, type Stats,
 } from "../../shared/game";
 
@@ -99,7 +99,7 @@ async function handle(req: Request, env: Env, ctx: ExecutionContext): Promise<Re
     const ppl = await people(env, [m[1], ...shown.map((n) => n.id)]);
     const cards = shown.map((n) => {
       const p = ppl.get(n.id)!;
-      return { id: p.id, name: p.name, knownFor: p.knownFor, image: p.image, reason: n.reason };
+      return toCard(p, n.reason);
     });
     return json({ person: ppl.get(m[1]), cards }, 200, { "cache-control": "public, max-age=300" });
   }

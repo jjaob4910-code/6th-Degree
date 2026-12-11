@@ -11,10 +11,11 @@ export const TargetIcon = ({ size }: P) => <svg {...base(size)}><circle cx="12" 
 export const ArrowIcon = ({ size }: P) => <svg {...base(size)}><path d="M5 12h14M13 6l6 6-6 6" /></svg>;
 export const ShareIcon = ({ size }: P) => <svg {...base(size)}><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13" /></svg>;
 export const Logo = () => (
-  <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
-    <rect width="32" height="32" rx="8" fill="var(--brand)" />
-    <circle cx="10" cy="11" r="3.5" fill="var(--brand-ink)" />
-    <circle cx="22" cy="21" r="3.5" fill="var(--accent)" />
-    <path d="M12.5 13.5 19.5 18.5" stroke="var(--brand-ink)" strokeWidth="2.2" strokeLinecap="round" />
+  <svg width="46" height="24" viewBox="0 0 46 24" aria-hidden="true" fill="none" strokeWidth="1.8" strokeLinecap="round">
+    <path d="M3 12 C 14 -2, 6 26, 17 12" stroke="#e8743b" />
+    <path d="M17 12 C 28 -2, 20 26, 31 12" stroke="#3c9a50" />
+    <path d="M31 12 C 42 -2, 34 26, 43 12" stroke="#4a7be0" />
+    <circle cx="3" cy="12" r="2.4" fill="currentColor" stroke="none" />
+    <circle cx="43" cy="12" r="2.4" fill="currentColor" stroke="none" />
   </svg>
 );
