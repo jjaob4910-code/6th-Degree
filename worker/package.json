@@ -1,0 +1,18 @@
+{
+  "name": "sixth-degree-worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "seed": "node seed.ts",
+    "db:local": "wrangler d1 execute sixth-degree --local --file=schema.sql && wrangler d1 execute sixth-degree --local --file=seed/data.sql",
+    "db:remote": "wrangler d1 execute sixth-degree --remote --file=schema.sql && wrangler d1 execute sixth-degree --remote --file=seed/data.sql",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250101.0",
+    "typescript": "^5.6.0",
+    "wrangler": "^4.0.0"
+  }
+}

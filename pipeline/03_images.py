@@ -1,0 +1,66 @@
+"""Step 03: fetch freely licensed Commons photos (400px) with author and licence."""
+import re
+from html import unescape
+
+from lib.wiki import OUT, batches, commons_api, get_bytes, load, save
+
+IMG_DIR = OUT / "images"
+IMG_DIR.mkdir(exist_ok=True)
+
+
+def allowed(lic):
+    l = lic.lower().strip()
+    return (l.startswith("public domain") or l in ("pd", "cc0", "cc-zero") or l.startswith("cc0")
+            or l.startswith("pd-") or re.match(r"cc[ -]by(-sa)?[ -]\d", l) is not None
+            or l in ("cc by", "cc by-sa"))
+
+
+def plain(html):
+    return unescape(re.sub(r"<[^>]+>", "", html or "")).strip()[:120]
+
+
+def main():
+    people = load("people_raw.json")
+    files = {p["imageFile"]: p["id"] for p in people if p.get("imageFile")}
+    images = {}
+    for chunk in batches(list(files), 50):
+        r = commons_api({"action": "query", "prop": "imageinfo", "iiprop": "url|extmetadata",
+                         "iiurlwidth": "400", "titles": "|".join("File:" + f for f in chunk)})
+        norm = {n["to"]: n["from"] for n in r.get("query", {}).get("normalized", [])}
+        for page in r.get("query", {}).get("pages", []):
+            info = (page.get("imageinfo") or [None])[0]
+            if not info:
+                continue
+            meta = info.get("extmetadata", {})
+            lic = meta.get("LicenseShortName", {}).get("value", "")
+            if not allowed(lic):
+                continue
+            fname = norm.get(page["title"], page["title"])[5:]
+            qid = files.get(fname) or files.get(fname.replace(" ", "_"))
+            if not qid:
+                continue
+            images[qid] = {
+                "thumb": info.get("thumburl"),
+                "author": plain(meta.get("Artist", {}).get("value", "")) or "Unknown",
+                "licence": lic,
+                "sourceUrl": info.get("descriptionurl"),
+            }
+    got = 0
+    for qid, im in images.items():
+        dest = IMG_DIR / f"{qid}.jpg"
+        if not dest.exists():
+            try:
+                dest.write_bytes(get_bytes(im["thumb"]))
+            except Exception as e:  # keep going; person gets the placeholder
+                print("skip", qid, e)
+                continue
+        im["file"] = f"{qid}.jpg"
+        got += 1
+    images = {k: {kk: v[kk] for kk in ("file", "author", "licence", "sourceUrl")}
+              for k, v in images.items() if "file" in v}
+    save("images.json", images)
+    print(f"images: {got}/{len(people)} people")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,14 @@
+name = "sixth-degree-api"
+main = "src/index.ts"
+compatibility_date = "2025-06-01"
+
+# Serves /api/* and /img/* on the same domain as the Pages site via a route,
+# or call it directly on its workers.dev URL during development.
+[[d1_databases]]
+binding = "DB"
+database_name = "sixth-degree"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
+[[r2_buckets]]
+binding = "IMAGES"
+bucket_name = "sixth-degree-images"

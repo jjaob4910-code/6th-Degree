@@ -1,0 +1,112 @@
+// Data source. Phase 2 reads the pipeline JSON in the browser; Phase 3 calls the Worker API.
+import {
+  buildGraph, checkPath, distancesFrom, shortestRoute, visibleNeighbours,
+  type Card, type FinishResult, type Graph, type Link, type Person, type Puzzle,
+} from "../../shared/game";
+
+export type Today = { date: string; number: number; start: Person; target: Person };
+export type PersonView = { person: Person; cards: Card[] };
+
+export interface DataSource {
+  today(): Promise<Today>;
+  person(id: string, date: string): Promise<PersonView>;
+  finish(body: { date: string; playerId: string; path: string[]; seconds: number }): Promise<FinishResult>;
+}
+
+export function localDateISO(d = new Date()) {
+  const p = (n: number) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+}
+
+export const imageUrl = (file: string) =>
+  `${import.meta.env.VITE_IMAGE_BASE ?? (USE_API ? "/img/" : "/data/images/")}${file}`;
+
+const USE_API = import.meta.env.VITE_DATA === "api";
+
+class LocalSource implements DataSource {
+  private loaded?: Promise<{ people: Map<string, Person>; g: Graph; puzzles: Puzzle[] }>;
+  private dist = new Map<string, Map<string, number>>();
+
+  private load() {
+    this.loaded ??= (async () => {
+      const [people, links, puzzles] = await Promise.all(
+        ["people", "links", "puzzles"].map((n) => fetch(`/data/${n}.json`).then((r) => {
+          if (!r.ok) throw new Error(`Could not load ${n}`);
+          return r.json();
+        })),
+      );
+      return {
+        people: new Map((people as Person[]).map((p) => [p.id, p])),
+        g: buildGraph(links as Link[]),
+        puzzles: puzzles as Puzzle[],
+      };
+    })();
+    return this.loaded;
+  }
+
+  private puzzleFor(puzzles: Puzzle[], date: string) {
+    const p = puzzles.find((x) => x.date === date) ?? puzzles.findLast((x) => x.date <= date) ?? puzzles[0];
+    if (!p) throw new Error("No puzzle available");
+    return { ...p, date };
+  }
+
+  private distFor(g: Graph, target: string) {
+    let d = this.dist.get(target);
+    if (!d) this.dist.set(target, (d = distancesFrom(g, target)));
+    return d;
+  }
+
+  async today() {
+    const { people, puzzles } = await this.load();
+    const date = localDateISO();
+    const p = this.puzzleFor(puzzles, date);
+    return { date, number: p.number, start: people.get(p.start)!, target: people.get(p.target)! };
+  }
+
+  async person(id: string, date: string) {
+    const { people, g, puzzles } = await this.load();
+    const pz = this.puzzleFor(puzzles, date);
+    const person = people.get(id);
+    if (!person) throw new Error("Unknown person");
+    const cards = visibleNeighbours(g, id, date, this.distFor(g, pz.target)).map((n) => {
+      const p = people.get(n.id)!;
+      return { id: p.id, name: p.name, knownFor: p.knownFor, image: p.image, reason: n.reason };
+    });
+    return { person, cards };
+  }
+
+  async finish(body: { date: string; path: string[] }) {
+    const { people, g, puzzles } = await this.load();
+    const pz = this.puzzleFor(puzzles, body.date);
+    const v = checkPath(g, pz, body.path, this.distFor(g, pz.target));
+    if (!v.ok) throw new Error(v.error);
+    const route = shortestRoute(g, pz.start, pz.target);
+    return {
+      solved: v.solved, steps: v.steps, shortest: pz.shortest, shortestRoute: route,
+      routeNames: Object.fromEntries(route.map((id) => [id, people.get(id)!.name])),
+      stats: { players: 1, solvedPct: v.solved ? 100 : 0, avgSteps: v.solved ? v.steps : null },
+    };
+  }
+}
+
+class ApiSource implements DataSource {
+  private async call<T>(url: string, init?: RequestInit): Promise<T> {
+    const r = await fetch(url, init);
+    if (!r.ok) {
+      const msg = await r.json().then((j) => j.error).catch(() => null);
+      throw new Error(msg ?? `Request failed (${r.status})`);
+    }
+    return r.json();
+  }
+  today() { return this.call<Today>(`/api/today?date=${localDateISO()}`); }
+  person(id: string, date: string) {
+    return this.call<PersonView>(`/api/person/${encodeURIComponent(id)}?date=${date}`);
+  }
+  finish(body: object) {
+    return this.call<FinishResult>("/api/finish", {
+      method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body),
+    });
+  }
+}
+
+export const source: DataSource = USE_API ? new ApiSource() : new LocalSource();

@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.wrangler/
+pipeline/cache/
+pipeline/out/images/
+__pycache__/
+*.pyc
+.env
