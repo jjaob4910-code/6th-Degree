@@ -51,7 +51,15 @@ export function EndScreen({ number, result, onReview, onAnother, practice, start
   }
   const [sheet, setSheet] = useState(false);
   const enc = encodeURIComponent(text);
+  const pageUrl = encodeURIComponent(location.href.split("#")[0]);
+  // Instagram has no web link for posting: use the phone's share menu with the image, or save it and open Instagram.
+  async function toInstagram() {
+    if (file && canShareFile) { try { await navigator.share({ files: [file] }); } catch { /* cancelled */ } return; }
+    if (card) { const a = document.createElement("a"); a.href = card.url; a.download = fileName; a.click(); }
+    window.open("https://www.instagram.com/", "_blank", "noreferrer");
+  }
   const links: { brand: Brand; href: string }[] = [
+    { brand: "facebook", href: `https://www.facebook.com/sharer/sharer.php?u=${pageUrl}&quote=${enc}` },
     { brand: "x", href: `https://x.com/intent/post?text=${enc}` },
     { brand: "whatsapp", href: `https://wa.me/?text=${enc}` },
     { brand: "threads", href: `https://www.threads.net/intent/post?text=${enc}` },
@@ -61,7 +69,11 @@ export function EndScreen({ number, result, onReview, onAnother, practice, start
   return (
     <section className="end" aria-live="polite">
       <h1>{result.solved ? `Solved in ${result.steps} connection${result.steps === 1 ? "" : "s"}` : "Out of steps"}</h1>
-      <p className="end-sub">Shortest route: {result.shortest} connections</p>
+      <p className="end-sub">
+        {onReview
+          ? <button type="button" className="sub-link" onClick={onReview}>Shortest route: {result.shortest} connections</button>
+          : <>Shortest route: {result.shortest} connections</>}
+      </p>
       <div className="stat-row">
         <div><strong>{result.stats.players}</strong><span>Players today</span></div>
         <div><strong>{Math.round(result.stats.solvedPct)}%</strong><span>Solved</span></div>
@@ -72,7 +84,7 @@ export function EndScreen({ number, result, onReview, onAnother, practice, start
         {card ? <img src={card.url} alt={`Result card: ${text}`} width={1080} height={1350} />
           : <div className="share-card-wait">{cardErr ? "Could not make the card" : "Making your card..."}</div>}
       </figure>
-      <div className="end-actions">
+      <div className="end-actions share-row">
         <button className="btn primary" onClick={() => setSheet(true)} disabled={!card && !cardErr}><ShareIcon size={18} /> Share card</button>
       </div>
       {sheet && (
@@ -81,6 +93,13 @@ export function EndScreen({ number, result, onReview, onAnother, practice, start
             {canShareFile && (
               <li><button onClick={shareCard} aria-label="More apps"><span className="share-ico"><MoreIcon size={24} /></span></button></li>
             )}
+            <li>
+              <button onClick={toInstagram} aria-label="Share to Instagram">
+                <span className="share-ico" style={{ background: BRANDS.instagram.hex }}>
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="#fff" aria-hidden="true"><path d={BRANDS.instagram.path} /></svg>
+                </span>
+              </button>
+            </li>
             {links.map((l) => {
               const b = BRANDS[l.brand];
               return (
