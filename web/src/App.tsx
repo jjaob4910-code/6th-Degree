@@ -155,8 +155,15 @@ export default function App() {
                 onAnother={() => { setPractice((p) => { let n; do { n = Math.floor(Math.random() * 1e6); } while (n === p); return n; }); window.scrollTo({ top: 0 }); }} practice={practice != null} /> : <p className="loading">Checking your route...</p>
             ) : done ? (
               <section className="end">
-                <h2 className="cap">Every move you made</h2>
-                <ol className="trail-static">{game.path.map((id, i) => <li key={i}>{names.current.get(id) ?? id}</li>)}</ol>
+                <h2 className="cap">The shortest route</h2>
+                <ol className="short-route">
+                  {result?.shortestRoute.map((id, i) => (
+                    <li key={id}>
+                      {i > 0 && <span className="short-reason">{result.routeReasons?.[i - 1] ?? "Connected"}</span>}
+                      <span className="short-name">{result.routeNames[id]}</span>
+                    </li>
+                  ))}
+                </ol>
                 <button className="btn" onClick={() => setReviewing(false)}>Back to results</button>
               </section>
             ) : view && view.person.id === current ? (

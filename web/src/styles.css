@@ -195,3 +195,10 @@ button { font: inherit; color: inherit; }
   .route-nodes li { min-height: 104px; }
 }
 @media (min-width: 760px) { .bio-toggle { display: none; } }
+
+/* Shortest route review */
+.short-route { list-style: none; margin: 10px auto 20px; padding: 0 0 0 8px; text-align: left; max-width: 420px; }
+.short-route li { display: flex; flex-direction: column; align-items: flex-start; padding-left: 18px; border-left: 2px solid var(--line); }
+.short-route .short-name { font: 600 20px/1.2 var(--sans); padding: 4px 0; position: relative; }
+.short-route .short-name::before { content: ""; position: absolute; left: -25px; top: 11px; width: 12px; height: 12px; border-radius: 50%; background: var(--ink); }
+.short-route .short-reason { font: 500 12px/1.4 var(--mono); text-transform: uppercase; color: var(--muted); padding: 8px 0 2px; }

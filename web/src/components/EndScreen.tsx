@@ -33,12 +33,6 @@ export function EndScreen({ number, result, onReview, onAnother, practice }: {
     <section className="end" aria-live="polite">
       <h1>{result.solved ? `Solved in ${result.steps} connection${result.steps === 1 ? "" : "s"}` : "Out of steps"}</h1>
       <p className="end-sub">Shortest route: {result.shortest} connections</p>
-      {!result.solved && result.shortestRoute.length > 0 && (
-        <div className="reveal">
-          <h2 className="section-h">One shortest route</h2>
-          <ol className="trail-static">{result.shortestRoute.map((id) => <li key={id}>{result.routeNames[id]}</li>)}</ol>
-        </div>
-      )}
       <div className="stat-row">
         <div><strong>{result.stats.players}</strong><span>Players today</span></div>
         <div><strong>{Math.round(result.stats.solvedPct)}%</strong><span>Solved</span></div>
@@ -48,7 +42,7 @@ export function EndScreen({ number, result, onReview, onAnother, practice }: {
       <pre className="share-preview">{text}</pre>
       <div className="end-actions">
         <button className="btn primary" onClick={share}><ShareIcon size={18} /> {copied ? "Copied" : "Share result"}</button>
-        {onReview && <button className="btn" onClick={onReview}>See my route</button>}
+        {onReview && <button className="btn" onClick={onReview}>See the shortest route</button>}
         {onAnother && <button className="btn" onClick={onAnother}>Play another puzzle</button>}
       </div>
       {practice

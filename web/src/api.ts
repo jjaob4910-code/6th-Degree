@@ -1,6 +1,6 @@
 // Data source. Phase 2 reads the pipeline JSON in the browser; Phase 3 calls the Worker API.
 import {
-  buildGraph, checkPath, toCard, distancesFrom, shortestRoute, visibleNeighbours,
+  buildGraph, checkPath, toCard, distancesFrom, shortestRoute, routeReasons, visibleNeighbours,
   type Card, type FinishResult, type Graph, type Link, type Person, type Puzzle,
 } from "../../shared/game";
 
@@ -92,7 +92,7 @@ class LocalSource implements DataSource {
     if (!v.ok) throw new Error(v.error);
     const route = shortestRoute(g, pz.start, pz.target);
     return {
-      solved: v.solved, steps: v.steps, shortest: pz.shortest, shortestRoute: route,
+      solved: v.solved, steps: v.steps, shortest: pz.shortest, shortestRoute: route, routeReasons: routeReasons(g, route),
       routeNames: Object.fromEntries(route.map((id) => [id, people.get(id)!.name])),
       stats: { players: 1, solvedPct: v.solved ? 100 : 0, avgSteps: v.solved ? v.steps : null },
     };

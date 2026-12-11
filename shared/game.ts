@@ -57,6 +57,8 @@ export type FinishResult = {
   shortest: number;
   shortestRoute: string[];
   routeNames: Record<string, string>;
+  /** routeReasons[i] explains the link from shortestRoute[i] to shortestRoute[i + 1]. */
+  routeReasons?: string[];
   stats: Stats;
 };
 
@@ -105,6 +107,9 @@ export function shortestRoute(g: Graph, start: string, target: string): string[]
   for (let c: string | null = target; c; c = prev.get(c) ?? null) path.push(c);
   return path.reverse();
 }
+
+export const routeReasons = (g: Graph, route: string[]): string[] =>
+  route.slice(1).map((id, i) => g.get(route[i])?.find((n) => n.id === id)?.reason ?? "Connected");
 
 // Small deterministic PRNG so every player sees the same cards on the same day.
 function seeded(seedText: string) {
