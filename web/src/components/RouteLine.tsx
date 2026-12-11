@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import type { Image } from "../../../shared/game";
 import { hueFor } from "./look";
 import { Portrait } from "./Portrait";
@@ -17,8 +18,12 @@ export function RouteLine({ nodes, target, reached }: { nodes: Node[]; target: N
     return { d: `M${x1},${y} C${x2 + loop * 0.35},${y - 70} ${x1 - loop * 0.35},${y + 70} ${x2},${y}`,
       hue: all[i + 1] ? hueFor(all[i + 1]!.id) : "var(--muted)", dashed: !reached && i >= nodes.length - 1 };
   });
+  const box = useRef<HTMLElement>(null);
+  // When the route is wider than the screen, keep the newest steps in view.
+  useEffect(() => { const el = box.current; if (el) el.scrollLeft = el.scrollWidth; }, [n]);
   return (
-    <section className="route" aria-label="Your route">
+    <section className="route" aria-label="Your route" ref={box}>
+      <div className="route-track" style={{ minWidth: `${n * 76}px` }}>
       <svg className="route-svg" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true">
         {segs.map((s, i) => (
           <path key={`${i}-${n}`} d={s.d} stroke={s.hue} className={s.dashed ? "seg dashed" : "seg"} vectorEffect="non-scaling-stroke" />
@@ -34,6 +39,7 @@ export function RouteLine({ nodes, target, reached }: { nodes: Node[]; target: N
           </li>
         ))}
       </ol>
+      </div>
     </section>
   );
 }
