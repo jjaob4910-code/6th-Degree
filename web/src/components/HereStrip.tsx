@@ -9,7 +9,7 @@ export function HereStrip({ person, isStart }: { person: Person; isStart: boolea
   const wiki = person.wikiTitle ? `https://en.wikipedia.org/wiki/${encodeURIComponent(person.wikiTitle.replace(/ /g, "_"))}` : undefined;
   return (
     <section className="here" aria-labelledby="here-name">
-      <Portrait id={person.id} name={person.name} image={person.image} className="here-photo" credit />
+      <Portrait id={person.id} name={person.name} image={person.image} className="here-photo" />
       <div className="here-text">
         <p className="cap">{isStart ? "You start at" : "You are at"}</p>
         <h2 id="here-name">{person.name}</h2>

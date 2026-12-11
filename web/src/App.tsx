@@ -164,7 +164,7 @@ export default function App() {
                 <HereStrip person={view.person} isStart={game.stack.length === 1} />
                 <div className="pick-head">
                   <h2>Who next?</h2>
-                  <p className="muted">Tap a card to see clues, then go. {view.cards.length} connections.</p>
+                  <p className="muted">Tap a card to see clues.</p>
                   <button className="btn" onClick={back} disabled={game.stack.length < 2 || busy}>
                     <BackIcon size={18} /> Back <span className="muted">(uses a move)</span>
                   </button>
