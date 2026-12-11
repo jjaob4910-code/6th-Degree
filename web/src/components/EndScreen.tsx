@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import { shareText, type FinishResult, type Person } from "../../../shared/game";
 import { drawCard } from "../share/card";
-import { ShareIcon } from "../icons";
+import { CopyIcon, DownloadIcon, MoreIcon, ShareIcon } from "../icons";
+import { BRANDS, type Brand } from "../share/brands";
+import { Dialog } from "./Dialog";
 import { streaks } from "../storage";
 
 function useCountdown() {
@@ -47,12 +49,14 @@ export function EndScreen({ number, result, onReview, onAnother, practice, start
   async function copy() {
     try { await navigator.clipboard.writeText(text); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch { /* blocked */ }
   }
+  const [sheet, setSheet] = useState(false);
   const enc = encodeURIComponent(text);
-  const links = [
-    { label: "X", href: `https://x.com/intent/post?text=${enc}` },
-    { label: "WhatsApp", href: `https://wa.me/?text=${enc}` },
-    { label: "Threads", href: `https://www.threads.net/intent/post?text=${enc}` },
-    { label: "Bluesky", href: `https://bsky.app/intent/compose?text=${enc}` },
+  const links: { brand: Brand; href: string }[] = [
+    { brand: "x", href: `https://x.com/intent/post?text=${enc}` },
+    { brand: "whatsapp", href: `https://wa.me/?text=${enc}` },
+    { brand: "threads", href: `https://www.threads.net/intent/post?text=${enc}` },
+    { brand: "bluesky", href: `https://bsky.app/intent/compose?text=${enc}` },
+    { brand: "telegram", href: `https://t.me/share/url?url=&text=${enc}` },
   ];
   return (
     <section className="end" aria-live="polite">
@@ -69,15 +73,31 @@ export function EndScreen({ number, result, onReview, onAnother, practice, start
           : <div className="share-card-wait">{cardErr ? "Could not make the card" : "Making your card..."}</div>}
       </figure>
       <div className="end-actions">
-        <button className="btn primary" onClick={shareCard} disabled={!card && !cardErr}><ShareIcon size={18} /> Share card</button>
-        {card && <a className="btn" href={card.url} download={fileName}>Save image</a>}
-        <button className="btn" onClick={copy}>{copied ? "Copied" : "Copy text"}</button>
+        <button className="btn primary" onClick={() => setSheet(true)} disabled={!card && !cardErr}><ShareIcon size={18} /> Share card</button>
       </div>
-      <p className="share-to">
-        <span className="cap">Post to</span>
-        {links.map((l) => <a key={l.label} className="btn small" href={l.href} target="_blank" rel="noreferrer">{l.label}</a>)}
-      </p>
-      <p className="share-hint muted">For Instagram or TikTok, save the image and add it to your post or story.</p>
+      {sheet && (
+        <Dialog title="Share" onClose={() => setSheet(false)}>
+          <ul className="share-grid">
+            {canShareFile && (
+              <li><button onClick={shareCard} aria-label="More apps"><span className="share-ico"><MoreIcon size={24} /></span></button></li>
+            )}
+            {links.map((l) => {
+              const b = BRANDS[l.brand];
+              return (
+                <li key={l.brand}>
+                  <a href={l.href} target="_blank" rel="noreferrer" aria-label={`Post to ${b.title}`}>
+                    <span className="share-ico" style={{ background: b.hex }}>
+                      <svg viewBox="0 0 24 24" width="24" height="24" fill="#fff" aria-hidden="true"><path d={b.path} /></svg>
+                    </span>
+                  </a>
+                </li>
+              );
+            })}
+            {card && <li><a href={card.url} download={fileName} aria-label="Save image"><span className="share-ico"><DownloadIcon size={24} /></span></a></li>}
+            <li><button onClick={copy} aria-label={copied ? "Copied" : "Copy text"}><span className={`share-ico${copied ? " done" : ""}`}><CopyIcon size={24} /></span></button></li>
+          </ul>
+        </Dialog>
+      )}
       <div className="end-actions">
         {onReview && <button className="btn" onClick={onReview}>See the shortest route</button>}
         {onAnother && <button className="btn" onClick={onAnother}>Play another puzzle</button>}

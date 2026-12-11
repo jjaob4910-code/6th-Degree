@@ -218,3 +218,9 @@ button { font: inherit; color: inherit; }
 .btn.small { min-height: 44px; padding: 0 14px; font-size: 14px; text-decoration: none; color: inherit; }
 a.btn { text-decoration: none; color: inherit; }
 .share-hint { font-size: 13px; margin: 4px 0 14px; }
+
+.share-grid { list-style: none; margin: 8px 0 6px; padding: 0; display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+.share-grid a, .share-grid button { display: block; border: 0; background: none; padding: 0; cursor: pointer; color: var(--ink); }
+.share-ico { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--paper); border: 1.5px solid var(--ink); }
+.share-ico[style] { border-color: transparent; }
+.share-ico.done { background: var(--good); color: #fff; border-color: transparent; }
