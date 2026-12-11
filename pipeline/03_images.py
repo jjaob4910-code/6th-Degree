@@ -52,6 +52,8 @@ def main():
     got = 0
     for qid, im in images.items():
         dest = IMG_DIR / f"{qid}.jpg"
+        if not dest.exists() and os.environ.get("NO_DOWNLOAD"):
+            continue
         if not dest.exists():
             try:
                 dest.write_bytes(get_bytes(im["thumb"]))
@@ -62,7 +64,7 @@ def main():
         got += 1
     images = {k: {kk: v[kk] for kk in ("file", "author", "licence", "sourceUrl")}
               for k, v in images.items() if "file" in v}
-    save("images.json", images)
+    save(os.environ.get("IMAGES_OUT", "images.json"), images)
     print(f"images: {got}/{len(people)} people")
 
 

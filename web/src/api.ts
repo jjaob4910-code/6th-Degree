@@ -19,6 +19,15 @@ export function localDateISO(d = new Date()) {
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
 }
 
+const PACKS = Number(import.meta.env.VITE_IMAGE_PACKS ?? 0);
+const packCache = new Map<number, Promise<Record<string, string>>>();
+/** Resolves an image file to a URL; with VITE_IMAGE_PACKS the photos live in bundled JSON packs. */
+export function packedImage(file: string): Promise<string | undefined> | null {
+  if (!PACKS) return null;
+  const i = [...file].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7) % PACKS;
+  if (!packCache.has(i)) packCache.set(i, fetch(`${import.meta.env.BASE_URL}data/packs/p${i}.json`).then((r) => r.json()));
+  return packCache.get(i)!.then((m) => m[file]);
+}
 export const imageUrl = (file: string) =>
   `${import.meta.env.VITE_IMAGE_BASE ?? (USE_API ? "/img/" : `${import.meta.env.BASE_URL}data/images/`)}${file}`;
 
