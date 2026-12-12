@@ -13,7 +13,7 @@ const S = { fill: "none", stroke: "currentColor", strokeWidth: 2 } as const;
 function PathPic() {
   const start = EX_START, target = EX_TARGET;
   return (
-    <span className="ht-path">
+    <span className="ht-path" title="Photos: Taylor Swift by iHeartRadioCA, CC BY 3.0; Barack Obama by Pete Souza, public domain (Wikimedia Commons)">
       <svg viewBox="0 0 120 56" aria-hidden="true"><path d="M30 28 C50 6 70 50 90 28" {...S} strokeDasharray="2 6" strokeLinecap="round" className="ht-red" /></svg>
       <Portrait id={start.id} name={start.name} image={start.image} className="ht-face" />
       <Portrait id={target.id} name={target.name} image={target.image} className="ht-face right" />
@@ -71,11 +71,10 @@ export function HowToPlay({ onClose }: { onClose: () => void }) {
     <Dialog title="How to play" onClose={onClose}>
       <ol className="howto-v">
         {STEPS.map(([Pic, text], i) => (
-          <li key={i}><span className="ht-pic"><Pic /></span><span className="ht-txt"><b className="ht-n">{i + 1}</b>{text}</span></li>
+          <li key={i}><span className="ht-pic"><Pic /></span><span className="ht-txt"><b className="ht-n">{i + 1}.</b><span>{text}</span></span></li>
         ))}
       </ol>
       <p className="muted">Use the target's photo, birth date and origins as clues. New puzzle resets at midnight.</p>
-      <p className="ht-credit">Photos: Taylor Swift by iHeartRadioCA, CC BY 3.0; Barack Obama by Pete Souza, public domain. Via Wikimedia Commons.</p>
     </Dialog>
   );
 }
