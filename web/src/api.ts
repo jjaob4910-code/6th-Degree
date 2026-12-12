@@ -4,7 +4,8 @@ import {
   type Card, type FinishResult, type Graph, type Link, type Person, type Puzzle,
 } from "../../shared/game";
 
-export type ArchiveDay = { date: string; number: number };
+/** target: the person to find that day, shown as the calendar tile. */
+export type ArchiveDay = { date: string; number: number; target?: Pick<Person, "id" | "name" | "image"> };
 export type Today = { date: string; number: number; start: Person; target: Person };
 /** dist: moves from this person to the target, used for the move feedback. */
 export type PersonView = { person: Person; cards: Card[]; dist?: number };
@@ -78,9 +79,12 @@ class LocalSource implements DataSource {
   }
 
   async archive() {
-    const { puzzles } = await this.load();
+    const { puzzles, people } = await this.load();
     const today = localDateISO();
-    return puzzles.filter((p) => p.date <= today).map((p) => ({ date: p.date, number: p.number }));
+    return puzzles.filter((p) => p.date <= today).map((p) => {
+      const t = people.get(p.target);
+      return { date: p.date, number: p.number, target: t && { id: t.id, name: t.name, image: t.image } };
+    });
   }
 
   async person(id: string, date: string) {

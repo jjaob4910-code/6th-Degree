@@ -78,8 +78,12 @@ async function handle(req: Request, env: Env, ctx: ExecutionContext): Promise<Re
 
   if (path === "/api/archive" && req.method === "GET") {
     const upTo = validDate(url.searchParams.get("date")) ? url.searchParams.get("date")! : todayUTC();
-    const { results } = await env.DB.prepare("SELECT date, number FROM puzzles WHERE date <= ? ORDER BY date").bind(upTo).all<{ date: string; number: number }>();
-    return json(results, 200, { "cache-control": "no-store" });
+    const { results } = await env.DB.prepare("SELECT date, number, target FROM puzzles WHERE date <= ? ORDER BY date").bind(upTo).all<{ date: string; number: number; target: string }>();
+    const ppl = await people(env, [...new Set(results.map((r) => r.target))]);
+    return json(results.map((r) => {
+      const t = ppl.get(r.target);
+      return { date: r.date, number: r.number, target: t && { id: t.id, name: t.name, image: t.image } };
+    }), 200, { "cache-control": "no-store" });
   }
 
   if (path === "/api/today" && req.method === "GET") {

@@ -338,13 +338,18 @@ blockquote.short-why { border-left: 3px solid var(--line); padding-left: 10px; }
   background: #fff; font: 600 15px var(--sans); color: var(--ink); cursor: pointer; transition: transform .12s, box-shadow .12s; }
 button.cal-day:hover { transform: translateY(-1px); box-shadow: 0 3px 10px rgba(0,0,0,.1); }
 .cal-day.is-off { background: transparent; border-color: transparent; color: #bdb7aa; cursor: default; }
-.cal-day.is-solved { background: #3c9a50; border-color: #3c9a50; color: #fff; }
-.cal-day.is-failed { background: #d0453a; border-color: #d0453a; color: #fff; }
-.cal-day.is-started { background: #fff; border: 2px dashed #d99a1e; }
-.cal-day.is-today { box-shadow: inset 0 0 0 2px var(--ink); }
+button.cal-day { position: relative; overflow: hidden; padding: 0; border: 3px solid transparent; background: #3a3832; }
+.cal-face { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 0; }
+.cal-face img { width: 100%; height: 100%; object-fit: cover; }
+button.cal-day::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,.05), rgba(0,0,0,.45)); }
+.cal-num { position: relative; z-index: 1; color: #fff; font: 700 16px var(--sans); text-shadow: 0 1px 3px rgba(0,0,0,.6); }
+.cal-day.is-solved { border-color: #3c9a50; }
+.cal-day.is-failed { border-color: #d0453a; }
+.cal-day.is-started { border: 3px dashed #d99a1e; }
+.cal-day.is-today .cal-num { text-decoration: underline; text-underline-offset: 3px; }
 .cal-day.is-current { outline: 3px solid #4a7be0; outline-offset: 1px; }
 .cal-key { list-style: none; display: flex; flex-wrap: wrap; gap: 14px; padding: 0; margin: 14px 0 4px; font-size: 13px; color: var(--muted); }
 .cal-key li { display: flex; align-items: center; gap: 6px; }
 .cal-key .dot { width: 12px; height: 12px; border-radius: 4px; }
-.dot.is-solved { background: #3c9a50; } .dot.is-failed { background: #d0453a; } .dot.is-started { border: 2px dashed #d99a1e; }
+.dot.is-solved { border: 3px solid #3c9a50; } .dot.is-failed { border: 3px solid #d0453a; } .dot.is-started { border: 2px dashed #d99a1e; }
 .cal-note { font-size: 13px; margin: 6px 0 0; }

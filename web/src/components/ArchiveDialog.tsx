@@ -3,6 +3,7 @@ import { localDateISO, source, type ArchiveDay } from "../api";
 import { BackIcon } from "../icons";
 import { dayStatus } from "../storage";
 import { Dialog } from "./Dialog";
+import { Portrait } from "./Portrait";
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const WEEK = ["M", "T", "W", "T", "F", "S", "S"];
@@ -46,8 +47,9 @@ export function ArchiveDialog({ current, onPick, onClose }: { current: string; o
               <li key={date}>
                 {day ? (
                   <button className={cls} onClick={() => onPick(date)}
-                    aria-label={`No. ${day.number}, ${MONTHS[m - 1]} ${i + 1}${st ? `, ${LABEL[st]}` : ""}${date === today ? ", today" : ""}`}>
-                    {i + 1}
+                    aria-label={`No. ${day.number}, ${MONTHS[m - 1]} ${i + 1}${day.target ? `, find ${day.target.name}` : ""}${st ? `, ${LABEL[st]}` : ""}${date === today ? ", today" : ""}`}>
+                    {day.target && <Portrait id={day.target.id} name={day.target.name} image={day.target.image} className="cal-face" />}
+                    <span className="cal-num">{i + 1}</span>
                   </button>
                 ) : <span className="cal-day is-off">{i + 1}</span>}
               </li>
