@@ -4,10 +4,14 @@ import { Dialog } from "./Dialog";
 import { Portrait } from "./Portrait";
 import type { Person } from "../../../shared/game";
 
+// Well-known example pair for step 1 (photos credited below the steps).
+const EX_START: Person = { id: "Q26876", name: "Taylor Swift", image: { file: "Q26876.jpg", author: "iHeartRadioCA", licence: "CC BY 3.0", sourceUrl: "https://commons.wikimedia.org/wiki/File:Taylor_Swift_at_the_2023_MTV_Video_Music_Awards_(3).png" } } as Person;
+const EX_TARGET: Person = { id: "Q76", name: "Barack Obama", image: { file: "Q76.jpg", author: "Official White House Photo by Pete Souza", licence: "Public domain", sourceUrl: "https://commons.wikimedia.org/wiki/File:President_Barack_Obama.jpg" } } as Person;
+
 const S = { fill: "none", stroke: "currentColor", strokeWidth: 2 } as const;
 
-function PathPic({ start, target }: { start?: Person; target?: Person }) {
-  if (!start || !target) return null;
+function PathPic() {
+  const start = EX_START, target = EX_TARGET;
   return (
     <span className="ht-path">
       <svg viewBox="0 0 120 56" aria-hidden="true"><path d="M30 28 C50 6 70 50 90 28" {...S} strokeDasharray="2 6" strokeLinecap="round" className="ht-red" /></svg>
@@ -54,23 +58,24 @@ function BackPic() {
   );
 }
 
-const STEPS: [(p: { start?: Person; target?: Person }) => React.ReactElement | null, React.ReactNode][] = [
-  [PathPic, <>Link the <strong>start</strong> person to the <strong>target</strong>.</>],
+const STEPS: [() => React.ReactElement, React.ReactNode][] = [
+  [PathPic, <>Link the <strong>start</strong> person to the <strong>target</strong>, like Taylor Swift to Barack Obama.</>],
   [CardsPic, <>Each card is someone your current person is connected to.</>],
   [GoPic, <>Tap a card to see when and where they lived. Tap <strong>Go</strong> to move there.</>],
   [MovesPic, <>Reach the target in <strong>{MAX_STEPS} moves</strong> or fewer. More than {MAX_STEPS} is a fail.</>],
   [BackPic, <><strong>Back</strong> is allowed, but it costs a move.</>],
 ];
 
-export function HowToPlay({ onClose, start, target }: { onClose: () => void; start?: Person; target?: Person }) {
+export function HowToPlay({ onClose }: { onClose: () => void }) {
   return (
     <Dialog title="How to play" onClose={onClose}>
       <ol className="howto-v">
         {STEPS.map(([Pic, text], i) => (
-          <li key={i}><span className="ht-pic"><Pic start={start} target={target} /></span><span className="ht-txt"><b className="ht-n">{i + 1}</b>{text}</span></li>
+          <li key={i}><span className="ht-pic"><Pic /></span><span className="ht-txt"><b className="ht-n">{i + 1}</b>{text}</span></li>
         ))}
       </ol>
       <p className="muted">Use the target's photo, birth date and origins as clues. New puzzle resets at midnight.</p>
+      <p className="ht-credit">Photos: Taylor Swift by iHeartRadioCA, CC BY 3.0; Barack Obama by Pete Souza, public domain. Via Wikimedia Commons.</p>
     </Dialog>
   );
 }

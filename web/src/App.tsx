@@ -196,7 +196,7 @@ export default function App() {
         <span>A new puzzle every day at midnight</span>
       </footer>
 
-      {dialog === "help" && <HowToPlay onClose={closeHelp} start={today?.start} target={today?.target} />}
+      {dialog === "help" && <HowToPlay onClose={closeHelp} />}
       {dialog === "stats" && <StatsDialog onClose={closeStats} />}
     </div>
   );
