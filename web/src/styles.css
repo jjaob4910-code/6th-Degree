@@ -492,3 +492,29 @@ span.admin-face { background: var(--line); }
 @media (min-width: 760px) { .hero-foot { grid-column: 2; } .hero { grid-template-rows: auto auto; } .hero-photo { grid-row: span 2; } .hero-text { align-self: end; } .hero-foot { align-self: start; } }
 .admin-step{display:grid;gap:6px}
 .admin-step img{border-radius:8px}
+
+/* Admin: brand, badge, editor extras, rankings calendar */
+.admin-head { flex-wrap: wrap; }
+.admin-head-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.admin-brand { display: flex; align-items: center; gap: 10px; font-size: 22px; letter-spacing: -.01em; }
+.admin-badge { font: 600 11px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: #fff; background: #e8743b; border-radius: 999px; padding: 4px 10px; }
+.fill-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.fill-note { font-size: 13px; margin: 6px 0 0; }
+.justify, .preview { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 14px; }
+.justify ul { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 6px; font-size: 14px; }
+.justify li { padding-left: 14px; border-left: 3px solid var(--line); }
+.justify .j-good { border-color: #3c9a50; } .justify .j-ok { border-color: #d4a72c; } .justify .j-warn { border-color: #d0453a; }
+.preview-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 10px 0 14px; }
+.preview-person { display: grid; gap: 2px; font-size: 14px; }
+.preview-face { width: 100%; aspect-ratio: 4 / 5; max-width: 180px; }
+.preview-cards, .preview-route { list-style: none; padding: 0; margin: 8px 0 10px; display: flex; flex-wrap: wrap; gap: 10px; }
+.preview-cards li, .preview-route li { display: grid; gap: 4px; width: 72px; font-size: 12px; line-height: 1.2; }
+.preview-card { width: 72px; aspect-ratio: 3 / 4; }
+.rank-pair { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 4px; }
+.person-btn { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; padding: 2px 4px 2px 0; font: inherit; color: var(--ink); cursor: pointer; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.person-btn:hover { text-decoration-color: currentColor; }
+.cal-stat { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; font: 600 10px var(--mono); color: #fff; background: rgba(0,0,0,.55); padding: 2px 0; text-align: center; }
+.rank-cal .cal-day { position: relative; overflow: hidden; }
+.profile { display: grid; gap: 8px; }
+.profile-face { width: 160px; aspect-ratio: 4 / 5; }
+.day-card { max-width: 520px; }

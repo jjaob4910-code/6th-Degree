@@ -5,6 +5,9 @@ import { local, localDateISO } from "../api";
 import { adminLogout, isOwner, online, readAll, setOverride, type PuzzleOverride } from "../cloud";
 import { Portrait } from "./Portrait";
 import { AdminLogin } from "./AdminLogin";
+import { Splash } from "./Splash";
+import { Logo } from "../icons";
+import { Justification, justify, Preview, ProfileDialog, RankCalendar, type DayStat } from "./AdminExtras";
 
 // Owner-only admin view at #admin. Nothing links here, search engines are told not to index it,
 // and every read and write is also refused by the database rules for anyone but the owner.
@@ -45,7 +48,7 @@ export function Admin({ onBack }: { onBack: () => void }) {
     });
   }, [session]);
 
-  if (allowed === null) return <main className="page admin"><p className="loading">Checking access...</p></main>;
+  if (allowed === null) return <Splash text="Checking access" />;
   if (!allowed && online()) return <AdminLogin onBack={onBack} onDone={() => { setAllowed(null); setSession((n) => n + 1); }} />;
   if (!allowed) {
     return (
@@ -56,7 +59,7 @@ export function Admin({ onBack }: { onBack: () => void }) {
     );
   }
   if (error) return <main className="page admin"><p role="alert">Could not load admin data: {error}</p></main>;
-  if (!data) return <main className="page admin"><p className="loading">Loading puzzles, results and feedback...</p></main>;
+  if (!data) return <Splash text="Loading puzzles, rankings and requests" />;
 
   // A day's puzzle as players see it now: the generated one, or your edit.
   const puzzleOf = (p: Puzzle) => {
@@ -64,12 +67,20 @@ export function Admin({ onBack }: { onBack: () => void }) {
     return o ? { ...p, start: o.start, target: o.target, shortest: o.shortest, edited: true } : { ...p, edited: false };
   };
 
+  const uses = new Map<string, string[]>();
+  for (const p0 of data.puzzles) {
+    const p = puzzleOf(p0);
+    for (const id of [p.start, p.target]) uses.set(id, [...(uses.get(id) ?? []), p.date]);
+  }
+
   return (
     <main className="page admin">
       <div className="admin-head">
-        <h1>Admin</h1>
-        <button className="btn" onClick={onBack}>Back to the game</button>
-        {online() && <button className="btn" onClick={() => adminLogout().then(onBack)}>Sign out</button>}
+        <h1 className="admin-brand"><Logo /><span>The Sixth Degree</span><span className="admin-badge">Admin</span></h1>
+        <div className="admin-head-actions">
+          <button className="btn" onClick={onBack}>Back to the game</button>
+          {online() && <button className="btn" onClick={() => adminLogout().then(onBack)}>Sign out</button>}
+        </div>
       </div>
       <nav className="admin-tabs" role="tablist">
         {(["puzzles", "rankings", "requests"] as Tab[]).map((t) => (
@@ -83,7 +94,7 @@ export function Admin({ onBack }: { onBack: () => void }) {
       {tab === "requests" && <Requests data={data} feedback={feedback} overrides={overrides}
         onSchedule={(target) => setEditing({ date: nextFreeDate(data.puzzles, overrides), target })} />}
       {editing && (
-        <Editor data={data} date={editing.date} initialTarget={editing.target}
+        <Editor data={data} uses={uses} date={editing.date} initialTarget={editing.target}
           current={puzzleOf(data.puzzles.find((p) => p.date === editing.date)!)}
           onClose={() => setEditing(null)}
           onSaved={(o) => {
@@ -172,8 +183,8 @@ function PersonPicker({ data, label, value, onPick, exclude }: {
   );
 }
 
-function Editor({ data, date, current, initialTarget, onClose, onSaved }: {
-  data: Data; date: string; current: Puzzle & { edited: boolean }; initialTarget?: string;
+function Editor({ data, uses, date, current, initialTarget, onClose, onSaved }: {
+  data: Data; uses: Map<string, string[]>; date: string; current: Puzzle & { edited: boolean }; initialTarget?: string;
   onClose: () => void; onSaved: (o: PuzzleOverride | null) => void;
 }) {
   const [start, setStart] = useState<string | null>(initialTarget ? null : current.start);
@@ -198,14 +209,28 @@ function Editor({ data, date, current, initialTarget, onClose, onSaved }: {
   const moves = route.length - 1;
   const valid = start && target && start !== target && moves >= 2 && moves <= MAX_STEPS;
 
-  function surprise() {
-    const pool = [...data.people.keys()].filter((id) => degree(id) >= 8);
+  // Another day that already uses this person, if any.
+  const usedOn = (id: string) => (uses.get(id) ?? []).find((d) => d !== date) ?? null;
+  const pick = <T,>(xs: T[]) => xs[Math.floor(Math.random() * xs.length)];
+  const pool = useMemo(() => [...data.people.keys()].filter((id) => degree(id) >= 8 && !usedOn(id)), [data, uses]);
+  const partner = (from: string, not: string | null) => {
+    const d = distancesFrom(data.g, from);
+    return pool.filter((id) => { const n = d.get(id); return id !== not && n !== undefined && n >= 3 && n <= 5; });
+  };
+  const [note, setNote] = useState<string | null>(null);
+  function fillBoth() {
     for (let i = 0; i < 200; i++) {
-      const a = pool[Math.floor(Math.random() * pool.length)];
-      const d = distancesFrom(data.g, a);
-      const far = pool.filter((id) => { const n = d.get(id); return n !== undefined && n >= 3 && n <= 5; });
-      if (far.length) { setStart(a); setTarget(far[Math.floor(Math.random() * far.length)]); return; }
+      const a = pick(pool), far = partner(a, null);
+      if (far.length) { setStart(a); setTarget(pick(far)); setNote(null); return; }
     }
+  }
+  // Fill one side, keeping the other: a fresh person 3 to 5 moves from it.
+  function fillOne(side: "start" | "target") {
+    const other = side === "start" ? target : start;
+    if (!other) { fillBoth(); return; }
+    const far = partner(other, side === "start" ? start : target);
+    if (!far.length) { setNote(`No unused ${side} is 3 to 5 moves from ${data.people.get(other)?.name}.`); return; }
+    (side === "start" ? setStart : setTarget)(pick(far)); setNote(null);
   }
 
   async function save(reset = false) {
@@ -235,7 +260,13 @@ function Editor({ data, date, current, initialTarget, onClose, onSaved }: {
             {targetIdeas.length > 0 && <Ideas title="Suggested targets" ideas={targetIdeas} onPick={setTarget} />}
           </div>
         </div>
-        <button className="link-btn" onClick={surprise}>Fill both automatically</button>
+        <div className="fill-row">
+          <span className="cap">Fill automatically</span>
+          <button className="btn" onClick={fillBoth}>Both</button>
+          <button className="btn" onClick={() => fillOne("start")}>Start only</button>
+          <button className="btn" onClick={() => fillOne("target")}>Target only</button>
+        </div>
+        <p className="muted fill-note">{note ?? "Picks well-known people 3 to 5 moves apart who aren't used on another day."}</p>
         {start && target && (
           <div className="editor-route">
             <span className="cap">Shortest route</span>
@@ -244,6 +275,10 @@ function Editor({ data, date, current, initialTarget, onClose, onSaved }: {
             {route.length > 0 && !valid && <p className="warn">A puzzle needs a shortest route of 2 to {MAX_STEPS} moves.</p>}
           </div>
         )}
+        {start && target && route.length > 0 && <>
+          <Justification notes={justify(data.g, data.people, start, target, moves, usedOn)} />
+          <Preview g={data.g} people={data.people} start={start} target={target} route={route} />
+        </>}
         <div className="editor-actions">
           <button className="btn primary" disabled={!valid || busy} onClick={() => save()}>{busy ? "Saving..." : "Save puzzle"}</button>
           {current.edited && <button className="btn" disabled={busy} onClick={() => save(true)}>Restore original</button>}
@@ -272,6 +307,9 @@ function Rankings({ data, puzzleOf, results, feedback }: {
   results: Record<string, Record<string, Result>>; feedback: Record<string, Record<string, Fb>>;
 }) {
   const [sort, setSort] = useState<"date" | "stars" | "solved" | "players">("date");
+  const [view, setView] = useState<"list" | "calendar">("list");
+  const [profile, setProfile] = useState<Person | null>(null);
+  const [day, setDay] = useState<DayStat | null>(null);
   const today = localDateISO();
   const rows = data.puzzles.filter((p) => p.date <= today).map((p0) => {
     const p = puzzleOf(p0);
@@ -289,8 +327,21 @@ function Rankings({ data, puzzleOf, results, feedback }: {
   // Date: newest first. Others: highest first, newest first on ties.
   rows.sort((a, b) => (sort === "date" ? 0 : key(b) - key(a)) || b.p.date.localeCompare(a.p.date));
   const fmt = (n: number | null, d = 0) => (n == null ? "-" : n.toFixed(d));
+  const who = (id: string) => data.people.get(id);
+  const PersonBtn = ({ id }: { id: string }) => {
+    const p = who(id);
+    return p ? <button className="person-btn" onClick={() => setProfile(p)}><Face p={p} />{p.name}</button> : null;
+  };
+  const stats: DayStat[] = rows.map((r) => ({ date: r.p.date, number: r.p.number, start: who(r.p.start), target: who(r.p.target), stars: r.stars, ratings: r.ratings, players: r.players, solvedPct: r.solvedPct }));
   return (
     <section>
+      <div className="admin-sort">
+        <span className="cap">View</span>
+        <button className={view === "list" ? "on" : ""} onClick={() => setView("list")}>List</button>
+        <button className={view === "calendar" ? "on" : ""} onClick={() => setView("calendar")}>Calendar</button>
+      </div>
+      {view === "calendar" && <RankCalendar days={stats} today={today} onOpen={setDay} />}
+      {view === "list" && <>
       <div className="admin-sort">
         <span className="cap">Sort by</span>
         {(["date", "stars", "solved", "players"] as const).map((s) => (
@@ -304,7 +355,7 @@ function Rankings({ data, puzzleOf, results, feedback }: {
             {rows.map((r, i) => (
               <tr key={r.p.date}>
                 <td>{i + 1}</td>
-                <td><strong>No. {r.p.number}</strong> {dmy(r.p.date)}<br /><span className="muted">{data.people.get(r.p.start)?.name} to {data.people.get(r.p.target)?.name}</span></td>
+                <td><strong>No. {r.p.number}</strong> {dmy(r.p.date)}<span className="rank-pair"><PersonBtn id={r.p.start} /><span className="muted">to</span><PersonBtn id={r.p.target} /></span></td>
                 <td>{r.stars == null ? "-" : <>{fmt(r.stars, 1)} <span className="muted">({r.ratings})</span></>}</td>
                 <td>{r.players}</td>
                 <td>{r.solvedPct == null ? "-" : `${r.solvedPct}%`}</td>
@@ -315,7 +366,21 @@ function Rankings({ data, puzzleOf, results, feedback }: {
           </tbody>
         </table>
       </div>
-      <p className="muted admin-note">Counts players who played inside Claude while signed in. Each player counts once per day.</p>
+      </>}
+      {day && (
+        <div className="admin-editor" role="dialog" aria-label={`No. ${day.number}`} onClick={(e) => e.target === e.currentTarget && setDay(null)}>
+          <div className="admin-editor-inner day-card">
+            <div className="admin-head"><h2>No. {day.number} · {dmy(day.date)}</h2><button className="btn" onClick={() => setDay(null)}>Close</button></div>
+            <span className="rank-pair">{day.start && <PersonBtn id={day.start.id} />}<span className="muted">to</span>{day.target && <PersonBtn id={day.target.id} />}</span>
+            <dl className="hero-facts">
+              <div><dt>Stars</dt><dd>{day.stars == null ? "No ratings yet" : `${day.stars.toFixed(1)} from ${day.ratings}`}</dd></div>
+              <div><dt>Players</dt><dd>{day.players}</dd></div>
+              <div><dt>Solved</dt><dd>{day.solvedPct == null ? "-" : `${day.solvedPct}%`}</dd></div>
+            </dl>
+          </div>
+        </div>
+      )}
+      {profile && <ProfileDialog person={profile} links={data.g.get(profile.id)?.length ?? 0} onClose={() => setProfile(null)} />}
     </section>
   );
 }
