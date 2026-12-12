@@ -11,6 +11,8 @@ type Data = { people: Map<string, Person>; g: Graph; puzzles: Puzzle[] };
 type Result = { solved: boolean; steps: number; archive?: boolean };
 type Fb = { rating: number | null; suggestion: string; at?: string };
 type Tab = "puzzles" | "rankings" | "requests";
+/** 2026-12-14 -> 14/12/26 */
+const dmy = (iso: string) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}/${iso.slice(2, 4)}`;
 
 export function Admin({ onBack }: { onBack: () => void }) {
   const [allowed, setAllowed] = useState<boolean | null>(null);
@@ -121,7 +123,7 @@ function PuzzleList({ data, puzzleOf, onEdit }: { data: Data; puzzleOf: (p: Puzz
           const s = data.people.get(p.start), t = data.people.get(p.target);
           return (
             <li key={p.date} className={p.date === today ? "is-today" : ""}>
-              <span className="admin-date"><strong>No. {p.number}</strong>{p.date}{p.date === today && <em>Today</em>}</span>
+              <span className="admin-date"><strong>No. {p.number}</strong>{dmy(p.date)}{p.date === today && <em>Today</em>}</span>
               <span className="admin-pair"><Face p={s} />{s?.name}<span className="muted">to</span><Face p={t} />{t?.name}</span>
               <span className="admin-meta">{p.shortest} moves{p.edited && <em className="tag-edit">Edited</em>}</span>
               <button className="btn" onClick={() => onEdit(p.date)}>Edit</button>
@@ -213,10 +215,10 @@ function Editor({ data, date, current, initialTarget, onClose, onSaved }: {
   }
 
   return (
-    <div className="admin-editor" role="dialog" aria-label={`Edit puzzle for ${date}`}>
+    <div className="admin-editor" role="dialog" aria-label={`Edit puzzle for ${dmy(date)}`}>
       <div className="admin-editor-inner">
         <div className="admin-head">
-          <h2>No. {current.number} · {date}</h2>
+          <h2>No. {current.number} · {dmy(date)}</h2>
           <button className="btn" onClick={onClose}>Close</button>
         </div>
         {date <= today && <p className="warn">This day has already started. Players who began it keep their saved game; others get the new puzzle.</p>}
@@ -298,7 +300,7 @@ function Rankings({ data, puzzleOf, results, feedback }: {
             {rows.map((r, i) => (
               <tr key={r.p.date}>
                 <td>{i + 1}</td>
-                <td><strong>No. {r.p.number}</strong> {r.p.date}<br /><span className="muted">{data.people.get(r.p.start)?.name} to {data.people.get(r.p.target)?.name}</span></td>
+                <td><strong>No. {r.p.number}</strong> {dmy(r.p.date)}<br /><span className="muted">{data.people.get(r.p.start)?.name} to {data.people.get(r.p.target)?.name}</span></td>
                 <td>{r.stars == null ? "-" : <>{fmt(r.stars, 1)} <span className="muted">({r.ratings})</span></>}</td>
                 <td>{r.players}</td>
                 <td>{r.solvedPct == null ? "-" : `${r.solvedPct}%`}</td>
@@ -339,7 +341,7 @@ function Requests({ data, feedback, overrides, onSchedule }: {
         return (
           <li key={k}>
             <span className="admin-pair">{p ? <Face p={p} /> : <span className="admin-face" />}<strong>{t.text}</strong></span>
-            <span className="admin-meta">{t.count} {t.count === 1 ? "request" : "requests"} · last {t.last}</span>
+            <span className="admin-meta">{t.count} {t.count === 1 ? "request" : "requests"} · last {dmy(t.last)}</span>
             {p ? (scheduled.has(p.id)
               ? <span className="muted">Already a target</span>
               : <button className="btn" onClick={() => onSchedule(p.id)}>Use as target</button>)
