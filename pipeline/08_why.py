@@ -51,8 +51,45 @@ def plausible(sentence, person):
     return not (born and years and max(years) < born)
 
 
-def best(sents, pats, person=None):
-    hits = [s for s in sents if any(p.search(s) for p in pats) and (person is None or plausible(s, person))]
+def year(text):
+    m = re.search(r"(\d{1,4})", text or "")
+    if not m:
+        return None
+    return -int(m.group(1)) if "BC" in text else int(m.group(1))
+
+
+def overlap(a, b):
+    """True when the two lifetimes overlap (unknown dates count as overlapping)."""
+    ab, bb = year(a.get("born")), year(b.get("born"))
+    if ab is None or bb is None:
+        return True
+    ad, bd = year(a.get("died")) or 9999, year(b.get("died")) or 9999
+    return ab <= bd and bb <= ad
+
+
+def owner_pattern(p):
+    # The sentence must also be about the article's own subject: their full name, their
+    # surname ("Nietzsche"), the name before " of " ("Louis XIV"), or a sentence that
+    # starts with a pronoun, which on their own page means them.
+    name = p["name"]
+    forms = {name, name.split(" of ")[0]}
+    last = re.sub(r"\s*\(.*?\)", "", name).split()[-1]
+    if not re.fullmatch(r"[IVXL]+|Jr\.?|Sr\.?", last) and len(last) > 2:
+        forms.add(last)
+    alts = "|".join(re.escape(f) for f in sorted(forms, key=len, reverse=True))
+    return re.compile(r"(?<![\w-])(?:" + alts + r")(?![\w-])|^(?:He|She|His|Her)\b")
+
+
+def best(sents, pats, person=None, owner=None):
+    """A sentence from owner's article that explains the link to person.
+
+    It must name the other person, refer to the owner, and when their lives didn't overlap,
+    say how one shaped the other (influenced, admired, criticised...).
+    """
+    own = owner_pattern(owner) if owner else None
+    need_key = owner is not None and person is not None and not overlap(owner, person)
+    hits = [s for s in sents if any(p.search(s) for p in pats) and (person is None or plausible(s, person))
+            and (own is None or own.search(s)) and (not need_key or KEY.search(s))]
     if not hits:
         return None
     pool = hits
@@ -72,7 +109,7 @@ def main():
     links = load("links.json")
     for l in links:
         a, b = l["a"], l["b"]
-        sa, sb = best(sents[a], pats[b], people[b]), best(sents[b], pats[a], people[a])
+        sa, sb = best(sents[a], pats[b], people[b], people[a]), best(sents[b], pats[a], people[a], people[b])
         # A sentence can give a vaguely labelled link a real reason ("Contemporary" -> "Spouse").
         # Off by default: the keyword rules misread too many sentences (RELABEL=1 to try).
         for field, sent in (("reasonAB", sa), ("reasonBA", sb)) if os.environ.get("RELABEL") else ():

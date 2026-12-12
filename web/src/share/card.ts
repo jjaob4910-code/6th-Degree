@@ -45,7 +45,7 @@ function drawLogo(ctx: CanvasRenderingContext2D, x: number, y: number, k: number
   ctx.restore();
 }
 
-export async function drawCard(o: { number: number; start: Person; target: Person; result: FinishResult; path: string[]; practice?: boolean }): Promise<Blob> {
+export async function drawCard(o: { number: number; start: Person; target: Person; result: FinishResult; path: string[]; practice?: boolean; spare?: string }): Promise<Blob> {
   await document.fonts?.ready;
   const c = document.createElement("canvas");
   c.width = W; c.height = H;
@@ -115,7 +115,61 @@ export async function drawCard(o: { number: number; start: Person; target: Perso
       ctx.fillText(String(i + 1), x + 18, y + ts * 0.32);
     }
   }));
-  spare.forEach(([col, row]) => tile(col, row, (x, y) => { ctx.fillStyle = TILE_EMPTY; ctx.fillRect(x, y, ts, ts); }));
+  const quad = [[0, 2], [1, 2], [0, 3], [1, 3]].every(([c2, r2]) => !used.has(`${c2},${r2}`));
+  fillSpare(o.spare ?? "plain", spare, quad);
+
+  function fillSpare(kind: string, spare: [number, number][], quad: boolean) {
+    const rest = quad ? spare.filter(([c2, r2]) => !(c2 < 2 && r2 >= 2)) : spare;
+    const plain = (cells: [number, number][]) => cells.forEach(([col, row]) => tile(col, row, (x, y) => { ctx.fillStyle = TILE_EMPTY; ctx.fillRect(x, y, ts, ts); }));
+    const [qx, qy] = at(0, 2);
+    const box = (f: () => void) => { ctx.save(); ctx.beginPath(); ctx.roundRect(qx, qy, bw, bw, 16); ctx.clip(); f(); ctx.restore(); };
+    const moves = o.result.steps, short = o.result.shortest;
+    if (kind === "stats" && quad) {
+      plain(rest);
+      box(() => {
+        ctx.fillStyle = INK; ctx.fillRect(qx, qy, bw, bw);
+        ctx.textAlign = "left"; ctx.fillStyle = "rgba(241,238,231,.6)"; ctx.font = `600 20px ${MONO}`;
+        ctx.fillText("MY MOVES", qx + 28, qy + 50);
+        ctx.fillStyle = PAPER; ctx.font = `700 ${bw * 0.42}px ${SANS}`;
+        ctx.fillText(o.result.solved ? String(moves) : "X", qx + 22, qy + bw * 0.58);
+        ctx.fillStyle = "rgba(241,238,231,.6)"; ctx.font = `600 20px ${MONO}`;
+        ctx.fillText(`SHORTEST ${short}`, qx + 28, qy + bw - 76);
+        for (let i = 0; i < 6; i++) {
+          ctx.beginPath(); ctx.arc(qx + 40 + i * 38, qy + bw - 38, 12, 0, Math.PI * 2);
+          if (i < moves) { ctx.fillStyle = i < short ? "#3c9a50" : "#e8743b"; ctx.fill(); }
+          else { ctx.strokeStyle = "rgba(241,238,231,.5)"; ctx.lineWidth = 3; ctx.stroke(); }
+        }
+      });
+    } else if (kind === "invite" && quad) {
+      plain(rest);
+      ctx.save(); ctx.strokeStyle = MUTED; ctx.lineWidth = 4; ctx.setLineDash([14, 12]);
+      ctx.beginPath(); ctx.roundRect(qx + 2, qy + 2, bw - 4, bw - 4, 16); ctx.stroke(); ctx.restore();
+      ctx.textAlign = "center"; ctx.fillStyle = INK; ctx.font = `700 ${bw * 0.4}px ${SANS}`;
+      ctx.fillText("?", qx + bw / 2, qy + bw * 0.55);
+      ctx.font = `600 24px ${MONO}`; ctx.fillStyle = MUTED; ctx.fillText("YOUR ROUTE", qx + bw / 2, qy + bw * 0.78);
+    } else if (kind === "loops") {
+      const cols = ["#e8743b", "#3c9a50", "#4a7be0", "#d4a72c"];
+      spare.forEach(([col, row], i) => tile(col, row, (x, y) => {
+        ctx.fillStyle = TILE_EMPTY; ctx.fillRect(x, y, ts, ts);
+        ctx.strokeStyle = cols[(i + col) % 4]; ctx.lineWidth = 9; ctx.lineCap = "round";
+        const k = ts / 46; ctx.beginPath();
+        ctx.moveTo(x + 4 * k, y + ts / 2);
+        ctx.bezierCurveTo(x + 18 * k, y + ts / 2 - 18 * k, x + 8 * k, y + ts / 2 + 22 * k, x + 23 * k, y + ts / 2);
+        ctx.bezierCurveTo(x + 38 * k, y + ts / 2 - 22 * k, x + 28 * k, y + ts / 2 + 18 * k, x + 42 * k, y + ts / 2);
+        ctx.stroke();
+      }));
+    } else if (kind === "faces" && quad) {
+      plain(rest);
+      // the people moved through, as small duotone circles in the spare block
+      box(() => { ctx.fillStyle = INK; ctx.fillRect(qx, qy, bw, bw); });
+      const n = Math.max(1, between.length), cs = Math.min(110, (bw - 60) / Math.ceil(Math.sqrt(n)));
+      between.forEach((id, i) => {
+        const per = Math.ceil(Math.sqrt(n)), cx = qx + 40 + (i % per) * (cs + 14) + cs / 2, cy = qy + 40 + Math.floor(i / per) * (cs + 14) + cs / 2;
+        ctx.beginPath(); ctx.arc(cx, cy, cs / 2, 0, Math.PI * 2); ctx.fillStyle = hueFor(id); ctx.fill();
+        ctx.fillStyle = "#fff"; ctx.font = `700 ${cs * 0.4}px ${SANS}`; ctx.textAlign = "center"; ctx.fillText(String(i + 1), cx, cy + cs * 0.14);
+      });
+    } else plain(spare);
+  }
 
   // Dotted red pen line: start, through each move (away from its number), to the target.
   const spot = (col: number, row: number): [number, number] => { const [x, y] = at(col, row); return [x + ts * 0.62, y + ts * 0.66]; };
