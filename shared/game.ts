@@ -157,8 +157,15 @@ export function visibleNeighbours(
   distToTarget: Map<string, number>,
 ): Neighbour[] {
   const all = g.get(personId) ?? [];
-  if (all.length <= MAX_CARDS) return all;
   const rand = seeded(`${date}:${personId}`);
+  if (all.length <= MAX_CARDS) {
+    const few = [...all];
+    for (let i = few.length - 1; i > 0; i--) {
+      const j = Math.floor(rand() * (i + 1));
+      [few[i], few[j]] = [few[j], few[i]];
+    }
+    return few;
+  }
   const shuffled = [...all].sort((x, y) => (x.id < y.id ? -1 : 1));
   for (let i = shuffled.length - 1; i > 0; i--) {
     const j = Math.floor(rand() * (i + 1));
@@ -170,6 +177,11 @@ export function visibleNeighbours(
   for (const n of shuffled) {
     if (picked.length >= MAX_CARDS) break;
     if (n !== closer) picked.push(n);
+  }
+  // Mix the order so the card that moves closer is not always in the same place.
+  for (let i = picked.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [picked[i], picked[j]] = [picked[j], picked[i]];
   }
   return picked;
 }
