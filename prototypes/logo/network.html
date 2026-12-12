@@ -1,0 +1,28 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<style>
+body{margin:0;background:#f1eee7;color:#1d1c17;font-family:"Inter Tight",system-ui,sans-serif;padding:32px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1100px}
+.c{background:#faf8f3;border:1.5px solid #dcd7cb;padding:20px}
+.big{display:grid;place-items:center;height:200px}
+.lock{display:flex;align-items:center;gap:10px;margin-top:14px}
+.wm{font:700 20px/1 "Inter Tight",system-ui;letter-spacing:-.03em}
+.icons{display:flex;gap:8px;margin-top:12px}
+.icons span{width:44px;height:44px;border-radius:10px;background:#1d1c17;display:grid;place-items:center}
+.icons span.l{background:#faf8f3;border:1.5px solid #dcd7cb}
+.tag{font:600 12px "IBM Plex Mono",monospace;color:#d93a2b;letter-spacing:.06em;margin-top:12px}
+</style></head><body><div class="grid" id="g"></div>
+<script>
+const O="#ff5a1f",B="#5b7cfa",Y="#f2c84b",T="#7fb5ae",P="#e39d7d",K="currentColor";
+const dot=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
+const ln=d=>`<path d="${d}" fill="none" stroke="${K}" stroke-width="1.6" stroke-linecap="round"/>`;
+const L={
+"A · Thread of six":`<svg viewBox="0 0 100 60">${ln("M6 44 C14 10 24 10 30 30 S46 54 52 30 S66 6 74 26 S88 50 94 16")}${[[6,44,5,K],[19,17,4.5,O],[30,30,4,Y],[45,46,4.5,B],[60,15,4,T],[74,26,4.5,P],[94,16,5,K]].map(a=>dot(...a)).join("")}</svg>`,
+"B · Profile network":`<svg viewBox="0 0 80 80">${ln("M16 66 C8 48 6 30 18 18 C30 6 52 6 62 20 C66 28 64 34 68 40 L64 44 C66 48 64 50 62 52 C64 56 60 58 58 58 C58 64 52 66 44 66")}${ln("M20 22 L38 36 L52 14 M38 36 L62 30 M38 36 L30 56 L50 62")}${dot(20,22,5,K)+dot(38,36,8,O)+dot(52,14,4.5,P)+dot(62,30,2.6,K)+dot(30,56,4.5,Y)+dot(50,62,4.5,B)}</svg>`,
+"C · Arc hops":`<svg viewBox="0 0 100 50">${["M8 40 A9 9 0 0 1 26 40","M26 40 A9 9 0 0 1 44 40","M44 40 A9 9 0 0 1 62 40","M62 40 A9 9 0 0 1 80 40","M80 40 A6 6 0 0 1 92 40"].map((d,i)=>`<path d="${d}" fill="none" stroke="${[O,Y,B,T,P][i]}" stroke-width="2.2"/>`).join("")}${ln("M8 40 C30 -4 70 -4 92 40")}${[8,26,44,62,80,92].map((x,i)=>dot(x,40,i==0||i==5?4.5:3,K)).join("")}</svg>`,
+"D · Hub of six":`<svg viewBox="0 0 80 80">${[...Array(6)].map((_,i)=>{const a=i*Math.PI/3-Math.PI/2,x=40+28*Math.cos(a),y=40+28*Math.sin(a);return ln(`M40 40 L${x} ${y}`)+dot(x,y,[6,4,5,4,6,4][i],[O,Y,B,T,P,K][i])}).join("")}${dot(40,40,7,K)}</svg>`,
+"E · Constellation path":`<svg viewBox="0 0 90 70"><g opacity=".35">${ln("M10 12 L30 40 M30 40 L58 22 M58 22 L80 50 M30 40 L44 62 M44 62 L80 50 M10 12 L58 22")}</g>${ln("M10 58 L30 40 L58 22 L80 50 L84 14")}${dot(10,12,3,K)+dot(44,62,3,K)+dot(10,58,5,K)+dot(30,40,5,O)+dot(58,22,7,B)+dot(80,50,5,Y)+dot(84,14,5,K)}</svg>`,
+"F · Face to face":`<svg viewBox="0 0 100 70">${ln("M8 64 C4 40 10 14 24 10 C34 8 36 18 38 24 L35 28 C37 31 35 33 34 35 C36 38 33 40 32 41 C33 46 30 48 26 48 C30 56 50 58 52 48 C48 48 46 46 47 41 C46 40 43 38 45 35 C44 33 42 31 44 28 L41 24 C44 18 46 8 56 10 C70 14 76 40 72 64")}${dot(24,10,4,K)+dot(10,40,4,O)+dot(26,48,3.5,Y)+dot(52,48,3.5,B)+dot(70,40,4,T)+dot(56,10,4,K)}</svg>`,
+};
+let h="";for(const [k,v] of Object.entries(L)){const sm=v.replace("<svg ",'<svg width="34" height="34" ');h+=`<div class="c"><div class="big">${v.replace("<svg ",'<svg width="180" height="160" ')}</div><div class="lock">${v.replace("<svg ",'<svg width="44" height="32" ')}<span class="wm">The Sixth Degree</span></div><div class="icons"><span style="color:#f0ece2">${sm}</span><span class="l">${sm}</span></div><div class="tag">${k}</div></div>`}
+document.getElementById("g").innerHTML=h;
+</script></body></html>
