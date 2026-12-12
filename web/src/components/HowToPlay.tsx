@@ -1,16 +1,19 @@
 import type React from "react";
 import { MAX_STEPS } from "../../../shared/game";
 import { Dialog } from "./Dialog";
+import { Portrait } from "./Portrait";
+import type { Person } from "../../../shared/game";
 
 const S = { fill: "none", stroke: "currentColor", strokeWidth: 2 } as const;
 
-function PathPic() {
+function PathPic({ start, target }: { start?: Person; target?: Person }) {
+  if (!start || !target) return null;
   return (
-    <svg viewBox="0 0 120 56" aria-hidden="true">
-      <path d="M22 28 C45 6 60 50 98 28" {...S} strokeDasharray="2 6" strokeLinecap="round" className="ht-red" />
-      <circle cx="18" cy="28" r="13" className="ht-ink" /><text x="18" y="32" className="ht-lbl inv">S</text>
-      <circle cx="102" cy="28" r="13" className="ht-ink" /><text x="102" y="32" className="ht-lbl inv">T</text>
-    </svg>
+    <span className="ht-path">
+      <svg viewBox="0 0 120 56" aria-hidden="true"><path d="M30 28 C50 6 70 50 90 28" {...S} strokeDasharray="2 6" strokeLinecap="round" className="ht-red" /></svg>
+      <Portrait id={start.id} name={start.name} image={start.image} className="ht-face" />
+      <Portrait id={target.id} name={target.name} image={target.image} className="ht-face right" />
+    </span>
   );
 }
 function CardsPic() {
@@ -51,23 +54,23 @@ function BackPic() {
   );
 }
 
-const STEPS: [() => React.ReactElement, React.ReactNode][] = [
-  [PathPic, <>Link the <strong>start</strong> person to the <strong>target</strong>. Same pair for everyone, every day.</>],
-  [CardsPic, <>Each card is someone your current person is connected to, with the reason.</>],
+const STEPS: [(p: { start?: Person; target?: Person }) => React.ReactElement | null, React.ReactNode][] = [
+  [PathPic, <>Link the <strong>start</strong> person to the <strong>target</strong>.</>],
+  [CardsPic, <>Each card is someone your current person is connected to.</>],
   [GoPic, <>Tap a card to see when and where they lived. Tap <strong>Go</strong> to move there.</>],
-  [MovesPic, <>Reach the target in <strong>{MAX_STEPS} moves</strong> or fewer. Move {MAX_STEPS + 1} is a fail.</>],
-  [BackPic, <><strong>Back</strong> is allowed, but it costs a move too.</>],
+  [MovesPic, <>Reach the target in <strong>{MAX_STEPS} moves</strong> or fewer. More than {MAX_STEPS} is a fail.</>],
+  [BackPic, <><strong>Back</strong> is allowed, but it costs a move.</>],
 ];
 
-export function HowToPlay({ onClose }: { onClose: () => void }) {
+export function HowToPlay({ onClose, start, target }: { onClose: () => void; start?: Person; target?: Person }) {
   return (
     <Dialog title="How to play" onClose={onClose}>
       <ol className="howto-v">
         {STEPS.map(([Pic, text], i) => (
-          <li key={i}><span className="ht-pic"><Pic /></span><span className="ht-txt"><b className="ht-n">{i + 1}</b>{text}</span></li>
+          <li key={i}><span className="ht-pic"><Pic start={start} target={target} /></span><span className="ht-txt"><b className="ht-n">{i + 1}</b>{text}</span></li>
         ))}
       </ol>
-      <p className="muted">The target's photo, birth date and origins at the top are your clues. A new puzzle arrives at midnight.</p>
+      <p className="muted">Use the target's photo, birth date and origins as clues. New puzzle resets at midnight.</p>
     </Dialog>
   );
 }
