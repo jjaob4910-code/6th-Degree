@@ -3,6 +3,7 @@ import { MAX_STEPS, type Card, type FinishResult, type Person } from "../../shar
 import { ShortRoute } from "./components/ShortRoute";
 import { localDateISO, source, type PersonView, type Today } from "./api";
 import { recordResult } from "./cloud";
+import { dmy } from "./dates";
 import { Admin } from "./components/Admin";
 import { ArchiveDialog } from "./components/ArchiveDialog";
 import { FlipCard } from "./components/FlipCard";
@@ -172,7 +173,7 @@ export default function App() {
     <div className="app">
       <header className="top">
         <a className="brand" href="#" aria-label="The Sixth Degree, go to today's puzzle" onClick={goToday}><Logo /><span>The Sixth Degree</span></a>
-        {today && <span className="cap issue">{archive != null && <span className="tag">Archive</span>}No. {today.number}</span>}
+        {today && <span className="cap issue">{archive != null && <span className="tag" title={dmy(today.date)}>Archive</span>}No. {today.number}</span>}
         <div className="top-actions">
           <button className="icon-btn" aria-label="How to play" onClick={() => setDialog("help")}><HelpIcon /></button>
           <button className="icon-btn" aria-label="Archive" onClick={() => setDialog("archive")}><CalendarIcon /></button>

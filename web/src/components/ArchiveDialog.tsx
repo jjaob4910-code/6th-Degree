@@ -3,6 +3,7 @@ import { localDateISO, source, type ArchiveDay } from "../api";
 import { BackIcon } from "../icons";
 import { dayStatus } from "../storage";
 import { Dialog } from "./Dialog";
+import { dmy } from "../dates";
 import { Portrait } from "./Portrait";
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -17,6 +18,7 @@ export function ArchiveDialog({ current, onPick, onClose }: { current: string; o
   const [error, setError] = useState<string | null>(null);
   const today = localDateISO();
   const [month, setMonth] = useState(ym(current));
+  const [focus, setFocus] = useState(current);
   useEffect(() => { source.archive().then(setDays).catch((e) => setError(e.message)); }, []);
   const status = useMemo(dayStatus, []);
   const byDate = useMemo(() => new Map((days ?? []).map((d) => [d.date, d])), [days]);
@@ -47,7 +49,9 @@ export function ArchiveDialog({ current, onPick, onClose }: { current: string; o
               <li key={date}>
                 {day ? (
                   <button className={cls} onClick={() => onPick(date)}
-                    aria-label={`No. ${day.number}, ${MONTHS[m - 1]} ${i + 1}${day.target ? `, find ${day.target.name}` : ""}${st ? `, ${LABEL[st]}` : ""}${date === today ? ", today" : ""}`}>
+                    title={`${dmy(date)} · No. ${day.number}`}
+                    onMouseEnter={() => setFocus(date)} onFocus={() => setFocus(date)}
+                    aria-label={`No. ${day.number}, ${dmy(date)}${day.target ? `, find ${day.target.name}` : ""}${st ? `, ${LABEL[st]}` : ""}${date === today ? ", today" : ""}`}>
                     {day.target && <Portrait id={day.target.id} name={day.target.name} image={day.target.image} className="cal-face" />}
                     <span className="cal-num">{i + 1}</span>
                   </button>
@@ -56,6 +60,13 @@ export function ArchiveDialog({ current, onPick, onClose }: { current: string; o
             );
           })}
         </ol>
+      )}
+      {byDate.get(focus) && (
+        <p className="cal-caption" aria-hidden="true">
+          <strong>{dmy(focus)}</strong> · No. {byDate.get(focus)!.number}
+          {byDate.get(focus)!.target && <> · Find {byDate.get(focus)!.target!.name}</>}
+          {status[focus] && <> · {LABEL[status[focus]]}</>}
+        </p>
       )}
       <ul className="cal-key">
         <li><span className="dot is-solved" />Solved</li>

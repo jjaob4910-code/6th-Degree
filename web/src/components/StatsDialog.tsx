@@ -1,3 +1,4 @@
+import { dmy } from "../dates";
 import { history, streaks } from "../storage";
 import { Dialog } from "./Dialog";
 
@@ -15,7 +16,7 @@ export function StatsDialog({ onClose }: { onClose: () => void }) {
       {recent.length > 0 ? (
         <ul className="history">
           {recent.map((h) => (
-            <li key={h.date}><span>#{h.number} · {h.date}</span><span>{h.solved ? `${h.steps} connections` : "Out of steps"}</span></li>
+            <li key={h.date}><span>#{h.number} · {dmy(h.date)}</span><span>{h.solved ? `${h.steps} connections` : "Out of steps"}</span></li>
           ))}
         </ul>
       ) : <p className="muted">No games yet. Your results are kept in this browser only.</p>}

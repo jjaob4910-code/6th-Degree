@@ -432,3 +432,5 @@ span.admin-face { background: var(--line); }
   .admin-list .admin-pair { grid-column: 1 / -1; order: 3; }
   .admin-list .admin-meta { display: none; }
 }
+.cal-caption { margin: 12px 0 0; font-size: 14px; text-align: center; }
+.cal-caption strong { font-family: var(--mono); }

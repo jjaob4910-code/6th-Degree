@@ -1,3 +1,4 @@
+import { dmy } from "../dates";
 import { useEffect, useMemo, useState } from "react";
 import { distancesFrom, shortestRoute, MAX_STEPS, type Graph, type Person, type Puzzle } from "../../../shared/game";
 import { local, localDateISO } from "../api";
@@ -11,8 +12,6 @@ type Data = { people: Map<string, Person>; g: Graph; puzzles: Puzzle[] };
 type Result = { solved: boolean; steps: number; archive?: boolean };
 type Fb = { rating: number | null; suggestion: string; at?: string };
 type Tab = "puzzles" | "rankings" | "requests";
-/** 2026-12-14 -> 14/12/26 */
-const dmy = (iso: string) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}/${iso.slice(2, 4)}`;
 
 export function Admin({ onBack }: { onBack: () => void }) {
   const [allowed, setAllowed] = useState<boolean | null>(null);
@@ -268,7 +267,7 @@ function Rankings({ data, puzzleOf, results, feedback }: {
   data: Data; puzzleOf: (p: Puzzle) => Puzzle & { edited: boolean };
   results: Record<string, Record<string, Result>>; feedback: Record<string, Record<string, Fb>>;
 }) {
-  const [sort, setSort] = useState<"stars" | "solved" | "players">("stars");
+  const [sort, setSort] = useState<"date" | "stars" | "solved" | "players">("date");
   const today = localDateISO();
   const rows = data.puzzles.filter((p) => p.date <= today).map((p0) => {
     const p = puzzleOf(p0);
@@ -283,19 +282,20 @@ function Rankings({ data, puzzleOf, results, feedback }: {
     };
   });
   const key = (r: (typeof rows)[number]) => (sort === "stars" ? r.stars : sort === "solved" ? r.solvedPct : r.players) ?? -1;
-  rows.sort((a, b) => key(b) - key(a));
+  // Date: newest first. Others: highest first, newest first on ties.
+  rows.sort((a, b) => (sort === "date" ? 0 : key(b) - key(a)) || b.p.date.localeCompare(a.p.date));
   const fmt = (n: number | null, d = 0) => (n == null ? "-" : n.toFixed(d));
   return (
     <section>
       <div className="admin-sort">
         <span className="cap">Sort by</span>
-        {(["stars", "solved", "players"] as const).map((s) => (
-          <button key={s} className={sort === s ? "on" : ""} onClick={() => setSort(s)}>{s === "stars" ? "Stars" : s === "solved" ? "Solve rate" : "Players"}</button>
+        {(["date", "stars", "solved", "players"] as const).map((s) => (
+          <button key={s} className={sort === s ? "on" : ""} onClick={() => setSort(s)}>{s === "date" ? "Date" : s === "stars" ? "Stars" : s === "solved" ? "Solve rate" : "Players"}</button>
         ))}
       </div>
       <div className="admin-table-wrap">
         <table className="admin-table">
-          <thead><tr><th>Rank</th><th>Puzzle</th><th>Stars</th><th>Players</th><th>Solved</th><th>Avg moves</th><th>Shortest</th></tr></thead>
+          <thead><tr><th>{sort === "date" ? "#" : "Rank"}</th><th>Puzzle</th><th>Stars</th><th>Players</th><th>Solved</th><th>Avg moves</th><th>Shortest</th></tr></thead>
           <tbody>
             {rows.map((r, i) => (
               <tr key={r.p.date}>
