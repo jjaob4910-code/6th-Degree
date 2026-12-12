@@ -490,3 +490,5 @@ span.admin-face { background: var(--line); }
 
 .hero-foot { min-width: 0; }
 @media (min-width: 760px) { .hero-foot { grid-column: 2; } .hero { grid-template-rows: auto auto; } .hero-photo { grid-row: span 2; } .hero-text { align-self: end; } .hero-foot { align-self: start; } }
+.admin-step{display:grid;gap:6px}
+.admin-step img{border-radius:8px}

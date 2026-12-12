@@ -37,6 +37,7 @@ const post = <T,>(path: string, b: unknown) => api<T>(path, { method: "POST", bo
 export type AdminStatus = { configured: boolean; authed: boolean };
 export const adminStatus = () => api<AdminStatus>("/api/admin?a=status");
 export const adminLogin = (password: string, code: string) => post("/api/admin?a=login", { password, code });
+export const adminSetup = (password: string, secret: string, code: string) => post("/api/admin?a=setup", { password, secret, code });
 export const adminLogout = () => post("/api/admin?a=logout", {});
 let adminDataP: Promise<Record<string, Record<string, Record<string, unknown>>>> | undefined;
 

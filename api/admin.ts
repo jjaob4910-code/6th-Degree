@@ -1,14 +1,18 @@
 import {
-  adminConfigured, body, clearCookie, codeOk, db, isAdmin, json, okDate, passwordOk, sessionCookie, upsert,
+  body, clearCookie, codeOk, config, db, hashPassword, isAdmin, remember, json, newSessionSecret, okDate, passwordOk, sessionCookie, upsert,
 } from "./_lib.js";
 
-// Owner-only. Login needs the password AND a current authenticator code; the session is an
-// HttpOnly, Secure, SameSite=Strict cookie signed with SESSION_SECRET and lasts 12 hours.
+// Owner-only. Sign-in needs the password AND a current authenticator code. The first visit to
+// /#admin sets both up (once). The session is an HttpOnly, Secure, SameSite=Strict cookie that lasts 12 hours.
 
 export async function GET(req: Request) {
   const a = new URL(req.url).searchParams.get("a");
-  if (a === "status") return json({ configured: adminConfigured(), authed: isAdmin(req) });
-  if (!isAdmin(req)) return json({ error: "Not found" }, 404);
+  if (a === "status") {
+    const c = await config().catch(() => undefined);
+    if (c === undefined) return json({ error: "Database not available" }, 503);
+    return json({ configured: !!c, authed: await isAdmin(req) });
+  }
+  if (!(await isAdmin(req))) return json({ error: "Not found" }, 404);
   if (a !== "data") return json({ error: "Not found" }, 404);
   try {
     const [res, fb, po] = await Promise.all([
@@ -40,24 +44,46 @@ export async function POST(req: Request) {
   const origin = req.headers.get("origin");
   if (origin && new URL(origin).host !== new URL(req.url).host) return json({ error: "Forbidden" }, 403);
 
+  if (a === "setup") {
+    // One time only: the first completed setup claims the admin account.
+    if (await config()) return json({ error: "Admin is already set up" }, 409);
+    const b = await body(req).catch(() => ({} as Record<string, unknown>));
+    const password = String(b.password ?? ""), secret = String(b.secret ?? ""), code = String(b.code ?? "");
+    if (password.length < 10) return json({ error: "Use a password of at least 10 characters" }, 400);
+    if (!/^[A-Z2-7]{32}$/.test(secret)) return json({ error: "Reload the page and try again" }, 400);
+    if (!codeOk(code, secret)) return json({ error: "That code doesn't match. Try the newest code in your app." }, 400);
+    const cfg = { passwordHash: hashPassword(password), totp: secret, session: newSessionSecret() };
+    try {
+      await db("admin_config", {
+        method: "POST", headers: { prefer: "return=minimal" },
+        body: JSON.stringify({ id: 1, password_hash: cfg.passwordHash, totp_secret: cfg.totp, session_secret: cfg.session }),
+      });
+    } catch {
+      return json({ error: "Admin is already set up" }, 409);
+    }
+    remember(cfg);
+    return json({ ok: true }, 200, { "set-cookie": sessionCookie(cfg) });
+  }
+
   if (a === "login") {
-    if (!adminConfigured()) return json({ error: "Admin login is not set up" }, 503);
+    const cfg = await config().catch(() => null);
+    if (!cfg) return json({ error: "Admin login is not set up" }, 503);
     const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "?";
     const rec = tries.get(ip);
     if (rec && rec.n >= 5 && Date.now() - rec.t < 15 * 60e3) return json({ error: "Too many tries. Wait 15 minutes." }, 429);
     const b = await body(req).catch(() => ({} as Record<string, unknown>));
-    const ok = passwordOk(String(b.password ?? "")) && codeOk(String(b.code ?? ""));
+    const ok = passwordOk(String(b.password ?? ""), cfg) && codeOk(String(b.code ?? ""), cfg.totp);
     await new Promise((r) => setTimeout(r, 400));
     if (!ok) {
       tries.set(ip, { n: (rec && Date.now() - rec.t < 15 * 60e3 ? rec.n : 0) + 1, t: Date.now() });
       return json({ error: "Wrong password or code" }, 401);
     }
     tries.delete(ip);
-    return json({ ok: true }, 200, { "set-cookie": sessionCookie() });
+    return json({ ok: true }, 200, { "set-cookie": sessionCookie(cfg) });
   }
   if (a === "logout") return json({ ok: true }, 200, { "set-cookie": clearCookie });
 
-  if (!isAdmin(req)) return json({ error: "Not found" }, 404);
+  if (!(await isAdmin(req))) return json({ error: "Not found" }, 404);
   if (a === "override") {
     try {
       const b = await body(req);
