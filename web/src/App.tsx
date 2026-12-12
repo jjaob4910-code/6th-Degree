@@ -179,7 +179,7 @@ export default function App() {
             <RouteLine nodes={routeNodes} target={{ id: today.target.id, name: today.target.name, image: today.target.image }}
               reached={current === today.target.id} />
             {done && !reviewing ? (
-              result ? <EndScreen number={today.number} result={result} start={today.start} target={today.target} path={game.path} onReview={() => setReviewing(true)}
+              result ? <EndScreen date={today.date} number={today.number} result={result} start={today.start} target={today.target} path={game.path} onReview={() => setReviewing(true)}
                 onArchive={() => setDialog("archive")} onToday={archive != null ? () => openDay(localDateISO()) : undefined} archive={archive != null} /> : <p className="loading">Checking your route...</p>
             ) : done ? (
               <section className="end">

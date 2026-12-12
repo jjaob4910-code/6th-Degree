@@ -36,7 +36,7 @@ export function packedImage(file: string): Promise<string | undefined> | null {
 export const imageUrl = (file: string) =>
   `${import.meta.env.VITE_IMAGE_BASE ?? (USE_API ? "/img/" : `${import.meta.env.BASE_URL}data/images/`)}${file}`;
 
-const USE_API = import.meta.env.VITE_DATA === "api";
+export const USE_API = import.meta.env.VITE_DATA === "api";
 
 class LocalSource implements DataSource {
   private loaded?: Promise<{ people: Map<string, Person>; g: Graph; puzzles: Puzzle[] }>;

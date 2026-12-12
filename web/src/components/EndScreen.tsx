@@ -1,3 +1,4 @@
+import { FeedbackBox } from "./FeedbackBox";
 import { useEffect, useState } from "react";
 import { shareText, type FinishResult, type Person } from "../../../shared/game";
 import { drawCard } from "../share/card";
@@ -20,8 +21,8 @@ function useCountdown() {
   return t;
 }
 
-export function EndScreen({ number, result, onReview, onArchive, onToday, archive, start, target, path }: {
-  number: number; result: FinishResult; onReview?: () => void; onArchive?: () => void; onToday?: () => void; archive?: boolean;
+export function EndScreen({ date, number, result, onReview, onArchive, onToday, archive, start, target, path }: {
+  date: string; number: number; result: FinishResult; onReview?: () => void; onArchive?: () => void; onToday?: () => void; archive?: boolean;
   start: Person; target: Person; path: string[];
 }) {
   const countdown = useCountdown();
@@ -121,6 +122,7 @@ export function EndScreen({ number, result, onReview, onArchive, onToday, archiv
       {archive
         ? <p className="countdown">Archive game: not counted in your streak.</p>
         : <p className="countdown">Next puzzle in <time>{countdown}</time></p>}
+      <FeedbackBox key={date} date={date} />
     </section>
   );
 }

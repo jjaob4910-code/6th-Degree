@@ -115,6 +115,21 @@ async function handle(req: Request, env: Env, ctx: ExecutionContext): Promise<Re
     return json({ person: ppl.get(m[1]), cards, dist: dist.get(m[1]) }, 200, { "cache-control": "public, max-age=300" });
   }
 
+  if (path === "/api/feedback" && req.method === "POST") {
+    let body: { date?: string; playerId?: string; rating?: unknown; suggestion?: unknown };
+    try { body = await req.json(); } catch { return bad("Invalid JSON"); }
+    if (!validDate(body.date ?? null)) return bad("Bad date");
+    if (typeof body.playerId !== "string" || !/^[\w-]{8,64}$/.test(body.playerId)) return bad("Bad player id");
+    const rating = Number(body.rating);
+    const r = Number.isInteger(rating) && rating >= 1 && rating <= 5 ? rating : null;
+    const sug = typeof body.suggestion === "string" ? body.suggestion.trim().slice(0, 120) || null : null;
+    if (r == null && sug == null) return bad("Nothing to save");
+    await env.DB.prepare(
+      "INSERT INTO feedback (date, player_id, rating, suggestion) VALUES (?, ?, ?, ?) ON CONFLICT(date, player_id) DO UPDATE SET rating = excluded.rating, suggestion = excluded.suggestion",
+    ).bind(body.date, body.playerId, r, sug).run();
+    return json({ ok: true });
+  }
+
   if (path === "/api/finish" && req.method === "POST") {
     let body: { date?: string; playerId?: string; path?: unknown; seconds?: unknown };
     try { body = await req.json(); } catch { return bad("Invalid JSON"); }

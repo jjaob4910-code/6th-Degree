@@ -34,3 +34,12 @@ CREATE TABLE IF NOT EXISTS visits (
   date TEXT PRIMARY KEY,
   count INTEGER NOT NULL DEFAULT 0
 );
+-- Player feedback from the results screen: a 1-5 rating and an optional target suggestion.
+CREATE TABLE IF NOT EXISTS feedback (
+  date TEXT NOT NULL,
+  player_id TEXT NOT NULL,
+  rating INTEGER,
+  suggestion TEXT,
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  PRIMARY KEY (date, player_id)
+);
