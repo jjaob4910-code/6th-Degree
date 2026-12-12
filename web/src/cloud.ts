@@ -5,6 +5,8 @@
 //   puzzles/<date>   owner-written puzzle overrides, read by every player
 //   results/<id>     one doc per player: { "<date>": { solved, steps, archive } }, owner reads all
 //   feedback/<id>    one doc per player: { "<date>": { rating, suggestion, at } }, owner reads all
+import { playerId } from "./storage";
+
 type Snap = { exists: boolean; id: string; data(): Record<string, unknown> | undefined };
 type DocRef = { get(): Promise<Snap>; set(v: Record<string, unknown>): Promise<void>; delete(): Promise<void> };
 type ColRef = { get(): Promise<{ docs: Snap[] }> };
@@ -21,8 +23,25 @@ let userP: Promise<User | null> | undefined;
 export const getDb = () => (dbP ??= claude() ? within(claude()!.use("db") as Promise<Db | null>, 8000, null) : Promise.resolve(null));
 export const getUser = () => (userP ??= claude() ? within(claude()!.use("user") as Promise<User | null>, 8000, null) : Promise.resolve(null));
 export const inClaude = () => !!claude();
+/** The public site on Vercel: same features, backed by /api and Supabase. */
+export const online = () => import.meta.env.VITE_BACKEND === "vercel" && !inClaude();
+
+async function api<T>(path: string, init?: RequestInit): Promise<T> {
+  const r = await fetch(path, { credentials: "same-origin", ...init, headers: { "content-type": "application/json", ...(init?.headers ?? {}) } });
+  const v = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error((v as { error?: string }).error ?? `Error ${r.status}`);
+  return v as T;
+}
+const post = <T,>(path: string, b: unknown) => api<T>(path, { method: "POST", body: JSON.stringify(b) });
+
+export type AdminStatus = { configured: boolean; authed: boolean };
+export const adminStatus = () => api<AdminStatus>("/api/admin?a=status");
+export const adminLogin = (password: string, code: string) => post("/api/admin?a=login", { password, code });
+export const adminLogout = () => post("/api/admin?a=logout", {});
+let adminDataP: Promise<Record<string, Record<string, Record<string, unknown>>>> | undefined;
 
 export async function isOwner() {
+  if (online()) return adminStatus().then((s) => s.authed, () => false);
   const u = await getUser();
   return !!u && (await within(u.isOwner(), 8000, false));
 }
@@ -46,11 +65,11 @@ export const saveFeedbackCloud = (date: string, entry: Record<string, unknown>) 
 
 /** Best effort: a player's result, so the admin view can rank days. */
 export function recordResult(date: string, r: { solved: boolean; steps: number; archive: boolean }) {
-  if (!inClaude()) return;
+  if (!inClaude() && !online()) return;
   const KEY = "sd.recorded";
   const done: string[] = JSON.parse(localStorage.getItem(KEY) ?? "[]");
   if (done.includes(date)) return; // reopening a finished game must not write again
-  mergeMine("results", date, r)
+  (online() ? post("/api/result", { date, playerId: playerId(), ...r }) : mergeMine("results", date, r))
     .then(() => localStorage.setItem(KEY, JSON.stringify([...done, date])))
     .catch(() => { /* not signed in or no access: skip */ });
 }
@@ -59,6 +78,7 @@ export type PuzzleOverride = { start: string; target: string; shortest: number; 
 
 /** Puzzle overrides from the admin view, keyed by date. Empty after 3s or outside Claude. */
 export async function loadOverrides(): Promise<Record<string, PuzzleOverride>> {
+  if (online()) return within(api<Record<string, PuzzleOverride>>("/api/puzzles"), 3000, {});
   if (!inClaude()) return {};
   return within((async () => {
     const db = await getDb();
@@ -70,6 +90,10 @@ export async function loadOverrides(): Promise<Record<string, PuzzleOverride>> {
 
 /** Everything one collection holds: { playerId: { date: entry } }. Owner only. */
 export async function readAll<T>(col: string): Promise<Record<string, Record<string, T>>> {
+  if (online()) {
+    adminDataP ??= api("/api/admin?a=data");
+    return (await adminDataP)[col] as Record<string, Record<string, T>>;
+  }
   const db = await getDb();
   if (!db) throw new Error("Database not available");
   const snap = await db.collection(col).get();
@@ -77,6 +101,7 @@ export async function readAll<T>(col: string): Promise<Record<string, Record<str
 }
 
 export async function setOverride(date: string, o: PuzzleOverride | null) {
+  if (online()) { await post("/api/admin?a=override", { date, override: o }); return; }
   const db = await getDb();
   if (!db) throw new Error("Database not available");
   const ref = db.doc(`puzzles/${date}`);

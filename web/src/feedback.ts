@@ -3,7 +3,7 @@
 // one doc per viewer at feedback/<id>, readable only by the owner). Elsewhere it is kept in this browser only.
 import { USE_API } from "./api";
 import { playerId } from "./storage";
-import { inClaude, saveFeedbackCloud } from "./cloud";
+import { inClaude, online, saveFeedbackCloud } from "./cloud";
 
 export type Feedback = { rating: number | null; suggestion: string };
 const KEY = "sd.feedback";
@@ -15,7 +15,7 @@ export function sentFeedback(date: string): Feedback | null {
 
 export async function sendFeedback(date: string, f: Feedback): Promise<void> {
   const entry = { rating: f.rating, suggestion: f.suggestion.trim().slice(0, 120) };
-  if (USE_API) {
+  if (USE_API || online()) {
     const r = await fetch("/api/feedback", {
       method: "POST", headers: { "content-type": "application/json" },
       body: JSON.stringify({ date, playerId: playerId(), ...entry }),

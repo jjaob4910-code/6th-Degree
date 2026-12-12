@@ -2,8 +2,9 @@ import { dmy } from "../dates";
 import { useEffect, useMemo, useState } from "react";
 import { distancesFrom, shortestRoute, MAX_STEPS, type Graph, type Person, type Puzzle } from "../../../shared/game";
 import { local, localDateISO } from "../api";
-import { isOwner, readAll, setOverride, type PuzzleOverride } from "../cloud";
+import { adminLogout, isOwner, online, readAll, setOverride, type PuzzleOverride } from "../cloud";
 import { Portrait } from "./Portrait";
+import { AdminLogin } from "./AdminLogin";
 
 // Owner-only admin view at #admin. Nothing links here, search engines are told not to index it,
 // and every read and write is also refused by the database rules for anyone but the owner.
@@ -22,6 +23,7 @@ export function Admin({ onBack }: { onBack: () => void }) {
   const [tab, setTab] = useState<Tab>("puzzles");
   const [editing, setEditing] = useState<{ date: string; target?: string } | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [session, setSession] = useState(0);
 
   useEffect(() => {
     const meta = document.createElement("meta");
@@ -41,9 +43,10 @@ export function Admin({ onBack }: { onBack: () => void }) {
         setData(d); setOverrides(o as unknown as Record<string, PuzzleOverride>); setResults(r); setFeedback(f);
       } catch (e) { setError((e as Error).message); }
     });
-  }, []);
+  }, [session]);
 
   if (allowed === null) return <main className="page admin"><p className="loading">Checking access...</p></main>;
+  if (!allowed && online()) return <AdminLogin onBack={onBack} onDone={() => { setAllowed(null); setSession((n) => n + 1); }} />;
   if (!allowed) {
     return (
       <main className="page admin">
@@ -66,6 +69,7 @@ export function Admin({ onBack }: { onBack: () => void }) {
       <div className="admin-head">
         <h1>Admin</h1>
         <button className="btn" onClick={onBack}>Back to the game</button>
+        {online() && <button className="btn" onClick={() => adminLogout().then(onBack)}>Sign out</button>}
       </div>
       <nav className="admin-tabs" role="tablist">
         {(["puzzles", "rankings", "requests"] as Tab[]).map((t) => (
