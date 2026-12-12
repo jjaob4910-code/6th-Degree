@@ -66,6 +66,18 @@ const STEPS: [() => React.ReactElement, React.ReactNode][] = [
   [BackPic, <><strong>Back</strong> is allowed, but it costs a move.</>],
 ];
 
+const LABELS: [string, string][] = [
+  ["Contemporary", "Mentioned in each other's story, without a clearer link."],
+  ["Spouse, Partner, Relative", "Married, together, or family."],
+  ["Friend, Ally, Supporter", "On the same side."],
+  ["Rival, Opponent, Critic", "Competed, fought or spoke against each other."],
+  ["Influence, Influenced", "One inspired the other."],
+  ["Teacher, Student, Mentor", "One taught the other."],
+  ["Co-star, Director, Collaborator", "Worked together."],
+  ["Successor, Predecessor, Appointee", "Held the same role, one after the other, or one appointed the other."],
+  ["Met, Correspondent, Interviewed", "Met, wrote letters, or did an interview."],
+];
+
 export function HowToPlay({ onClose }: { onClose: () => void }) {
   return (
     <Dialog title="How to play" onClose={onClose}>
@@ -74,6 +86,10 @@ export function HowToPlay({ onClose }: { onClose: () => void }) {
           <li key={i}><span className="ht-pic"><Pic /></span><span className="ht-txt"><b className="ht-n">{i + 1}.</b><span>{text}</span></span></li>
         ))}
       </ol>
+      <h3 className="ht-h">What the labels mean</h3>
+      <dl className="ht-labels">
+        {LABELS.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+      </dl>
       <p className="muted">Use the target's photo, birth date and origins as clues. New puzzle resets at midnight.</p>
     </Dialog>
   );

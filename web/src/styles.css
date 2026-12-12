@@ -274,3 +274,9 @@ a.btn { text-decoration: none; color: inherit; }
 @media (max-width: 420px) { .ht-path { width: 96px; height: 45px; } .ht-face { width: 40px; height: 40px; top: 2px; } }
 .ht-txt { display: grid; grid-template-columns: auto 1fr; column-gap: 8px; align-items: baseline; }
 .ht-n { margin-right: 0; font-size: 13px; }
+.ht-h { font: 600 12px var(--mono); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 18px 0 8px; }
+.ht-labels { margin: 0 0 14px; display: grid; gap: 6px; }
+.ht-labels div { display: grid; grid-template-columns: 11em 1fr; gap: 10px; font-size: 14px; line-height: 1.35; }
+.ht-labels dt { font-weight: 600; }
+.ht-labels dd { margin: 0; color: var(--muted); }
+@media (max-width: 420px) { .ht-labels div { grid-template-columns: 1fr; gap: 0; } }
