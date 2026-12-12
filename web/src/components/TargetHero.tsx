@@ -8,7 +8,7 @@ export function TargetHero({ target, steps, done }: { target: Person; steps: num
   const [bioOpen, setBioOpen] = useState(false);
   return (
     <section className="hero" aria-label="Today's target">
-      <Portrait id={target.id} name={target.name} image={target.image} className="hero-photo" credit />
+      <Portrait id={target.id} name={target.name} image={target.image} className="hero-photo" />
       <div className="hero-text">
         <p className="cap">Find this person</p>
         <h1 className="hero-name">{target.name}</h1>
