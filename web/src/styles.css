@@ -434,3 +434,22 @@ span.admin-face { background: var(--line); }
 }
 .cal-caption { margin: 12px 0 0; font-size: 14px; text-align: center; }
 .cal-caption strong { font-family: var(--mono); }
+
+/* Loading screen */
+.splash { min-height: 70vh; display: grid; place-content: center; justify-items: center; gap: 14px; text-align: center; padding: 24px; }
+#root > .splash { min-height: 100vh; background: var(--bg, #ece7dc); }
+.splash-logo { width: 120px; height: auto; overflow: visible; }
+.splash-logo circle { fill: var(--ink, #1d1c17); }
+.splash-logo path { stroke-dasharray: 40; stroke-dashoffset: 40; animation: splash-draw 1.8s ease-in-out infinite; }
+.splash-logo path:nth-child(2) { animation-delay: .25s; }
+.splash-logo path:nth-child(3) { animation-delay: .5s; }
+.splash-title { margin: 0; font: 700 28px/1.1 "Inter Tight", system-ui, sans-serif; letter-spacing: -.02em; color: var(--ink, #1d1c17); }
+.splash-dots { display: flex; gap: 8px; margin-top: 6px; }
+.splash-dots i { width: 12px; height: 12px; border-radius: 50%; animation: splash-pulse 1.2s ease-in-out infinite; }
+.splash-dots i:nth-child(1) { background: #e8743b; } .splash-dots i:nth-child(2) { background: #3c9a50; animation-delay: .1s; }
+.splash-dots i:nth-child(3) { background: #4a7be0; animation-delay: .2s; } .splash-dots i:nth-child(4) { background: #d4a72c; animation-delay: .3s; }
+.splash-dots i:nth-child(5) { background: #9b8ae0; animation-delay: .4s; } .splash-dots i:nth-child(6) { background: #d95b72; animation-delay: .5s; }
+.splash-text { margin: 0; font: 500 13px "IBM Plex Mono", ui-monospace, monospace; text-transform: uppercase; letter-spacing: .06em; color: var(--muted, #6f6a5e); }
+@keyframes splash-draw { 0% { stroke-dashoffset: 40; } 45%, 70% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -40; } }
+@keyframes splash-pulse { 0%, 100% { transform: scale(.6); opacity: .4; } 50% { transform: scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .splash-logo path { animation: none; stroke-dashoffset: 0; } .splash-dots i { animation: none; opacity: 1; transform: none; } }

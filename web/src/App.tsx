@@ -3,6 +3,7 @@ import { MAX_STEPS, type Card, type FinishResult, type Person } from "../../shar
 import { ShortRoute } from "./components/ShortRoute";
 import { localDateISO, source, type PersonView, type Today } from "./api";
 import { recordResult } from "./cloud";
+import { Splash } from "./components/Splash";
 import { dmy } from "./dates";
 import { Admin } from "./components/Admin";
 import { ArchiveDialog } from "./components/ArchiveDialog";
@@ -56,6 +57,14 @@ export default function App() {
       const saved = prev?.path[0] === t.start.id && prev.stack[0] === t.start.id ? prev : null;
       const g = saved ?? { date: t.date, path: [t.start.id], stack: [t.start.id], startedAt: Date.now() };
       setGame(g);
+      // A restored game knows only ids: fetch names and photos for everyone on its route.
+      const unknown = [...new Set(g.path)].filter((id) => !info.current.has(id));
+      if (unknown.length) {
+        source.lookup(unknown, t.date).then((ps) => {
+          ps.forEach((p) => { names.current.set(p.id, p.name); info.current.set(p.id, p); });
+          setGame((cur) => (cur ? { ...cur } : cur)); // re-render the route
+        }).catch(() => { /* names stay as dots; the game still works */ });
+      }
       if (saved?.finished) finish(t, g);
     }).catch((e) => setError(e.message));
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -188,7 +197,7 @@ export default function App() {
             <button className="btn" onClick={() => { views.current.clear(); load(); }}>Try again</button>
           </div>
         )}
-        {!today && !error && <p className="loading">Loading today's puzzle...</p>}
+        {!today && !error && <Splash text={archive != null ? "Opening the archive puzzle" : "Finding today's connections"} />}
         {today && game && (
           <>
             <TargetHero target={today.target} steps={steps} done={done} />

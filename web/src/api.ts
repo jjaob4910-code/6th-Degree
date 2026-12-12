@@ -17,6 +17,8 @@ export interface DataSource {
   /** Every puzzle up to and including today, oldest first. */
   archive(): Promise<ArchiveDay[]>;
   person(id: string, date: string): Promise<PersonView>;
+  /** Names and photos for a saved route, so a restored game shows who was visited. */
+  lookup(ids: string[], date: string): Promise<Person[]>;
   finish(body: { date: string; playerId: string; path: string[]; seconds: number }): Promise<FinishResult>;
 }
 
@@ -84,6 +86,11 @@ class LocalSource implements DataSource {
     return { date, number: p.number, start: people.get(p.start)!, target: people.get(p.target)! };
   }
 
+  async lookup(ids: string[]) {
+    const { people } = await this.load();
+    return ids.map((id) => people.get(id)).filter((p): p is Person => !!p);
+  }
+
   async archive() {
     const { puzzles, people } = await this.load();
     const today = localDateISO();
@@ -131,6 +138,9 @@ class ApiSource implements DataSource {
     return r.json();
   }
   today(date?: string) { return this.call<Today>(`/api/today?date=${date ?? localDateISO()}`); }
+  async lookup(ids: string[], date: string) {
+    return Promise.all(ids.map((id) => this.person(id, date).then((v) => v.person)));
+  }
   archive() { return this.call<ArchiveDay[]>(`/api/archive?date=${localDateISO()}`); }
   person(id: string, date: string) {
     return this.call<PersonView>(`/api/person/${encodeURIComponent(id)}?date=${date}`);
