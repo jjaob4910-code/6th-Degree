@@ -109,6 +109,17 @@ export default function App() {
     window.scrollTo({ top: 0 });
   }
 
+  // Logo and title: always back to today's puzzle, fresh from storage.
+  function goToday(e: React.MouseEvent) {
+    e.preventDefault();
+    setDialog(null);
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    setRoute("");
+    if (archive != null) setArchive(null);
+    else { views.current.clear(); load(); }
+    window.scrollTo({ top: 0 });
+  }
+
   function move(next: SavedGame) {
     graded.current = false;
     setGame(next);
@@ -156,7 +167,7 @@ export default function App() {
   return (
     <div className="app">
       <header className="top">
-        <a className="brand" href="#" aria-label="The Sixth Degree home"><Logo /><span>The Sixth Degree</span></a>
+        <a className="brand" href="#" aria-label="The Sixth Degree, go to today's puzzle" onClick={goToday}><Logo /><span>The Sixth Degree</span></a>
         {today && <span className="cap issue">{archive != null && <span className="tag">Archive</span>}No. {today.number}</span>}
         <div className="top-actions">
           <button className="icon-btn" aria-label="How to play" onClick={() => setDialog("help")}><HelpIcon /></button>
