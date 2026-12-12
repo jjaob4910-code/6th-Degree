@@ -460,3 +460,8 @@ span.admin-face { background: var(--line); }
   .brand svg { width: 38px; }
   .issue { font-size: 11px; }
 }
+/* Plain intro in the first-load screen, for search engines and visitors without JavaScript; the app replaces it. */
+.seo-intro { max-width: 440px; margin-top: 18px; text-align: left; font: 15px/1.5 "Inter Tight", system-ui, sans-serif; color: var(--muted, #6f6a5e); }
+.seo-intro h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.seo-intro h2 { margin: 14px 0 4px; font: 500 12px "IBM Plex Mono", monospace; text-transform: uppercase; letter-spacing: .06em; }
+.seo-intro p, .seo-intro ol { margin: 0; } .seo-intro ol { padding-left: 20px; }

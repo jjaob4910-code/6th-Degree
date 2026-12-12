@@ -8,4 +8,4 @@ __pycache__/
 .env
 pipeline/out/*
 !pipeline/out/labels_review.csv
-web/public/data/
+# web/public/data/ is committed so Vercel builds from git have the game data.

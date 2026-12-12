@@ -1,0 +1,14 @@
+{
+  "name": "The Sixth Degree",
+  "short_name": "Sixth Degree",
+  "description": "A daily six degrees of separation puzzle.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ece7dc",
+  "theme_color": "#ece7dc",
+  "icons": [
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

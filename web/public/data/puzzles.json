@@ -1,0 +1,3287 @@
+[
+ {
+  "date": "2026-12-11",
+  "number": 1,
+  "start": "Q33977",
+  "target": "Q102585",
+  "shortest": 3,
+  "routes": 2,
+  "difficulty": 5.199
+ },
+ {
+  "date": "2026-12-12",
+  "number": 2,
+  "start": "Q42745",
+  "target": "Q37610",
+  "shortest": 4,
+  "routes": 5,
+  "difficulty": 5.8
+ },
+ {
+  "date": "2026-12-13",
+  "number": 3,
+  "start": "Q4612",
+  "target": "Q41683",
+  "shortest": 5,
+  "routes": 19,
+  "difficulty": 6.2
+ },
+ {
+  "date": "2026-12-14",
+  "number": 4,
+  "start": "Q937",
+  "target": "Q8018",
+  "shortest": 3,
+  "routes": 11,
+  "difficulty": 3.602
+ },
+ {
+  "date": "2026-12-15",
+  "number": 5,
+  "start": "Q8442",
+  "target": "Q935",
+  "shortest": 3,
+  "routes": 4,
+  "difficulty": 4.002
+ },
+ {
+  "date": "2026-12-16",
+  "number": 6,
+  "start": "Q9588",
+  "target": "Q34389",
+  "shortest": 3,
+  "routes": 7,
+  "difficulty": 4.4
+ },
+ {
+  "date": "2026-12-17",
+  "number": 7,
+  "start": "Q5809",
+  "target": "Q9353",
+  "shortest": 4,
+  "routes": 74,
+  "difficulty": 4.802
+ },
+ {
+  "date": "2026-12-18",
+  "number": 8,
+  "start": "Q174438",
+  "target": "Q15031",
+  "shortest": 3,
+  "routes": 2,
+  "difficulty": 5.202
+ },
+ {
+  "date": "2026-12-19",
+  "number": 9,
+  "start": "Q66075",
+  "target": "Q80966",
+  "shortest": 4,
+  "routes": 5,
+  "difficulty": 5.8
+ },
+ {
+  "date": "2026-12-20",
+  "number": 10,
+  "start": "Q93284",
+  "target": "Q2494",
+  "shortest": 4,
+  "routes": 2,
+  "difficulty": 6.199
+ },
+ {
+  "date": "2026-12-21",
+  "number": 11,
+  "start": "Q6279",
+  "target": "Q9682",
+  "shortest": 3,
+  "routes": 22,
+  "difficulty": 3.565
+ },
+ {
+  "date": "2026-12-22",
+  "number": 12,
+  "start": "Q43353",
+  "target": "Q8409",
+  "shortest": 3,
+  "routes": 13,
+  "difficulty": 4.001
+ },
+ {
+  "date": "2026-12-23",
+  "number": 13,
+  "start": "Q11815",
+  "target": "Q9047",
+  "shortest": 3,
+  "routes": 5,
+  "difficulty": 4.401
+ },
+ {
+  "date": "2026-12-24",
+  "number": 14,
+  "start": "Q190523",
+  "target": "Q5383",
+  "shortest": 3,
+  "routes": 5,
+  "difficulty": 4.8
+ },
+ {
+  "date": "2026-12-25",
+  "number": 15,
+  "start": "Q36844",
+  "target": "Q7199",
+  "shortest": 4,
+  "routes": 13,
+  "difficulty": 5.199
+ },
+ {
+  "date": "2026-12-26",
+  "number": 16,
+  "start": "Q60684",
+  "target": "Q989",
+  "shortest": 4,
+  "routes": 3,
+  "difficulty": 5.8
+ },
+ {
+  "date": "2026-12-27",
+  "number": 17,
+  "start": "Q37030",
+  "target": "Q9685",
+  "shortest": 5,
+  "routes": 39,
+  "difficulty": 6.2
+ },
+ {
+  "date": "2026-12-28",
+  "number": 18,
+  "start": "Q855",
+  "target": "Q991",
+  "shortest": 3,
+  "routes": 13,
+  "difficulty": 3.615
+ },
+ {
+  "date": "2026-12-29",
+  "number": 19,
+  "start": "Q9554",
+  "target": "Q37160",
+  "shortest": 3,
+  "routes": 12,
+  "difficulty": 4.001
+ },
+ {
+  "date": "2026-12-30",
+  "number": 20,
+  "start": "Q93354",
+  "target": "Q19185",
+  "shortest": 3,
+  "routes": 9,
+  "difficulty": 4.399
+ },
+ {
+  "date": "2026-12-31",
+  "number": 21,
+  "start": "Q7315",
+  "target": "Q5682",
+  "shortest": 4,
+  "routes": 50,
+  "difficulty": 4.799
+ },
+ {
+  "date": "2027-01-01",
+  "number": 22,
+  "start": "Q5816",
+  "target": "Q117253",
+  "shortest": 4,
+  "routes": 14,
+  "difficulty": 5.2
+ },
+ {
+  "date": "2027-01-02",
+  "number": 23,
+  "start": "Q40504",
+  "target": "Q68060",
+  "shortest": 4,
+  "routes": 5,
+  "difficulty": 5.8
+ },
+ {
+  "date": "2027-01-03",
+  "number": 24,
+  "start": "Q10520",
+  "target": "Q5683",
+  "shortest": 5,
+  "routes": 33,
+  "difficulty": 6.2
+ },
+ {
+  "date": "2027-01-04",
+  "number": 25,
+  "start": "Q9960",
+  "target": "Q4616",
+  "shortest": 3,
+  "routes": 10,
+  "difficulty": 3.627
+ },
+ {
+  "date": "2027-01-05",
+  "number": 26,
+  "start": "Q40715",
+  "target": "Q882",
+  "shortest": 3,
+  "routes": 17,
+  "difficulty": 3.999
+ },
+ {
+  "date": "2027-01-06",
+  "number": 27,
+  "start": "Q34670",
+  "target": "Q6694",
+  "shortest": 3,
+  "routes": 6,
+  "difficulty": 4.4
+ },
+ {
+  "date": "2027-01-07",
+  "number": 28,
+  "start": "Q45546",
+  "target": "Q15897",
+  "shortest": 3,
+  "routes": 4,
+  "difficulty": 4.799
+ },
+ {
+  "date": "2027-01-08",
+  "number": 29,
+  "start": "Q56016",
+  "target": "Q5588",
+  "shortest": 4,
+  "routes": 21,
+  "difficulty": 5.2
+ },
+ {
+  "date": "2027-01-09",
+  "number": 30,
+  "start": "Q83287",
+  "target": "Q7245",
+  "shortest": 4,
+  "routes": 2,
+  "difficulty": 5.8
+ },
+ {
+  "date": "2027-01-10",
+  "number": 31,
+  "start": "Q303",
+  "target": "Q1064",
+  "shortest": 5,
+  "routes": 30,
+  "difficulty": 6.2
+ },
+ {
+  "date": "2027-01-11",
+  "number": 32,
+  "start": "Q9191",
+  "target": "Q1001",
+  "shortest": 3,
+  "routes": 12,
+  "difficulty": 3.609
+ },
+ {
+  "date": "2027-01-12",
+  "number": 33,
+  "start": "Q205707",
+  "target": "Q692",
+  "shortest": 3,
+  "routes": 6,
+  "difficulty": 4.008
+ },
+ {
+  "date": "2027-01-13",
+  "number": 34,
+  "start": "Q2001",
+  "target": "Q32522",
+  "shortest": 3,
+  "routes": 13,
+  "difficulty": 4.4
+ },
+ {
+  "date": "2027-01-14",
+  "number": 35,
+  "start": "Q40523",
+  "target": "Q8023",
+  "shortest": 3,
+  "routes": 2,
+  "difficulty": 4.8
+ },
+ {
+  "date": "2027-01-15",
+  "number": 36,
+  "start": "Q81447",
+  "target": "Q34787",
+  "shortest": 4,
+  "routes": 15,
+  "difficulty": 5.2
+ },
+ {
+  "date": "2027-01-16",
+  "number": 37,
+  "start": "Q125121",
+  "target": "Q58077",
+  "shortest": 4,
+  "routes": 5,
+  "difficulty": 5.8
+ },
+ {
+  "date": "2027-01-17",
+  "number": 38,
+  "start": "Q5105",
+  "target": "Q9391",
+  "shortest": 5,
+  "routes": 18,
+  "difficulty": 6.2
+ },
+ {
+  "date": "2027-01-18",
+  "number": 39,
+  "start": "Q7243",
+  "target": "Q7747",
+  "shortest": 3,
+  "routes": 6,
+  "difficulty": 3.603
+ },
+ {
+  "date": "2027-01-19",
+  "number": 40,
+  "start": "Q9068",
+  "target": "Q33391",
+  "shortest": 3,
+  "routes": 8,
+  "difficulty": 4.003
+ },
+ {
+  "date": "2027-01-20",
+  "number": 41,
+  "start": "Q22686",
+  "target": "Q7542",
+  "shortest": 3,
+  "routes": 3,
+  "difficulty": 4.401
+ },
+ {
+  "date": "2027-01-21",
+  "number": 42,
+  "start": "Q9458",
+  "target": "Q34189",
+  "shortest": 4,
+  "routes": 21,
+  "difficulty": 4.801
+ },
+ {
+  "date": "2027-01-22",
+  "number": 43,
+  "start": "Q11613",
+  "target": "Q79025",
+  "shortest": 4,
+  "routes": 18,
+  "difficulty": 5.2
+ },
+ {
+  "date": "2027-01-23",
+  "number": 44,
+  "start": "Q1512",
+  "target": "Q43393",
+  "shortest": 4,
+  "routes": 4,
+  "difficulty": 5.799
+ },
+ {
+  "date": "2027-01-24",
+  "number": 45,
+  "start": "Q41749",
+  "target": "Q25973",
+  "shortest": 4,
+  "routes": 2,
+  "difficulty": 6.199
+ },
+ {
+  "date": "2027-01-25",
+  "number": 46,
+  "start": "Q1048",
+  "target": "Q1394",
+  "shortest": 3,
+  "routes": 7,
+  "difficulty": 3.612
+ },
+ {
+  "date": "2027-01-26",
+  "number": 47,
+  "start": "Q23",
+  "target": "Q859",
+  "shortest": 3,
+  "routes": 3,
+  "difficulty": 4.002
+ },
+ {
+  "date": "2027-01-27",
+  "number": 48,
+  "start": "Q43216",
+  "target": "Q37767",
+  "shortest": 3,
+  "routes": 9,
+  "difficulty": 4.399
+ },
+ {
+  "date": "2027-01-28",
+  "number": 49,
+  "start": "Q2161",
+  "target": "Q9061",
+  "shortest": 4,
+  "routes": 22,
+  "difficulty": 4.8
+ },
+ {
+  "date": "2027-01-29",
+  "number": 50,
+  "start": "Q450675",
+  "target": "Q49001",
+  "shortest": 4,
+  "routes": 14,
+  "difficulty": 5.2
+ },
+ {
+  "date": "2027-01-30",
+  "number": 51,
+  "start": "Q38222",
+  "target": "Q47426",
+  "shortest": 4,
+  "routes": 4,
+  "difficulty": 5.802
+ },
+ {
+  "date": "2027-01-31",
+  "number": 52,
+  "start": "Q23505",
+  "target": "Q483837",
+  "shortest": 5,
+  "routes": 82,
+  "difficulty": 6.201
+ },
+ {
+  "date": "2027-02-01",
+  "number": 53,
+  "start": "Q2831",
+  "target": "Q3874799",
+  "shortest": 3,
+  "routes": 8,
+  "difficulty": 3.708
+ },
+ {
+  "date": "2027-02-02",
+  "number": 54,
+  "start": "Q1067",
+  "target": "Q7312",
+  "shortest": 3,
+  "routes": 8,
+  "difficulty": 3.997
+ },
+ {
+  "date": "2027-02-03",
+  "number": 55,
+  "start": "Q9439",
+  "target": "Q9317",
+  "shortest": 3,
+  "routes": 5,
+  "difficulty": 4.401
+ },
+ {
+  "date": "2027-02-04",
+  "number": 56,
+  "start": "Q79759",
+  "target": "Q254",
+  "shortest": 3,
+  "routes": 2,
+  "difficulty": 4.8
+ },
+ {
+  "date": "2027-02-05",
+  "number": 57,
+  "start": "Q30487",
+  "target": "Q125249",
+  "shortest": 4,
+  "routes": 24,
+  "difficulty": 5.2
+ },
+ {
+  "date": "2027-02-06",
+  "number": 58,
+  "start": "Q1325",
+  "target": "Q23844",
+  "shortest": 4,
+  "routes": 5,
+  "difficulty": 5.8
+ },
+ {
+  "date": "2027-02-07",
+  "number": 59,
+  "start": "Q40531",
+  "target": "Q10261",
+  "shortest": 5,
+  "routes": 21,
+  "difficulty": 6.2
+ },
+ {
+  "date": "2027-02-08",
+  "number": 60,
+  "start": "Q76",
+  "target": "Q34474",
+  "shortest": 3,
+  "routes": 8,
+  "difficulty": 3.824
+ },
+ {
+  "date": "2027-02-09",
+  "number": 61,
+  "start": "Q48301",
+  "target": "Q9381",
+  "shortest": 3,
+  "routes": 32,
+  "difficulty": 4.032
+ },
+ {
+  "date": "2027-02-10",
+  "number": 62,
+  "start": "Q567",
+  "target": "Q6109517",
+  "shortest": 3,
+  "routes": 4,
+  "difficulty": 4.401
+ },
+ {
+  "date": "2027-02-11",
+  "number": 63,
+  "start": "Q45682",
+  "target": "Q40826",
+  "shortest": 3,
+  "routes": 5,
+  "difficulty": 4.8
+ },
+ {
+  "date": "2027-02-12",
+  "number": 64,
+  "start": "Q7085",
+  "target": "Q255",
+  "shortest": 4,
+  "routes": 4,
+  "difficulty": 5.2
+ },
+ {
+  "date": "2027-02-13",
+  "number": 65,
+  "start": "Q7231",
+  "target": "Q39792",
+  "shortest": 4,
+  "routes": 3,
+  "difficulty": 5.8
+ },
+ {
+  "date": "2027-02-14",
+  "number": 66,
+  "start": "Q4235",
+  "target": "Q6512",
+  "shortest": 5,
+  "routes": 52,
+  "difficulty": 6.2
+ },
+ {
+  "date": "2027-02-15",
+  "number": 67,
+  "start": "Q5593",
+  "target": "Q5686",
+  "shortest": 3,
+  "routes": 11,
+  "difficulty": 3.712
+ },
+ {
+  "date": "2027-02-16",
+  "number": 68,
+  "start": "Q937",
+  "target": "Q42831",
+  "shortest": 3,
+  "routes": 6,
+  "difficulty": 3.992
+ },
+ {
+  "date": "2027-02-17",
+  "number": 69,
+  "start": "Q15869",
+  "target": "Q7374",
+  "shortest": 3,
+  "routes": 5,
+  "difficulty": 4.401
+ },
+ {
+  "date": "2027-02-18",
+  "number": 70,
+  "start": "Q12718",
+  "target": "Q91",
+  "shortest": 3,
+  "routes": 2,
+  "difficulty": 4.8
+ },
+ {
+  "date": "2027-02-19",
+  "number": 71,
+  "start": "Q6882",
+  "target": "Q3772",
+  "shortest": 4,
+  "routes": 21,
+  "difficulty": 5.2
+ },
+ {
+  "date": "2027-02-20",
+  "number": 72,
+  "start": "Q41914",
+  "target": "Q41142",
+  "shortest": 4,
+  "routes": 5,
+  "difficulty": 5.8
+ },
+ {
+  "date": "2027-02-21",
+  "number": 73,
+  "start": "Q43274",
+  "target": "Q9021",
+  "shortest": 5,
+  "routes": 11,
+  "difficulty": 6.199
+ },
+ {
+  "date": "2027-02-22",
+  "number": 74,
+  "start": "Q30875",
+  "target": "Q868",
+  "shortest": 3,
+  "routes": 9,
+  "difficulty": 3.665
+ },
+ {
+  "date": "2027-02-23",
+  "number": 75,
+  "start": "Q352",
+  "target": "Q83059",
+  "shortest": 3,
+  "routes": 8,
+  "difficulty": 3.991
+ },
+ {
+  "date": "2027-02-24",
+  "number": 76,
+  "start": "Q34453",
+  "target": "Q42013",
+  "shortest": 3,
+  "routes": 13,
+  "difficulty": 4.4
+ },
+ {
+  "date": "2027-02-25",
+  "number": 77,
+  "start": "Q5752",
+  "target": "Q272855",
+  "shortest": 3,
+  "routes": 5,
+  "difficulty": 4.8
+ },
+ {
+  "date": "2027-02-26",
+  "number": 78,
+  "start": "Q42229",
+  "target": "Q36107",
+  "shortest": 3,
+  "routes": 2,
+  "difficulty": 5.199
+ },
+ {
+  "date": "2027-02-27",
+  "number": 79,
+  "start": "Q101638",
+  "target": "Q25161",
+  "shortest": 4,
+  "routes": 5,
+  "difficulty": 5.8
+ },
+ {
+  "date": "2027-02-28",
+  "number": 80,
+  "start": "Q635",
+  "target": "Q37150",
+  "shortest": 5,
+  "routes": 19,
+  "difficulty": 6.2
+ },
+ {
+  "date": "2027-03-01",
+  "number": 81,
+  "start": "Q7241",
+  "target": "Q935",
+  "shortest": 3,
+  "routes": 10,
+  "difficulty": 3.611
+ },
+ {
+  "date": "2027-03-02",
+  "number": 82,
+  "start": "Q501",
+  "target": "Q9215",
+  "shortest": 3,
+  "routes": 10,
+  "difficulty": 3.994
+ },
+ {
+  "date": "2027-03-03",
+  "number": 83,
+  "start": "Q392",
+  "target": "Q8016",
+  "shortest": 3,
+  "routes": 3,
+  "difficulty": 4.401
+ },
+ {
+  "date": "2027-03-04",
+  "number": 84,
+  "start": "Q11975",
+  "target": "Q102124",
+  "shortest": 3,
+  "routes": 4,
+  "difficulty": 4.799
+ },
+ {
+  "date": "2027-03-05",
+  "number": 85,
+  "start": "Q33866",
+  "target": "Q9685",
+  "shortest": 4,
+  "routes": 14,
+  "difficulty": 5.2
+ },
+ {
+  "date": "2027-03-06",
+  "number": 86,
+  "start": "Q23441",
+  "target": "Q128560",
+  "shortest": 4,
+  "routes": 4,
+  "difficulty": 5.799
+ },
+ {
+  "date": "2027-03-07",
+  "number": 87,
+  "start": "Q10304982",
+  "target": "Q7198",
+  "shortest": 5,
+  "routes": 12,
+  "difficulty": 6.202
+ },
+ {
+  "date": "2027-03-08",
+  "number": 88,
+  "start": "Q5879",
+  "target": "Q855",
+  "shortest": 3,
+  "routes": 10,
+  "difficulty": 3.589
+ },
+ {
+  "date": "2027-03-09",
+  "number": 89,
+  "start": "Q8011",
+  "target": "Q9353",
+  "shortest": 3,
+  "routes": 17,
+  "difficulty": 3.993
+ },
+ {
+  "date": "2027-03-10",
+  "number": 90,
+  "start": "Q34628",
+  "target": "Q1339",
+  "shortest": 3,
+  "routes": 5,
+  "difficulty": 4.401
+ },
+ {
+  "date": "2027-03-11",
+  "number": 91,
+  "start": "Q190523",
+  "target": "Q5383",
+  "shortest": 3,
+  "routes": 5,
+  "difficulty": 4.8
+ },
+ {
+  "date": "2027-03-12",
+  "number": 92,
+  "start": "Q7314",
+  "target": "Q41163",
+  "shortest": 3,
+  "routes": 2,
+  "difficulty": 5.199
+ },
+ {
+  "date": "2027-03-13",
+  "number": 93,
+  "start": "Q12325",
+  "target": "Q7317",
+  "shortest": 4,
+  "routes": 3,
+  "difficulty": 5.8
+ },
+ {
+  "date": "2027-03-14",
+  "number": 94,
+  "start": "Q5683",
+  "target": "Q10664",
+  "shortest": 4,
+  "routes": 2,
+  "difficulty": 6.199
+ },
+ {
+  "date": "2027-03-15",
+  "number": 95,
+  "start": "Q126462",
+  "target": "Q692",
+  "shortest": 3,
+  "routes": 17,
+  "difficulty": 3.786
+ },
+ {
+  "date": "2027-03-16",
+  "number": 96,
+  "start": "Q1398",
+  "target": "Q3335",
+  "shortest": 3,
+  "routes": 7,
+  "difficulty": 3.989
+ },
+ {
+  "date": "2027-03-17",
+  "number": 97,
+  "start": "Q36330",
+  "target": "Q50020",
+  "shortest": 3,
+  "routes": 10,
+  "difficulty": 4.402
+ },
+ {
+  "date": "2027-03-18",
+  "number": 98,
+  "start": "Q169243",
+  "target": "Q1409",
+  "shortest": 3,
+  "routes": 5,
+  "difficulty": 4.8
+ },
+ {
+  "date": "2027-03-19",
+  "number": 99,
+  "start": "Q9554",
+  "target": "Q23530",
+  "shortest": 4,
+  "routes": 5,
+  "difficulty": 5.2
+ },
+ {
+  "date": "2027-03-20",
+  "number": 100,
+  "start": "Q11256",
+  "target": "Q11903",
+  "shortest": 4,
+  "routes": 3,
+  "difficulty": 5.8
+ },
+ {
+  "date": "2027-03-21",
+  "number": 101,
+  "start": "Q17515",
+  "target": "Q9235",
+  "shortest": 5,
+  "routes": 9,
+  "difficulty": 6.201
+ },
+ {
+  "date": "2027-03-22",
+  "number": 102,
+  "start": "Q8007",
+  "target": "Q8023",
+  "shortest": 3,
+  "routes": 7,
+  "difficulty": 3.719
+ },
+ {
+  "date": "2027-03-23",
+  "number": 103,
+  "start": "Q7243",
+  "target": "Q41585",
+  "shortest": 3,
+  "routes": 8,
+  "difficulty": 3.994
+ },
+ {
+  "date": "2027-03-24",
+  "number": 104,
+  "start": "Q5105",
+  "target": "Q317521",
+  "shortest": 3,
+  "routes": 5,
+  "difficulty": 4.401
+ },
+ {
+  "date": "2027-03-25",
+  "number": 105,
+  "start": "Q2042",
+  "target": "Q1511",
+  "shortest": 3,
+  "routes": 2,
+  "difficulty": 4.8
+ },
+ {
+  "date": "2027-03-26",
+  "number": 106,
+  "start": "Q29179",
+  "target": "Q44403",
+  "shortest": 3,
+  "routes": 2,
+  "difficulty": 5.199
+ },
+ {
+  "date": "2027-03-27",
+  "number": 107,
+  "start": "Q15031",
+  "target": "Q56016",
+  "shortest": 4,
+  "routes": 3,
+  "difficulty": 5.8
+ },
+ {
+  "date": "2027-03-28",
+  "number": 108,
+  "start": "Q9916",
+  "target": "Q7351",
+  "shortest": 5,
+  "routes": 33,
+  "difficulty": 6.2
+ },
+ {
+  "date": "2027-03-29",
+  "number": 109,
+  "start": "Q5816",
+  "target": "Q859",
+  "shortest": 3,
+  "routes": 11,
+  "difficulty": 3.64
+ },
+ {
+  "date": "2027-03-30",
+  "number": 110,
+  "start": "Q9682",
+  "target": "Q303",
+  "shortest": 3,
+  "routes": 6,
+  "difficulty": 4.005
+ },
+ {
+  "date": "2027-03-31",
+  "number": 111,
+  "start": "Q40791",
+  "target": "Q7546",
+  "shortest": 3,
+  "routes": 11,
+  "difficulty": 4.406
+ },
+ {
+  "date": "2027-04-01",
+  "number": 112,
+  "start": "Q34787",
+  "target": "Q49074",
+  "shortest": 3,
+  "routes": 3,
+  "difficulty": 4.8
+ },
+ {
+  "date": "2027-04-02",
+  "number": 113,
+  "start": "Q5589",
+  "target": "Q151403",
+  "shortest": 3,
+  "routes": 2,
+  "difficulty": 5.202
+ },
+ {
+  "date": "2027-04-03",
+  "number": 114,
+  "start": "Q1459699",
+  "target": "Q80440",
+  "shortest": 4,
+  "routes": 5,
+  "difficulty": 5.8
+ },
+ {
+  "date": "2027-04-04",
+  "number": 115,
+  "start": "Q36268",
+  "target": "Q12807",
+  "shortest": 4,
+  "routes": 2,
+  "difficulty": 6.199
+ },
+ {
+  "date": "2027-04-05",
+  "number": 116,
+  "start": "Q207",
+  "target": "Q9061",
+  "shortest": 3,
+  "routes": 6,
+  "difficulty": 3.616
+ },
+ {
+  "date": "2027-04-06",
+  "number": 117,
+  "start": "Q882",
+  "target": "Q40715",
+  "shortest": 3,
+  "routes": 17,
+  "difficulty": 3.999
+ },
+ {
+  "date": "2027-04-07",
+  "number": 118,
+  "start": "Q2054",
+  "target": "Q9458",
+  "shortest": 3,
+  "routes": 3,
+  "difficulty": 4.398
+ },
+ {
+  "date": "2027-04-08",
+  "number": 119,
+  "start": "Q38757",
+  "target": "Q102585",
+  "shortest": 3,
+  "routes": 4,
+  "difficulty": 4.802
+ },
+ {
+  "date": "2027-04-09",
+  "number": 120,
+  "start": "Q2599",
+  "target": "Q40213",
+  "shortest": 3,
+  "routes": 2,
+  "difficulty": 5.199
+ },
+ {
+  "date": "2027-04-10",
+  "number": 121,
+  "start": "Q30487",
+  "target": "Q163079",
+  "shortest": 4,
+  "routes": 3,
+  "difficulty": 5.8
+ },
+ {
+  "date": "2027-04-11",
+  "number": 122,
+  "start": "Q11860",
+  "target": "Q35686",
+  "shortest": 4,
+  "routes": 2,
+  "difficulty": 6.199
+ },
+ {
+  "date": "2027-04-12",
+  "number": 123,
+  "start": "Q8027",
+  "target": "Q1394",
+  "shortest": 3,
+  "routes": 10,
+  "difficulty": 3.624
+ },
+ {
+  "date": "2027-04-13",
+  "number": 124,
+  "start": "Q12706",
+  "target": "Q9312",
+  "shortest": 3,
+  "routes": 9,
+  "difficulty": 3.997
+ },
+ {
+  "date": "2027-04-14",
+  "number": 125,
+  "start": "Q41513",
+  "target": "Q1541",
+  "shortest": 3,
+  "routes": 5,
+  "difficulty": 4.401
+ },
+ {
+  "date": "2027-04-15",
+  "number": 126,
+  "start": "Q26876",
+  "target": "Q5577",
+  "shortest": 3,
+  "routes": 2,
+  "difficulty": 4.8
+ },
+ {
+  "date": "2027-04-16",
+  "number": 127,
+  "start": "Q535",
+  "target": "Q1419",
+  "shortest": 4,
+  "routes": 8,
+  "difficulty": 5.201
+ },
+ {
+  "date": "2027-04-17",
+  "number": 128,
+  "start": "Q80823",
+  "target": "Q2831",
+  "shortest": 4,
+  "routes": 2,
+  "difficulty": 5.8
+ },
+ {
+  "date": "2027-04-18",
+  "number": 129,
+  "start": "Q5685",
+  "target": "Q80976",
+  "shortest": 5,
+  "routes": 10,
+  "difficulty": 6.201
+ },
+ {
+  "date": "2027-04-19",
+  "number": 130,
+  "start": "Q11812",
+  "target": "Q937",
+  "shortest": 3,
+  "routes": 13,
+  "difficulty": 3.587
+ },
+ {
+  "date": "2027-04-20",
+  "number": 131,
+  "start": "Q6279",
+  "target": "Q57410",
+  "shortest": 3,
+  "routes": 15,
+  "difficulty": 4.006
+ },
+ {
+  "date": "2027-04-21",
+  "number": 132,
+  "start": "Q35548",
+  "target": "Q19185",
+  "shortest": 3,
+  "routes": 7,
+  "difficulty": 4.4
+ },
+ {
+  "date": "2027-04-22",
+  "number": 133,
+  "start": "Q7235",
+  "target": "Q60887",
+  "shortest": 3,
+  "routes": 3,
+  "difficulty": 4.8
+ },
+ {
+  "date": "2027-04-23",
+  "number": 134,
+  "start": "Q3874799",
+  "target": "Q71243",
+  "shortest": 4,
+  "routes": 33,
+  "difficulty": 5.2
+ },
+ {
+  "date": "2027-04-24",
+  "number": 135,
+  "start": "Q5928",
+  "target": "Q566257",
+  "shortest": 4,
+  "routes": 5,
+  "difficulty": 5.8
+ },
+ {
+  "date": "2027-04-25",
+  "number": 136,
+  "start": "Q82083",
+  "target": "Q1316",
+  "shortest": 5,
+  "routes": 43,
+  "difficulty": 6.201
+ },
+ {
+  "date": "2027-04-26",
+  "number": 137,
+  "start": "Q352",
+  "target": "Q22670",
+  "shortest": 3,
+  "routes": 11,
+  "difficulty": 3.725
+ },
+ {
+  "date": "2027-04-27",
+  "number": 138,
+  "start": "Q7374",
+  "target": "Q991",
+  "shortest": 3,
+  "routes": 8,
+  "difficulty": 3.997
+ },
+ {
+  "date": "2027-04-28",
+  "number": 139,
+  "start": "Q9711",
+  "target": "Q9317",
+  "shortest": 3,
+  "routes": 5,
+  "difficulty": 4.401
+ },
+ {
+  "date": "2027-04-29",
+  "number": 140,
+  "start": "Q2680",
+  "target": "Q72984",
+  "shortest": 3,
+  "routes": 5,
+  "difficulty": 4.8
+ },
+ {
+  "date": "2027-04-30",
+  "number": 141,
+  "start": "Q79025",
+  "target": "Q635",
+  "shortest": 4,
+  "routes": 59,
+  "difficulty": 5.201
+ },
+ {
+  "date": "2027-05-01",
+  "number": 142,
+  "start": "Q44301",
+  "target": "Q38337",
+  "shortest": 4,
+  "routes": 3,
+  "difficulty": 5.8
+ },
+ {
+  "date": "2027-05-02",
+  "number": 143,
+  "start": "Q43274",
+  "target": "Q132524",
+  "shortest": 4,
+  "routes": 2,
+  "difficulty": 6.199
+ },
+ {
+  "date": "2027-05-03",
+  "number": 144,
+  "start": "Q868",
+  "target": "Q5809",
+  "shortest": 3,
+  "routes": 14,
+  "difficulty": 3.579
+ },
+ {
+  "date": "2027-05-04",
+  "number": 145,
+  "start": "Q125121",
+  "target": "Q22686",
+  "shortest": 3,
+  "routes": 7,
+  "difficulty": 4.001
+ },
+ {
+  "date": "2027-05-05",
+  "number": 146,
+  "start": "Q2685",
+  "target": "Q4616",
+  "shortest": 3,
+  "routes": 4,
+  "difficulty": 4.401
+ },
+ {
+  "date": "2027-05-06",
+  "number": 147,
+  "start": "Q45970",
+  "target": "Q140694",
+  "shortest": 3,
+  "routes": 5,
+  "difficulty": 4.8
+ },
+ {
+  "date": "2027-05-07",
+  "number": 148,
+  "start": "Q76422",
+  "target": "Q1124",
+  "shortest": 4,
+  "routes": 20,
+  "difficulty": 5.201
+ },
+ {
+  "date": "2027-05-08",
+  "number": 149,
+  "start": "Q11817",
+  "target": "Q296",
+  "shortest": 4,
+  "routes": 3,
+  "difficulty": 5.8
+ },
+ {
+  "date": "2027-05-09",
+  "number": 150,
+  "start": "Q4235",
+  "target": "Q6512",
+  "shortest": 5,
+  "routes": 52,
+  "difficulty": 6.2
+ },
+ {
+  "date": "2027-05-10",
+  "number": 151,
+  "start": "Q935",
+  "target": "Q5679",
+  "shortest": 3,
+  "routes": 14,
+  "difficulty": 3.648
+ },
+ {
+  "date": "2027-05-11",
+  "number": 152,
+  "start": "Q392",
+  "target": "Q9358",
+  "shortest": 3,
+  "routes": 8,
+  "difficulty": 4.013
+ },
+ {
+  "date": "2027-05-12",
+  "number": 153,
+  "start": "Q37175",
+  "target": "Q43044",
+  "shortest": 3,
+  "routes": 29,
+  "difficulty": 4.4
+ },
+ {
+  "date": "2027-05-13",
+  "number": 154,
+  "start": "Q45546",
+  "target": "Q34660",
+  "shortest": 3,
+  "routes": 3,
+  "difficulty": 4.8
+ },
+ {
+  "date": "2027-05-14",
+  "number": 155,
+  "start": "Q43423",
+  "target": "Q502",
+  "shortest": 3,
+  "routes": 2,
+  "difficulty": 5.199
+ },
+ {
+  "date": "2027-05-15",
+  "number": 156,
+  "start": "Q42745",
+  "target": "Q37610",
+  "shortest": 4,
+  "routes": 5,
+  "difficulty": 5.8
+ },
+ {
+  "date": "2027-05-16",
+  "number": 157,
+  "start": "Q913",
+  "target": "Q9685",
+  "shortest": 5,
+  "routes": 5,
+  "difficulty": 6.2
+ },
+ {
+  "date": "2027-05-17",
+  "number": 158,
+  "start": "Q7241",
+  "target": "Q9068",
+  "shortest": 3,
+  "routes": 11,
+  "difficulty": 3.737
+ },
+ {
+  "date": "2027-05-18",
+  "number": 159,
+  "start": "Q7231",
+  "target": "Q1399",
+  "shortest": 3,
+  "routes": 11,
+  "difficulty": 3.998
+ },
+ {
+  "date": "2027-05-19",
+  "number": 160,
+  "start": "Q8877",
+  "target": "Q15897",
+  "shortest": 3,
+  "routes": 10,
+  "difficulty": 4.402
+ },
+ {
+  "date": "2027-05-20",
+  "number": 161,
+  "start": "Q41173",
+  "target": "Q43203",
+  "shortest": 3,
+  "routes": 4,
+  "difficulty": 4.802
+ },
+ {
+  "date": "2027-05-21",
+  "number": 162,
+  "start": "Q4496",
+  "target": "Q2494",
+  "shortest": 3,
+  "routes": 2,
+  "difficulty": 5.199
+ },
+ {
+  "date": "2027-05-22",
+  "number": 163,
+  "start": "Q1425",
+  "target": "Q33477",
+  "shortest": 4,
+  "routes": 5,
+  "difficulty": 5.8
+ },
+ {
+  "date": "2027-05-23",
+  "number": 164,
+  "start": "Q106255",
+  "target": "Q8442",
+  "shortest": 5,
+  "routes": 23,
+  "difficulty": 6.201
+ },
+ {
+  "date": "2027-05-24",
+  "number": 165,
+  "start": "Q692",
+  "target": "Q9438",
+  "shortest": 3,
+  "routes": 24,
+  "difficulty": 3.526
+ },
+ {
+  "date": "2027-05-25",
+  "number": 166,
+  "start": "Q76",
+  "target": "Q9161",
+  "shortest": 3,
+  "routes": 6,
+  "difficulty": 4.002
+ },
+ {
+  "date": "2027-05-26",
+  "number": 167,
+  "start": "Q5105",
+  "target": "Q317521",
+  "shortest": 3,
+  "routes": 5,
+  "difficulty": 4.401
+ },
+ {
+  "date": "2027-05-27",
+  "number": 168,
+  "start": "Q40523",
+  "target": "Q8023",
+  "shortest": 3,
+  "routes": 2,
+  "difficulty": 4.8
+ },
+ {
+  "date": "2027-05-28",
+  "number": 169,
+  "start": "Q49001",
+  "target": "Q450675",
+  "shortest": 4,
+  "routes": 14,
+  "difficulty": 5.2
+ },
+ {
+  "date": "2027-05-29",
+  "number": 170,
+  "start": "Q39837",
+  "target": "Q25161",
+  "shortest": 4,
+  "routes": 5,
+  "difficulty": 5.8
+ },
+ {
+  "date": "2027-05-30",
+  "number": 171,
+  "start": "Q41532",
+  "target": "Q15031",
+  "shortest": 5,
+  "routes": 15,
+  "difficulty": 6.2
+ },
+ {
+  "date": "2027-05-31",
+  "number": 172,
+  "start": "Q859",
+  "target": "Q255",
+  "shortest": 3,
+  "routes": 9,
+  "difficulty": 3.558
+ },
+ {
+  "date": "2027-06-01",
+  "number": 173,
+  "start": "Q493",
+  "target": "Q5879",
+  "shortest": 3,
+  "routes": 11,
+  "difficulty": 3.998
+ },
+ {
+  "date": "2027-06-02",
+  "number": 174,
+  "start": "Q11256",
+  "target": "Q946",
+  "shortest": 3,
+  "routes": 8,
+  "difficulty": 4.399
+ },
+ {
+  "date": "2027-06-03",
+  "number": 175,
+  "start": "Q81447",
+  "target": "Q41309",
+  "shortest": 3,
+  "routes": 4,
+  "difficulty": 4.802
+ },
+ {
+  "date": "2027-06-04",
+  "number": 176,
+  "start": "Q1407",
+  "target": "Q9215",
+  "shortest": 4,
+  "routes": 9,
+  "difficulty": 5.201
+ },
+ {
+  "date": "2027-06-05",
+  "number": 177,
+  "start": "Q174438",
+  "target": "Q3335",
+  "shortest": 4,
+  "routes": 3,
+  "difficulty": 5.8
+ },
+ {
+  "date": "2027-06-06",
+  "number": 178,
+  "start": "Q1220",
+  "target": "Q34296",
+  "shortest": 4,
+  "routes": 2,
+  "difficulty": 6.199
+ },
+ {
+  "date": "2027-06-07",
+  "number": 179,
+  "start": "Q5682",
+  "target": "Q1001",
+  "shortest": 3,
+  "routes": 7,
+  "difficulty": 3.747
+ },
+ {
+  "date": "2027-06-08",
+  "number": 180,
+  "start": "Q882",
+  "target": "Q5608",
+  "shortest": 3,
+  "routes": 9,
+  "difficulty": 3.994
+ },
+ {
+  "date": "2027-06-09",
+  "number": 181,
+  "start": "Q9960",
+  "target": "Q11820",
+  "shortest": 3,
+  "routes": 3,
+  "difficulty": 4.398
+ },
+ {
+  "date": "2027-06-10",
+  "number": 182,
+  "start": "Q61053",
+  "target": "Q46809",
+  "shortest": 3,
+  "routes": 5,
+  "difficulty": 4.8
+ },
+ {
+  "date": "2027-06-11",
+  "number": 183,
+  "start": "Q7315",
+  "target": "Q19526",
+  "shortest": 4,
+  "routes": 17,
+  "difficulty": 5.2
+ },
+ {
+  "date": "2027-06-12",
+  "number": 184,
+  "start": "Q43416",
+  "target": "Q34060",
+  "shortest": 4,
+  "routes": 5,
+  "difficulty": 5.8
+ },
+ {
+  "date": "2027-06-13",
+  "number": 185,
+  "start": "Q9582",
+  "target": "Q39246",
+  "shortest": 5,
+  "routes": 21,
+  "difficulty": 6.2
+ },
+ {
+  "date": "2027-06-14",
+  "number": 186,
+  "start": "Q5686",
+  "target": "Q517",
+  "shortest": 3,
+  "routes": 9,
+  "difficulty": 3.68
+ },
+ {
+  "date": "2027-06-15",
+  "number": 187,
+  "start": "Q34969",
+  "target": "Q8018",
+  "shortest": 3,
+  "routes": 8,
+  "difficulty": 4.0
+ },
+ {
+  "date": "2027-06-16",
+  "number": 188,
+  "start": "Q48301",
+  "target": "Q2054",
+  "shortest": 3,
+  "routes": 9,
+  "difficulty": 4.402
+ },
+ {
+  "date": "2027-06-17",
+  "number": 189,
+  "start": "Q35236",
+  "target": "Q34474",
+  "shortest": 3,
+  "routes": 3,
+  "difficulty": 4.803
+ },
+ {
+  "date": "2027-06-18",
+  "number": 190,
+  "start": "Q5878",
+  "target": "Q46096",
+  "shortest": 4,
+  "routes": 21,
+  "difficulty": 5.2
+ },
+ {
+  "date": "2027-06-19",
+  "number": 191,
+  "start": "Q83287",
+  "target": "Q1835",
+  "shortest": 4,
+  "routes": 3,
+  "difficulty": 5.8
+ },
+ {
+  "date": "2027-06-20",
+  "number": 192,
+  "start": "Q164047",
+  "target": "Q9588",
+  "shortest": 5,
+  "routes": 48,
+  "difficulty": 6.2
+ },
+ {
+  "date": "2027-06-21",
+  "number": 193,
+  "start": "Q303",
+  "target": "Q7747",
+  "shortest": 3,
+  "routes": 13,
+  "difficulty": 3.634
+ },
+ {
+  "date": "2027-06-22",
+  "number": 194,
+  "start": "Q6279",
+  "target": "Q57410",
+  "shortest": 3,
+  "routes": 15,
+  "difficulty": 4.006
+ },
+ {
+  "date": "2027-06-23",
+  "number": 195,
+  "start": "Q8016",
+  "target": "Q12718",
+  "shortest": 3,
+  "routes": 4,
+  "difficulty": 4.397
+ },
+ {
+  "date": "2027-06-24",
+  "number": 196,
+  "start": "Q144535",
+  "target": "Q30487",
+  "shortest": 3,
+  "routes": 3,
+  "difficulty": 4.8
+ },
+ {
+  "date": "2027-06-25",
+  "number": 197,
+  "start": "Q1419",
+  "target": "Q535",
+  "shortest": 4,
+  "routes": 8,
+  "difficulty": 5.201
+ },
+ {
+  "date": "2027-06-26",
+  "number": 198,
+  "start": "Q36740",
+  "target": "Q42831",
+  "shortest": 4,
+  "routes": 3,
+  "difficulty": 5.8
+ },
+ {
+  "date": "2027-06-27",
+  "number": 199,
+  "start": "Q5588",
+  "target": "Q1064",
+  "shortest": 5,
+  "routes": 93,
+  "difficulty": 6.201
+ },
+ {
+  "date": "2027-06-28",
+  "number": 200,
+  "start": "Q5816",
+  "target": "Q352",
+  "shortest": 3,
+  "routes": 10,
+  "difficulty": 3.58
+ },
+ {
+  "date": "2027-06-29",
+  "number": 201,
+  "start": "Q448",
+  "target": "Q1394",
+  "shortest": 3,
+  "routes": 8,
+  "difficulty": 4.0
+ },
+ {
+  "date": "2027-06-30",
+  "number": 202,
+  "start": "Q34105",
+  "target": "Q1058",
+  "shortest": 3,
+  "routes": 9,
+  "difficulty": 4.396
+ },
+ {
+  "date": "2027-07-01",
+  "number": 203,
+  "start": "Q43499",
+  "target": "Q11903",
+  "shortest": 3,
+  "routes": 4,
+  "difficulty": 4.799
+ },
+ {
+  "date": "2027-07-02",
+  "number": 204,
+  "start": "Q8753",
+  "target": "Q44403",
+  "shortest": 4,
+  "routes": 16,
+  "difficulty": 5.201
+ },
+ {
+  "date": "2027-07-03",
+  "number": 205,
+  "start": "Q37693",
+  "target": "Q4547",
+  "shortest": 4,
+  "routes": 5,
+  "difficulty": 5.8
+ },
+ {
+  "date": "2027-07-04",
+  "number": 206,
+  "start": "Q32732",
+  "target": "Q8612",
+  "shortest": 4,
+  "routes": 2,
+  "difficulty": 6.199
+ },
+ {
+  "date": "2027-07-05",
+  "number": 207,
+  "start": "Q5582",
+  "target": "Q9061",
+  "shortest": 3,
+  "routes": 6,
+  "difficulty": 3.66
+ },
+ {
+  "date": "2027-07-06",
+  "number": 208,
+  "start": "Q76422",
+  "target": "Q7243",
+  "shortest": 3,
+  "routes": 25,
+  "difficulty": 3.999
+ },
+ {
+  "date": "2027-07-07",
+  "number": 209,
+  "start": "Q1124",
+  "target": "Q42869",
+  "shortest": 3,
+  "routes": 6,
+  "difficulty": 4.4
+ },
+ {
+  "date": "2027-07-08",
+  "number": 210,
+  "start": "Q43274",
+  "target": "Q91",
+  "shortest": 4,
+  "routes": 15,
+  "difficulty": 4.799
+ },
+ {
+  "date": "2027-07-09",
+  "number": 211,
+  "start": "Q11813",
+  "target": "Q78491",
+  "shortest": 3,
+  "routes": 2,
+  "difficulty": 5.199
+ },
+ {
+  "date": "2027-07-10",
+  "number": 212,
+  "start": "Q6383803",
+  "target": "Q43922",
+  "shortest": 4,
+  "routes": 5,
+  "difficulty": 5.8
+ },
+ {
+  "date": "2027-07-11",
+  "number": 213,
+  "start": "Q36330",
+  "target": "Q8006",
+  "shortest": 5,
+  "routes": 25,
+  "difficulty": 6.2
+ },
+ {
+  "date": "2027-07-12",
+  "number": 214,
+  "start": "Q1744",
+  "target": "Q22686",
+  "shortest": 3,
+  "routes": 8,
+  "difficulty": 3.724
+ },
+ {
+  "date": "2027-07-13",
+  "number": 215,
+  "start": "Q1398",
+  "target": "Q9235",
+  "shortest": 3,
+  "routes": 9,
+  "difficulty": 3.978
+ },
+ {
+  "date": "2027-07-14",
+  "number": 216,
+  "start": "Q11975",
+  "target": "Q37175",
+  "shortest": 3,
+  "routes": 11,
+  "difficulty": 4.399
+ },
+ {
+  "date": "2027-07-15",
+  "number": 217,
+  "start": "Q36661",
+  "target": "Q1339",
+  "shortest": 3,
+  "routes": 2,
+  "difficulty": 4.8
+ },
+ {
+  "date": "2027-07-16",
+  "number": 218,
+  "start": "Q11613",
+  "target": "Q79025",
+  "shortest": 4,
+  "routes": 18,
+  "difficulty": 5.2
+ },
+ {
+  "date": "2027-07-17",
+  "number": 219,
+  "start": "Q151414",
+  "target": "Q165219",
+  "shortest": 4,
+  "routes": 6,
+  "difficulty": 5.799
+ },
+ {
+  "date": "2027-07-18",
+  "number": 220,
+  "start": "Q11881",
+  "target": "Q6109517",
+  "shortest": 5,
+  "routes": 36,
+  "difficulty": 6.201
+ },
+ {
+  "date": "2027-07-19",
+  "number": 221,
+  "start": "Q34670",
+  "target": "Q935",
+  "shortest": 3,
+  "routes": 12,
+  "difficulty": 3.719
+ },
+ {
+  "date": "2027-07-20",
+  "number": 222,
+  "start": "Q9068",
+  "target": "Q33391",
+  "shortest": 3,
+  "routes": 8,
+  "difficulty": 4.003
+ },
+ {
+  "date": "2027-07-21",
+  "number": 223,
+  "start": "Q989",
+  "target": "Q47426",
+  "shortest": 3,
+  "routes": 6,
+  "difficulty": 4.4
+ },
+ {
+  "date": "2027-07-22",
+  "number": 224,
+  "start": "Q34851",
+  "target": "Q40909",
+  "shortest": 3,
+  "routes": 3,
+  "difficulty": 4.8
+ },
+ {
+  "date": "2027-07-23",
+  "number": 225,
+  "start": "Q9130",
+  "target": "Q126462",
+  "shortest": 3,
+  "routes": 2,
+  "difficulty": 5.202
+ },
+ {
+  "date": "2027-07-24",
+  "number": 226,
+  "start": "Q5928",
+  "target": "Q566257",
+  "shortest": 4,
+  "routes": 5,
+  "difficulty": 5.8
+ },
+ {
+  "date": "2027-07-25",
+  "number": 227,
+  "start": "Q329",
+  "target": "Q183266",
+  "shortest": 5,
+  "routes": 26,
+  "difficulty": 6.2
+ },
+ {
+  "date": "2027-07-26",
+  "number": 228,
+  "start": "Q1203",
+  "target": "Q76",
+  "shortest": 3,
+  "routes": 13,
+  "difficulty": 3.647
+ },
+ {
+  "date": "2027-07-27",
+  "number": 229,
+  "start": "Q8704",
+  "target": "Q4616",
+  "shortest": 3,
+  "routes": 7,
+  "difficulty": 3.986
+ },
+ {
+  "date": "2027-07-28",
+  "number": 230,
+  "start": "Q33866",
+  "target": "Q38111",
+  "shortest": 3,
+  "routes": 6,
+  "difficulty": 4.4
+ },
+ {
+  "date": "2027-07-29",
+  "number": 231,
+  "start": "Q10853588",
+  "target": "Q9161",
+  "shortest": 3,
+  "routes": 3,
+  "difficulty": 4.803
+ },
+ {
+  "date": "2027-07-30",
+  "number": 232,
+  "start": "Q37150",
+  "target": "Q3052772",
+  "shortest": 4,
+  "routes": 10,
+  "difficulty": 5.201
+ },
+ {
+  "date": "2027-07-31",
+  "number": 233,
+  "start": "Q202878",
+  "target": "Q43444",
+  "shortest": 4,
+  "routes": 4,
+  "difficulty": 5.799
+ },
+ {
+  "date": "2027-08-01",
+  "number": 234,
+  "start": "Q34836",
+  "target": "Q7085",
+  "shortest": 5,
+  "routes": 14,
+  "difficulty": 6.2
+ },
+ {
+  "date": "2027-08-02",
+  "number": 235,
+  "start": "Q7197",
+  "target": "Q859",
+  "shortest": 3,
+  "routes": 14,
+  "difficulty": 3.745
+ },
+ {
+  "date": "2027-08-03",
+  "number": 236,
+  "start": "Q34787",
+  "target": "Q9458",
+  "shortest": 3,
+  "routes": 5,
+  "difficulty": 3.999
+ },
+ {
+  "date": "2027-08-04",
+  "number": 237,
+  "start": "Q2831",
+  "target": "Q42013",
+  "shortest": 3,
+  "routes": 3,
+  "difficulty": 4.401
+ },
+ {
+  "date": "2027-08-05",
+  "number": 238,
+  "start": "Q43874",
+  "target": "Q25161",
+  "shortest": 3,
+  "routes": 6,
+  "difficulty": 4.802
+ },
+ {
+  "date": "2027-08-06",
+  "number": 239,
+  "start": "Q35802",
+  "target": "Q72334",
+  "shortest": 4,
+  "routes": 61,
+  "difficulty": 5.2
+ },
+ {
+  "date": "2027-08-07",
+  "number": 240,
+  "start": "Q58978",
+  "target": "Q7198",
+  "shortest": 4,
+  "routes": 3,
+  "difficulty": 5.8
+ },
+ {
+  "date": "2027-08-08",
+  "number": 241,
+  "start": "Q40523",
+  "target": "Q8011",
+  "shortest": 5,
+  "routes": 26,
+  "difficulty": 6.2
+ },
+ {
+  "date": "2027-08-09",
+  "number": 242,
+  "start": "Q868",
+  "target": "Q5809",
+  "shortest": 3,
+  "routes": 14,
+  "difficulty": 3.579
+ },
+ {
+  "date": "2027-08-10",
+  "number": 243,
+  "start": "Q43353",
+  "target": "Q8409",
+  "shortest": 3,
+  "routes": 13,
+  "difficulty": 4.001
+ },
+ {
+  "date": "2027-08-11",
+  "number": 244,
+  "start": "Q5105",
+  "target": "Q317521",
+  "shortest": 3,
+  "routes": 5,
+  "difficulty": 4.401
+ },
+ {
+  "date": "2027-08-12",
+  "number": 245,
+  "start": "Q38757",
+  "target": "Q102585",
+  "shortest": 3,
+  "routes": 4,
+  "difficulty": 4.802
+ },
+ {
+  "date": "2027-08-13",
+  "number": 246,
+  "start": "Q9545",
+  "target": "Q34012",
+  "shortest": 4,
+  "routes": 56,
+  "difficulty": 5.2
+ },
+ {
+  "date": "2027-08-14",
+  "number": 247,
+  "start": "Q34460",
+  "target": "Q131333",
+  "shortest": 4,
+  "routes": 4,
+  "difficulty": 5.799
+ },
+ {
+  "date": "2027-08-15",
+  "number": 248,
+  "start": "Q4261",
+  "target": "Q9696",
+  "shortest": 5,
+  "routes": 12,
+  "difficulty": 6.202
+ },
+ {
+  "date": "2027-08-16",
+  "number": 249,
+  "start": "Q9960",
+  "target": "Q9358",
+  "shortest": 3,
+  "routes": 5,
+  "difficulty": 3.786
+ },
+ {
+  "date": "2027-08-17",
+  "number": 250,
+  "start": "Q692",
+  "target": "Q129772",
+  "shortest": 3,
+  "routes": 7,
+  "difficulty": 3.982
+ },
+ {
+  "date": "2027-08-18",
+  "number": 251,
+  "start": "Q9682",
+  "target": "Q359442",
+  "shortest": 3,
+  "routes": 4,
+  "difficulty": 4.404
+ },
+ {
+  "date": "2027-08-19",
+  "number": 252,
+  "start": "Q45970",
+  "target": "Q140694",
+  "shortest": 3,
+  "routes": 5,
+  "difficulty": 4.8
+ },
+ {
+  "date": "2027-08-20",
+  "number": 253,
+  "start": "Q991",
+  "target": "Q129429",
+  "shortest": 4,
+  "routes": 10,
+  "difficulty": 5.201
+ },
+ {
+  "date": "2027-08-21",
+  "number": 254,
+  "start": "Q567",
+  "target": "Q9438",
+  "shortest": 4,
+  "routes": 2,
+  "difficulty": 5.8
+ },
+ {
+  "date": "2027-08-22",
+  "number": 255,
+  "start": "Q303",
+  "target": "Q13526",
+  "shortest": 5,
+  "routes": 33,
+  "difficulty": 6.2
+ },
+ {
+  "date": "2027-08-23",
+  "number": 256,
+  "start": "Q937",
+  "target": "Q8018",
+  "shortest": 3,
+  "routes": 11,
+  "difficulty": 3.602
+ },
+ {
+  "date": "2027-08-24",
+  "number": 257,
+  "start": "Q40715",
+  "target": "Q882",
+  "shortest": 3,
+  "routes": 17,
+  "difficulty": 3.999
+ },
+ {
+  "date": "2027-08-25",
+  "number": 258,
+  "start": "Q909",
+  "target": "Q4612",
+  "shortest": 3,
+  "routes": 4,
+  "difficulty": 4.401
+ },
+ {
+  "date": "2027-08-26",
+  "number": 259,
+  "start": "Q1325",
+  "target": "Q9353",
+  "shortest": 3,
+  "routes": 3,
+  "difficulty": 4.8
+ },
+ {
+  "date": "2027-08-27",
+  "number": 260,
+  "start": "Q19526",
+  "target": "Q7315",
+  "shortest": 4,
+  "routes": 17,
+  "difficulty": 5.2
+ },
+ {
+  "date": "2027-08-28",
+  "number": 261,
+  "start": "Q41406",
+  "target": "Q16390",
+  "shortest": 4,
+  "routes": 5,
+  "difficulty": 5.8
+ },
+ {
+  "date": "2027-08-29",
+  "number": 262,
+  "start": "Q83287",
+  "target": "Q37621",
+  "shortest": 5,
+  "routes": 18,
+  "difficulty": 6.2
+ },
+ {
+  "date": "2027-08-30",
+  "number": 263,
+  "start": "Q9364",
+  "target": "Q1067",
+  "shortest": 3,
+  "routes": 15,
+  "difficulty": 3.789
+ },
+ {
+  "date": "2027-08-31",
+  "number": 264,
+  "start": "Q1394",
+  "target": "Q448",
+  "shortest": 3,
+  "routes": 8,
+  "difficulty": 4.0
+ },
+ {
+  "date": "2027-09-01",
+  "number": 265,
+  "start": "Q5816",
+  "target": "Q484141",
+  "shortest": 3,
+  "routes": 6,
+  "difficulty": 4.4
+ },
+ {
+  "date": "2027-09-02",
+  "number": 266,
+  "start": "Q30487",
+  "target": "Q42323",
+  "shortest": 3,
+  "routes": 3,
+  "difficulty": 4.8
+ },
+ {
+  "date": "2027-09-03",
+  "number": 267,
+  "start": "Q1047",
+  "target": "Q29179",
+  "shortest": 4,
+  "routes": 23,
+  "difficulty": 5.201
+ },
+ {
+  "date": "2027-09-04",
+  "number": 268,
+  "start": "Q2604",
+  "target": "Q179126",
+  "shortest": 4,
+  "routes": 5,
+  "difficulty": 5.8
+ },
+ {
+  "date": "2027-09-05",
+  "number": 269,
+  "start": "Q117253",
+  "target": "Q5588",
+  "shortest": 5,
+  "routes": 68,
+  "difficulty": 6.197
+ },
+ {
+  "date": "2027-09-06",
+  "number": 270,
+  "start": "Q517",
+  "target": "Q9191",
+  "shortest": 3,
+  "routes": 15,
+  "difficulty": 3.573
+ },
+ {
+  "date": "2027-09-07",
+  "number": 271,
+  "start": "Q8442",
+  "target": "Q6527",
+  "shortest": 3,
+  "routes": 7,
+  "difficulty": 4.001
+ },
+ {
+  "date": "2027-09-08",
+  "number": 272,
+  "start": "Q7374",
+  "target": "Q15869",
+  "shortest": 3,
+  "routes": 5,
+  "difficulty": 4.401
+ },
+ {
+  "date": "2027-09-09",
+  "number": 273,
+  "start": "Q7241",
+  "target": "Q7317",
+  "shortest": 3,
+  "routes": 2,
+  "difficulty": 4.8
+ },
+ {
+  "date": "2027-09-10",
+  "number": 274,
+  "start": "Q132489",
+  "target": "Q1290",
+  "shortest": 3,
+  "routes": 2,
+  "difficulty": 5.199
+ },
+ {
+  "date": "2027-09-11",
+  "number": 275,
+  "start": "Q58077",
+  "target": "Q125121",
+  "shortest": 4,
+  "routes": 5,
+  "difficulty": 5.8
+ },
+ {
+  "date": "2027-09-12",
+  "number": 276,
+  "start": "Q41532",
+  "target": "Q15031",
+  "shortest": 5,
+  "routes": 15,
+  "difficulty": 6.2
+ },
+ {
+  "date": "2027-09-13",
+  "number": 277,
+  "start": "Q9061",
+  "target": "Q91",
+  "shortest": 3,
+  "routes": 7,
+  "difficulty": 3.521
+ },
+ {
+  "date": "2027-09-14",
+  "number": 278,
+  "start": "Q37767",
+  "target": "Q5682",
+  "shortest": 3,
+  "routes": 16,
+  "difficulty": 3.988
+ },
+ {
+  "date": "2027-09-15",
+  "number": 279,
+  "start": "Q9317",
+  "target": "Q9439",
+  "shortest": 3,
+  "routes": 5,
+  "difficulty": 4.401
+ },
+ {
+  "date": "2027-09-16",
+  "number": 280,
+  "start": "Q82049",
+  "target": "Q39246",
+  "shortest": 3,
+  "routes": 4,
+  "difficulty": 4.799
+ },
+ {
+  "date": "2027-09-17",
+  "number": 281,
+  "start": "Q40912",
+  "target": "Q33977",
+  "shortest": 4,
+  "routes": 23,
+  "difficulty": 5.201
+ },
+ {
+  "date": "2027-09-18",
+  "number": 282,
+  "start": "Q12718",
+  "target": "Q307871",
+  "shortest": 4,
+  "routes": 5,
+  "difficulty": 5.8
+ },
+ {
+  "date": "2027-09-19",
+  "number": 283,
+  "start": "Q3874799",
+  "target": "Q181667",
+  "shortest": 5,
+  "routes": 31,
+  "difficulty": 6.2
+ },
+ {
+  "date": "2027-09-20",
+  "number": 284,
+  "start": "Q5879",
+  "target": "Q23434",
+  "shortest": 3,
+  "routes": 16,
+  "difficulty": 3.737
+ },
+ {
+  "date": "2027-09-21",
+  "number": 285,
+  "start": "Q6882",
+  "target": "Q5679",
+  "shortest": 3,
+  "routes": 10,
+  "difficulty": 4.003
+ },
+ {
+  "date": "2027-09-22",
+  "number": 286,
+  "start": "Q43252",
+  "target": "Q19878",
+  "shortest": 3,
+  "routes": 8,
+  "difficulty": 4.402
+ },
+ {
+  "date": "2027-09-23",
+  "number": 287,
+  "start": "Q43330",
+  "target": "Q80504",
+  "shortest": 3,
+  "routes": 5,
+  "difficulty": 4.8
+ },
+ {
+  "date": "2027-09-24",
+  "number": 288,
+  "start": "Q1413",
+  "target": "Q33760",
+  "shortest": 4,
+  "routes": 30,
+  "difficulty": 5.2
+ },
+ {
+  "date": "2027-09-25",
+  "number": 289,
+  "start": "Q66075",
+  "target": "Q80966",
+  "shortest": 4,
+  "routes": 5,
+  "difficulty": 5.8
+ },
+ {
+  "date": "2027-09-26",
+  "number": 290,
+  "start": "Q5683",
+  "target": "Q10520",
+  "shortest": 5,
+  "routes": 33,
+  "difficulty": 6.2
+ },
+ {
+  "date": "2027-09-27",
+  "number": 291,
+  "start": "Q76",
+  "target": "Q37079",
+  "shortest": 3,
+  "routes": 20,
+  "difficulty": 3.772
+ },
+ {
+  "date": "2027-09-28",
+  "number": 292,
+  "start": "Q82409",
+  "target": "Q1035",
+  "shortest": 3,
+  "routes": 18,
+  "difficulty": 3.996
+ },
+ {
+  "date": "2027-09-29",
+  "number": 293,
+  "start": "Q41523",
+  "target": "Q125551",
+  "shortest": 3,
+  "routes": 18,
+  "difficulty": 4.398
+ },
+ {
+  "date": "2027-09-30",
+  "number": 294,
+  "start": "Q5383",
+  "target": "Q190523",
+  "shortest": 3,
+  "routes": 5,
+  "difficulty": 4.8
+ },
+ {
+  "date": "2027-10-01",
+  "number": 295,
+  "start": "Q1124",
+  "target": "Q76422",
+  "shortest": 4,
+  "routes": 20,
+  "difficulty": 5.201
+ },
+ {
+  "date": "2027-10-02",
+  "number": 296,
+  "start": "Q83041",
+  "target": "Q7416",
+  "shortest": 4,
+  "routes": 3,
+  "difficulty": 5.8
+ },
+ {
+  "date": "2027-10-03",
+  "number": 297,
+  "start": "Q6512",
+  "target": "Q4235",
+  "shortest": 5,
+  "routes": 52,
+  "difficulty": 6.2
+ },
+ {
+  "date": "2027-10-04",
+  "number": 298,
+  "start": "Q905",
+  "target": "Q352",
+  "shortest": 3,
+  "routes": 7,
+  "difficulty": 3.647
+ },
+ {
+  "date": "2027-10-05",
+  "number": 299,
+  "start": "Q935",
+  "target": "Q41683",
+  "shortest": 3,
+  "routes": 9,
+  "difficulty": 4.0
+ },
+ {
+  "date": "2027-10-06",
+  "number": 300,
+  "start": "Q6694",
+  "target": "Q34670",
+  "shortest": 3,
+  "routes": 6,
+  "difficulty": 4.4
+ },
+ {
+  "date": "2027-10-07",
+  "number": 301,
+  "start": "Q10853588",
+  "target": "Q15897",
+  "shortest": 3,
+  "routes": 3,
+  "difficulty": 4.8
+ },
+ {
+  "date": "2027-10-08",
+  "number": 302,
+  "start": "Q9685",
+  "target": "Q38111",
+  "shortest": 3,
+  "routes": 2,
+  "difficulty": 5.202
+ },
+ {
+  "date": "2027-10-09",
+  "number": 303,
+  "start": "Q43416",
+  "target": "Q34060",
+  "shortest": 4,
+  "routes": 5,
+  "difficulty": 5.8
+ },
+ {
+  "date": "2027-10-10",
+  "number": 304,
+  "start": "Q19581",
+  "target": "Q39803",
+  "shortest": 4,
+  "routes": 2,
+  "difficulty": 6.199
+ },
+ {
+  "date": "2027-10-11",
+  "number": 305,
+  "start": "Q34787",
+  "target": "Q7243",
+  "shortest": 3,
+  "routes": 26,
+  "difficulty": 3.708
+ },
+ {
+  "date": "2027-10-12",
+  "number": 306,
+  "start": "Q868",
+  "target": "Q1064",
+  "shortest": 3,
+  "routes": 10,
+  "difficulty": 4.006
+ },
+ {
+  "date": "2027-10-13",
+  "number": 307,
+  "start": "Q36661",
+  "target": "Q9381",
+  "shortest": 3,
+  "routes": 4,
+  "difficulty": 4.401
+ },
+ {
+  "date": "2027-10-14",
+  "number": 308,
+  "start": "Q43216",
+  "target": "Q40640",
+  "shortest": 3,
+  "routes": 4,
+  "difficulty": 4.799
+ },
+ {
+  "date": "2027-10-15",
+  "number": 309,
+  "start": "Q1419",
+  "target": "Q535",
+  "shortest": 4,
+  "routes": 8,
+  "difficulty": 5.201
+ },
+ {
+  "date": "2027-10-16",
+  "number": 310,
+  "start": "Q36268",
+  "target": "Q913",
+  "shortest": 4,
+  "routes": 2,
+  "difficulty": 5.8
+ },
+ {
+  "date": "2027-10-17",
+  "number": 311,
+  "start": "Q40531",
+  "target": "Q10261",
+  "shortest": 5,
+  "routes": 21,
+  "difficulty": 6.2
+ },
+ {
+  "date": "2027-10-18",
+  "number": 312,
+  "start": "Q1001",
+  "target": "Q23505",
+  "shortest": 3,
+  "routes": 10,
+  "difficulty": 3.828
+ },
+ {
+  "date": "2027-10-19",
+  "number": 313,
+  "start": "Q40791",
+  "target": "Q2831",
+  "shortest": 3,
+  "routes": 7,
+  "difficulty": 4.011
+ },
+ {
+  "date": "2027-10-20",
+  "number": 314,
+  "start": "Q41309",
+  "target": "Q37160",
+  "shortest": 3,
+  "routes": 14,
+  "difficulty": 4.398
+ },
+ {
+  "date": "2027-10-21",
+  "number": 315,
+  "start": "Q13424289",
+  "target": "Q41142",
+  "shortest": 3,
+  "routes": 5,
+  "difficulty": 4.8
+ },
+ {
+  "date": "2027-10-22",
+  "number": 316,
+  "start": "Q5878",
+  "target": "Q46096",
+  "shortest": 4,
+  "routes": 21,
+  "difficulty": 5.2
+ },
+ {
+  "date": "2027-10-23",
+  "number": 317,
+  "start": "Q47906",
+  "target": "Q46599",
+  "shortest": 4,
+  "routes": 5,
+  "difficulty": 5.8
+ },
+ {
+  "date": "2027-10-24",
+  "number": 318,
+  "start": "Q26825",
+  "target": "Q134798",
+  "shortest": 5,
+  "routes": 24,
+  "difficulty": 6.2
+ },
+ {
+  "date": "2027-10-25",
+  "number": 319,
+  "start": "Q937",
+  "target": "Q909",
+  "shortest": 3,
+  "routes": 15,
+  "difficulty": 3.661
+ },
+ {
+  "date": "2027-10-26",
+  "number": 320,
+  "start": "Q1225",
+  "target": "Q692",
+  "shortest": 3,
+  "routes": 9,
+  "difficulty": 3.985
+ },
+ {
+  "date": "2027-10-27",
+  "number": 321,
+  "start": "Q41513",
+  "target": "Q1541",
+  "shortest": 3,
+  "routes": 5,
+  "difficulty": 4.401
+ },
+ {
+  "date": "2027-10-28",
+  "number": 322,
+  "start": "Q183167",
+  "target": "Q163079",
+  "shortest": 3,
+  "routes": 5,
+  "difficulty": 4.8
+ },
+ {
+  "date": "2027-10-29",
+  "number": 323,
+  "start": "Q991",
+  "target": "Q129429",
+  "shortest": 4,
+  "routes": 10,
+  "difficulty": 5.201
+ },
+ {
+  "date": "2027-10-30",
+  "number": 324,
+  "start": "Q8409",
+  "target": "Q36970",
+  "shortest": 4,
+  "routes": 2,
+  "difficulty": 5.8
+ },
+ {
+  "date": "2027-10-31",
+  "number": 325,
+  "start": "Q1744",
+  "target": "Q39837",
+  "shortest": 5,
+  "routes": 28,
+  "difficulty": 6.198
+ },
+ {
+  "date": "2027-11-01",
+  "number": 326,
+  "start": "Q855",
+  "target": "Q9312",
+  "shortest": 3,
+  "routes": 14,
+  "difficulty": 3.607
+ },
+ {
+  "date": "2027-11-02",
+  "number": 327,
+  "start": "Q23",
+  "target": "Q8877",
+  "shortest": 3,
+  "routes": 8,
+  "difficulty": 4.0
+ },
+ {
+  "date": "2027-11-03",
+  "number": 328,
+  "start": "Q946",
+  "target": "Q1058",
+  "shortest": 3,
+  "routes": 14,
+  "difficulty": 4.398
+ },
+ {
+  "date": "2027-11-04",
+  "number": 329,
+  "start": "Q9068",
+  "target": "Q5588",
+  "shortest": 4,
+  "routes": 22,
+  "difficulty": 4.8
+ },
+ {
+  "date": "2027-11-05",
+  "number": 330,
+  "start": "Q9458",
+  "target": "Q81328",
+  "shortest": 4,
+  "routes": 6,
+  "difficulty": 5.199
+ },
+ {
+  "date": "2027-11-06",
+  "number": 331,
+  "start": "Q83326",
+  "target": "Q29179",
+  "shortest": 4,
+  "routes": 5,
+  "difficulty": 5.8
+ },
+ {
+  "date": "2027-11-07",
+  "number": 332,
+  "start": "Q106255",
+  "target": "Q8442",
+  "shortest": 5,
+  "routes": 23,
+  "difficulty": 6.201
+ },
+ {
+  "date": "2027-11-08",
+  "number": 333,
+  "start": "Q7747",
+  "target": "Q303",
+  "shortest": 3,
+  "routes": 13,
+  "difficulty": 3.634
+ },
+ {
+  "date": "2027-11-09",
+  "number": 334,
+  "start": "Q255",
+  "target": "Q9215",
+  "shortest": 3,
+  "routes": 4,
+  "difficulty": 3.993
+ },
+ {
+  "date": "2027-11-10",
+  "number": 335,
+  "start": "Q989",
+  "target": "Q47426",
+  "shortest": 3,
+  "routes": 6,
+  "difficulty": 4.4
+ },
+ {
+  "date": "2027-11-11",
+  "number": 336,
+  "start": "Q131149",
+  "target": "Q164047",
+  "shortest": 3,
+  "routes": 4,
+  "difficulty": 4.802
+ },
+ {
+  "date": "2027-11-12",
+  "number": 337,
+  "start": "Q3052772",
+  "target": "Q23215",
+  "shortest": 4,
+  "routes": 16,
+  "difficulty": 5.201
+ },
+ {
+  "date": "2027-11-13",
+  "number": 338,
+  "start": "Q9387",
+  "target": "Q35332",
+  "shortest": 4,
+  "routes": 3,
+  "difficulty": 5.8
+ },
+ {
+  "date": "2027-11-14",
+  "number": 339,
+  "start": "Q8018",
+  "target": "Q192",
+  "shortest": 5,
+  "routes": 8,
+  "difficulty": 6.201
+ },
+ {
+  "date": "2027-11-15",
+  "number": 340,
+  "start": "Q22686",
+  "target": "Q33866",
+  "shortest": 3,
+  "routes": 17,
+  "difficulty": 3.588
+ },
+ {
+  "date": "2027-11-16",
+  "number": 341,
+  "start": "Q7241",
+  "target": "Q48226",
+  "shortest": 3,
+  "routes": 14,
+  "difficulty": 4.018
+ },
+ {
+  "date": "2027-11-17",
+  "number": 342,
+  "start": "Q9545",
+  "target": "Q38823",
+  "shortest": 3,
+  "routes": 13,
+  "difficulty": 4.397
+ },
+ {
+  "date": "2027-11-18",
+  "number": 343,
+  "start": "Q1399",
+  "target": "Q2494",
+  "shortest": 3,
+  "routes": 2,
+  "difficulty": 4.8
+ },
+ {
+  "date": "2027-11-19",
+  "number": 344,
+  "start": "Q76357",
+  "target": "Q11613",
+  "shortest": 3,
+  "routes": 2,
+  "difficulty": 5.199
+ },
+ {
+  "date": "2027-11-20",
+  "number": 345,
+  "start": "Q57641",
+  "target": "Q9047",
+  "shortest": 4,
+  "routes": 3,
+  "difficulty": 5.8
+ },
+ {
+  "date": "2027-11-21",
+  "number": 346,
+  "start": "Q45661",
+  "target": "Q11813",
+  "shortest": 4,
+  "routes": 2,
+  "difficulty": 6.199
+ },
+ {
+  "date": "2027-11-22",
+  "number": 347,
+  "start": "Q9061",
+  "target": "Q1067",
+  "shortest": 3,
+  "routes": 15,
+  "difficulty": 3.444
+ },
+ {
+  "date": "2027-11-23",
+  "number": 348,
+  "start": "Q10707",
+  "target": "Q6279",
+  "shortest": 3,
+  "routes": 13,
+  "difficulty": 3.995
+ },
+ {
+  "date": "2027-11-24",
+  "number": 349,
+  "start": "Q5816",
+  "target": "Q484141",
+  "shortest": 3,
+  "routes": 6,
+  "difficulty": 4.4
+ },
+ {
+  "date": "2027-11-25",
+  "number": 350,
+  "start": "Q41585",
+  "target": "Q91",
+  "shortest": 4,
+  "routes": 20,
+  "difficulty": 4.8
+ },
+ {
+  "date": "2027-11-26",
+  "number": 351,
+  "start": "Q7199",
+  "target": "Q36844",
+  "shortest": 4,
+  "routes": 13,
+  "difficulty": 5.199
+ },
+ {
+  "date": "2027-11-27",
+  "number": 352,
+  "start": "Q5752",
+  "target": "Q42775",
+  "shortest": 4,
+  "routes": 5,
+  "difficulty": 5.8
+ },
+ {
+  "date": "2027-11-28",
+  "number": 353,
+  "start": "Q10520",
+  "target": "Q5683",
+  "shortest": 5,
+  "routes": 33,
+  "difficulty": 6.2
+ },
+ {
+  "date": "2027-11-29",
+  "number": 354,
+  "start": "Q76",
+  "target": "Q7374",
+  "shortest": 3,
+  "routes": 16,
+  "difficulty": 3.605
+ },
+ {
+  "date": "2027-11-30",
+  "number": 355,
+  "start": "Q5679",
+  "target": "Q6882",
+  "shortest": 3,
+  "routes": 10,
+  "difficulty": 4.003
+ },
+ {
+  "date": "2027-12-01",
+  "number": 356,
+  "start": "Q450675",
+  "target": "Q307871",
+  "shortest": 3,
+  "routes": 6,
+  "difficulty": 4.4
+ },
+ {
+  "date": "2027-12-02",
+  "number": 357,
+  "start": "Q9711",
+  "target": "Q11820",
+  "shortest": 3,
+  "routes": 3,
+  "difficulty": 4.8
+ },
+ {
+  "date": "2027-12-03",
+  "number": 358,
+  "start": "Q15948",
+  "target": "Q7198",
+  "shortest": 4,
+  "routes": 24,
+  "difficulty": 5.2
+ },
+ {
+  "date": "2027-12-04",
+  "number": 359,
+  "start": "Q125121",
+  "target": "Q58077",
+  "shortest": 4,
+  "routes": 5,
+  "difficulty": 5.8
+ },
+ {
+  "date": "2027-12-05",
+  "number": 360,
+  "start": "Q37621",
+  "target": "Q83287",
+  "shortest": 5,
+  "routes": 18,
+  "difficulty": 6.2
+ },
+ {
+  "date": "2027-12-06",
+  "number": 361,
+  "start": "Q34670",
+  "target": "Q9191",
+  "shortest": 3,
+  "routes": 23,
+  "difficulty": 3.79
+ },
+ {
+  "date": "2027-12-07",
+  "number": 362,
+  "start": "Q9123",
+  "target": "Q1394",
+  "shortest": 3,
+  "routes": 6,
+  "difficulty": 4.005
+ },
+ {
+  "date": "2027-12-08",
+  "number": 363,
+  "start": "Q30875",
+  "target": "Q144535",
+  "shortest": 3,
+  "routes": 6,
+  "difficulty": 4.4
+ },
+ {
+  "date": "2027-12-09",
+  "number": 364,
+  "start": "Q93157",
+  "target": "Q56016",
+  "shortest": 3,
+  "routes": 5,
+  "difficulty": 4.8
+ },
+ {
+  "date": "2027-12-10",
+  "number": 365,
+  "start": "Q9317",
+  "target": "Q12897",
+  "shortest": 4,
+  "routes": 9,
+  "difficulty": 5.201
+ }
+]
