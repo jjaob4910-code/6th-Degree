@@ -49,6 +49,9 @@ export const toCard = (p: Person, reason: string): Card => ({
   born: p.born, died: p.died, birthplace: p.birthplace, country: p.country,
 });
 
+export type RoutePerson = { knownFor: string; born: string; died?: string; country?: string };
+export const routePerson = (p: Person): RoutePerson => ({ knownFor: p.knownFor, born: p.born, died: p.died, country: p.country });
+
 export type Stats = { players: number; solvedPct: number; avgSteps: number | null };
 
 export type FinishResult = {
@@ -59,6 +62,8 @@ export type FinishResult = {
   routeNames: Record<string, string>;
   /** routeReasons[i] explains the link from shortestRoute[i] to shortestRoute[i + 1]. */
   routeReasons?: string[];
+  /** Brief facts about each person on the shortest route, for the route summary. */
+  routePeople?: Record<string, RoutePerson>;
   stats: Stats;
 };
 
@@ -180,4 +185,82 @@ export function shareText(number: number, solved: boolean, steps: number, shorte
   return solved
     ? `The Sixth Degree #${number} - Solved in ${steps} connection${steps === 1 ? "" : "s"} (shortest ${shortest})`
     : `The Sixth Degree #${number} - Out of steps`;
+}
+
+// ---- Shortest-route summary: a plain-English chain plus what the people share ----
+
+const LINK_PHRASE: [RegExp, string][] = [
+  [/^(spouse|wife|husband)$/i, "was married to"],
+  [/^(partner|fiance)$/i, "was romantically linked to"],
+  [/^(relative|father|mother|son|daughter|brother|sister)$/i, "was related to"],
+  [/^friend$/i, "was friends with"],
+  [/^(rival|opponent)$/i, "was a rival of"],
+  [/^critic$/i, "clashed with"],
+  [/^(ally|supporter)$/i, "sided with"],
+  [/^(influence|influenced)$/i, "is linked by influence to"],
+  [/^teacher$/i, "studied under"],
+  [/^(student|mentor)$/i, "taught or mentored"],
+  [/^co-star$/i, "starred alongside"],
+  [/^(director|portrayed)$/i, "shared the screen with"],
+  [/^(collaborator|bandmate|teammate|coach)$/i, "worked with"],
+  [/^successor$/i, "was followed by"],
+  [/^predecessor$/i, "came after"],
+  [/^appointee$/i, "served alongside"],
+  [/^met/i, "met"],
+  [/^correspondent$/i, "wrote to"],
+  [/^interviewed$/i, "spoke with"],
+  [/^killer or victim$/i, "was linked by a killing to"],
+];
+// "Contemporary" is the catch-all label, so vary its wording to keep the sentence readable.
+const LOOSE = ["is mentioned alongside", "crossed paths with", "is part of the story of"];
+const phraseFor = (reason: string, i: number) => LINK_PHRASE.find(([re]) => re.test(reason.trim()))?.[1] ?? LOOSE[i % LOOSE.length];
+
+/** "A was married to B, who starred alongside C." */
+export function routeStory(route: string[], names: Record<string, string>, reasons: string[] = []): string {
+  if (route.length < 2) return "";
+  const parts = route.slice(1).map((id, i) => `${phraseFor(reasons[i] ?? "", i)} ${names[id] ?? id}`);
+  return `${names[route[0]] ?? route[0]} ${parts.join(", who ")}.`;
+}
+
+const yearOf = (d?: string) => {
+  const m = d?.match(/(\d{1,4})/);
+  if (!m) return null;
+  return /BC/i.test(d!) ? -Number(m[1]) : Number(m[1]);
+};
+const ROLES: [RegExp, string, string][] = [
+  [/\b(actor|actress)\b/i, "actor", "actors"], [/\bsinger|songwriter|rapper|musician\b/i, "musician", "musicians"],
+  [/\bpresident\b/i, "president", "presidents"], [/\bprime minister\b/i, "prime minister", "prime ministers"],
+  [/\b(king|queen|emperor|empress|monarch)\b/i, "monarch", "monarchs"], [/\bpope\b/i, "pope", "popes"],
+  [/\bphysicist\b/i, "physicist", "physicists"], [/\bmathematician\b/i, "mathematician", "mathematicians"],
+  [/\bchemist\b/i, "chemist", "chemists"], [/\b(writer|novelist|author)\b/i, "writer", "writers"],
+  [/\bpoet\b/i, "poet", "poets"], [/\bpainter|artist\b/i, "artist", "artists"], [/\bcomposer\b/i, "composer", "composers"],
+  [/\bphilosopher\b/i, "philosopher", "philosophers"], [/\b(footballer|athlete|player|boxer|tennis)\b/i, "sportsperson", "sportspeople"],
+  [/\b(politician|statesman)\b/i, "politician", "politicians"], [/\b(general|military)\b/i, "military leader", "military leaders"],
+  [/\b(film director|filmmaker)\b/i, "filmmaker", "filmmakers"], [/\b(scientist|biologist|astronomer)\b/i, "scientist", "scientists"],
+];
+const numWord = (n: number) => ["no", "one", "two", "three", "four", "five", "six", "seven"][n] ?? String(n);
+
+/** Short facts the people on the route have in common. */
+export function routeCommon(route: string[], people: Record<string, RoutePerson> = {}): string[] {
+  const ps = route.map((id) => people[id]).filter(Boolean);
+  const n = ps.length;
+  if (n < 2) return [];
+  const out: string[] = [];
+  const countries = new Map<string, number>();
+  for (const p of ps) if (p.country) countries.set(p.country, (countries.get(p.country) ?? 0) + 1);
+  const [topC, cn] = [...countries].sort((a, b) => b[1] - a[1])[0] ?? ["", 0];
+  if (cn >= 2) out.push(cn === n ? `All ${numWord(n)} come from ${topC}.` : `${numWord(cn)[0].toUpperCase() + numWord(cn).slice(1)} of the ${numWord(n)} come from ${topC}.`);
+  const roles = new Map<string, number>();
+  for (const p of ps) for (const [re, one] of ROLES) if (re.test(p.knownFor)) roles.set(one, (roles.get(one) ?? 0) + 1);
+  const [topR, rn] = [...roles].sort((a, b) => b[1] - a[1])[0] ?? ["", 0];
+  if (rn >= 2) {
+    const plural = ROLES.find(([, one]) => one === topR)![2];
+    out.push(rn === n ? `All ${numWord(n)} are ${plural}.` : `${numWord(rn)[0].toUpperCase() + numWord(rn).slice(1)} are ${plural}.`);
+  }
+  const years = ps.map((p) => yearOf(p.born)).filter((y): y is number => y != null);
+  if (years.length >= 2) {
+    const lo = Math.min(...years), hi = Math.max(...years), fmt = (y: number) => (y < 0 ? `${-y} BC` : String(y));
+    out.push(hi - lo <= 40 ? `All born within ${hi - lo || 1} years of each other.` : `Their births span ${hi - lo} years, from ${fmt(lo)} to ${fmt(hi)}.`);
+  }
+  return out;
 }

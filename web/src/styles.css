@@ -282,3 +282,8 @@ a.btn { text-decoration: none; color: inherit; }
 .ht-labels dt { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 5px; }
 .ht-chip { font: 600 12px/1 var(--mono); padding: 5px 8px; border-radius: 4px; background: var(--line); color: var(--ink); }
 .ht-labels dd { margin: 0; font-size: 15px; line-height: 1.4; color: var(--ink); }
+.route-story { font-size: 17px; line-height: 1.5; max-width: 56ch; margin: 6px auto 16px; }
+.route-common { max-width: 56ch; margin: 0 auto 18px; text-align: left; border-block: 1px solid var(--line); padding: 12px 4px 14px; }
+.route-common ul { padding-left: 22px; }
+.route-common ul { margin: 6px 0 0; padding-left: 18px; }
+.route-common li { margin: 2px 0; }

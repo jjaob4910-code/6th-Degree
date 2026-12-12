@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { MAX_STEPS, type Card, type FinishResult } from "../../shared/game";
+import { MAX_STEPS, routeCommon, routeStory, type Card, type FinishResult } from "../../shared/game";
 import { source, type PersonView, type Today } from "./api";
 import { FlipCard } from "./components/FlipCard";
 import { HereStrip } from "./components/HereStrip";
@@ -156,6 +156,13 @@ export default function App() {
             ) : done ? (
               <section className="end">
                 <h2 className="cap">The shortest route</h2>
+                {result && <p className="route-story">{routeStory(result.shortestRoute, result.routeNames, result.routeReasons)}</p>}
+                {result && routeCommon(result.shortestRoute, result.routePeople).length > 0 && (
+                  <div className="route-common">
+                    <h3 className="cap">What they have in common</h3>
+                    <ul>{routeCommon(result.shortestRoute, result.routePeople).map((t) => <li key={t}>{t}</li>)}</ul>
+                  </div>
+                )}
                 <ol className="short-route">
                   {result?.shortestRoute.map((id, i) => (
                     <li key={id}>
