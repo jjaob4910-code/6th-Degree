@@ -49,8 +49,8 @@ export const toCard = (p: Person, reason: string): Card => ({
   born: p.born, died: p.died, birthplace: p.birthplace, country: p.country,
 });
 
-export type RoutePerson = { knownFor: string; born: string; died?: string; country?: string };
-export const routePerson = (p: Person): RoutePerson => ({ knownFor: p.knownFor, born: p.born, died: p.died, country: p.country });
+export type RoutePerson = { knownFor: string; born: string; died?: string; country?: string; wikiTitle?: string };
+export const routePerson = (p: Person): RoutePerson => ({ knownFor: p.knownFor, born: p.born, died: p.died, country: p.country, wikiTitle: p.wikiTitle });
 
 export type Stats = { players: number; solvedPct: number; avgSteps: number | null };
 
@@ -263,4 +263,23 @@ export function routeCommon(route: string[], people: Record<string, RoutePerson>
     out.push(hi - lo <= 40 ? `All born within ${hi - lo || 1} years of each other.` : `Their births span ${hi - lo} years, from ${fmt(lo)} to ${fmt(hi)}.`);
   }
   return out;
+}
+
+/** Plain facts about a link when no Wikipedia sentence explains it. */
+export function linkFacts(a: RoutePerson | undefined, b: RoutePerson | undefined, nameA: string, nameB: string, now = new Date().getFullYear()): string {
+  const out: string[] = [];
+  if (a?.country && a.country === b?.country) out.push(`Both came from ${a.country}.`);
+  const a0 = yearOf(a?.born), b0 = yearOf(b?.born);
+  if (a0 != null && b0 != null) {
+    const a1 = yearOf(a?.died) ?? now, b1 = yearOf(b?.died) ?? now;
+    const from = Math.max(a0, b0), to = Math.min(a1, b1);
+    const fmt = (y: number) => (y < 0 ? `${-y} BC` : String(y));
+    if (to >= from) out.push(to === now && a1 === now && b1 === now ? `Both are alive today, and their careers overlap.` : `Their lives overlapped for ${to - from || 1} years, from ${fmt(from)} to ${fmt(to)}.`);
+    else {
+      const [first, firstEnd, second, secondStart] = a1 < b0 ? [nameA, a1, nameB, b0] : [nameB, b1, nameA, a0];
+      out.push(`${first} died ${secondStart - firstEnd} years before ${second} was born, so they never met.`);
+    }
+  }
+  out.push("Their Wikipedia articles link to each other.");
+  return out.join(" ");
 }

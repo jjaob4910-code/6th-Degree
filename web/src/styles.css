@@ -287,3 +287,10 @@ a.btn { text-decoration: none; color: inherit; }
 .route-common ul { padding-left: 22px; }
 .route-common ul { margin: 6px 0 0; padding-left: 18px; }
 .route-common li { margin: 2px 0; }
+.route-how-h { margin: 6px 0 4px; }
+.short-link { display: grid; gap: 4px; margin: 2px 0 8px; }
+.short-why { margin: 0; font-size: 14px; line-height: 1.45; color: var(--ink); max-width: 52ch; }
+.short-why p { margin: 0; font-style: italic; }
+.short-why cite { display: block; font: 11px/1.4 var(--mono); font-style: normal; color: var(--muted); margin-top: 3px; }
+.short-why.plain { color: var(--muted); }
+blockquote.short-why { border-left: 3px solid var(--line); padding-left: 10px; }
