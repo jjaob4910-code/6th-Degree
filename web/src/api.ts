@@ -5,7 +5,8 @@ import {
 } from "../../shared/game";
 
 export type Today = { date: string; number: number; start: Person; target: Person };
-export type PersonView = { person: Person; cards: Card[] };
+/** dist: moves from this person to the target, used for the move feedback. */
+export type PersonView = { person: Person; cards: Card[]; dist?: number };
 
 export interface DataSource {
   /** practice: index of a puzzle to play in test mode instead of today's. */
@@ -78,11 +79,12 @@ class LocalSource implements DataSource {
     const pz = this.puzzleFor(puzzles, date);
     const person = people.get(id);
     if (!person) throw new Error("Unknown person");
-    const cards = visibleNeighbours(g, id, date, this.distFor(g, pz.target)).map((n) => {
+    const dist = this.distFor(g, pz.target);
+    const cards = visibleNeighbours(g, id, date, dist).map((n) => {
       const p = people.get(n.id)!;
       return toCard(p, n.reason);
     });
-    return { person, cards };
+    return { person, cards, dist: dist.get(id) };
   }
 
   async finish(body: { date: string; path: string[] }) {

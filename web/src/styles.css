@@ -294,3 +294,30 @@ a.btn { text-decoration: none; color: inherit; }
 .short-why cite { display: block; font: 11px/1.4 var(--mono); font-style: normal; color: var(--muted); margin-top: 3px; }
 .short-why.plain { color: var(--muted); }
 blockquote.short-why { border-left: 3px solid var(--line); padding-left: 10px; }
+
+/* Move feedback toast */
+.move-fb { position: fixed; left: 50%; top: 84px; z-index: 60; display: flex; align-items: center; gap: 12px;
+  padding: 8px 18px 8px 8px; border-radius: 999px; background: #fff; box-shadow: 0 8px 28px rgba(0,0,0,.16);
+  border: 2px solid var(--fb); transform: translateX(-50%); pointer-events: none;
+  animation: fb-in .38s cubic-bezier(.2,1.4,.4,1) both, fb-out .35s ease-in 1.5s forwards; }
+.fb-perfect { --fb: #3c9a50; } .fb-okay { --fb: #d99a1e; } .fb-bad { --fb: #d0453a; }
+.fb-face { position: relative; width: 44px; height: 44px; flex: none; }
+.fb-photo { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; overflow: hidden; display: block; }
+.fb-mark { position: absolute; right: -4px; bottom: -4px; width: 20px; height: 20px; border-radius: 50%; background: var(--fb);
+  color: #fff; font-size: 12px; font-weight: 700; display: grid; place-items: center; border: 2px solid #fff;
+  animation: fb-pop .3s .25s cubic-bezier(.2,1.6,.4,1) both; }
+.fb-text { display: flex; flex-direction: column; line-height: 1.2; }
+.fb-text strong { color: var(--fb); font-size: 17px; }
+.fb-text span { font-size: 13px; color: #555; }
+.fb-bad .fb-face { animation: fb-shake .4s .2s; }
+.fb-perfect .fb-face::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid var(--fb);
+  animation: fb-ring .7s .2s ease-out both; }
+@keyframes fb-in { from { opacity: 0; transform: translate(-50%, -14px) scale(.85); } to { opacity: 1; transform: translate(-50%, 0) scale(1); } }
+@keyframes fb-out { to { opacity: 0; transform: translate(-50%, -10px) scale(.95); } }
+@keyframes fb-pop { from { transform: scale(0); } to { transform: scale(1); } }
+@keyframes fb-ring { from { transform: scale(1); opacity: .8; } to { transform: scale(1.6); opacity: 0; } }
+@keyframes fb-shake { 25% { transform: translateX(-4px); } 50% { transform: translateX(4px); } 75% { transform: translateX(-2px); } }
+@media (prefers-reduced-motion: reduce) {
+  .move-fb, .fb-mark, .fb-bad .fb-face, .fb-perfect .fb-face::after { animation-duration: .01s; animation-delay: 0s; }
+  .move-fb { animation: fb-out .2s 1.6s forwards; }
+}

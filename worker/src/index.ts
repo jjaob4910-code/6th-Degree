@@ -95,13 +95,14 @@ async function handle(req: Request, env: Env, ctx: ExecutionContext): Promise<Re
     if (!pz) return bad("No puzzle for that date", 404);
     const g = await graph(env);
     if (!g.has(m[1])) return bad("Unknown person", 404);
-    const shown = visibleNeighbours(g, m[1], date, distTo(g, pz.target));
+    const dist = distTo(g, pz.target);
+    const shown = visibleNeighbours(g, m[1], date, dist);
     const ppl = await people(env, [m[1], ...shown.map((n) => n.id)]);
     const cards = shown.map((n) => {
       const p = ppl.get(n.id)!;
       return toCard(p, n.reason);
     });
-    return json({ person: ppl.get(m[1]), cards }, 200, { "cache-control": "public, max-age=300" });
+    return json({ person: ppl.get(m[1]), cards, dist: dist.get(m[1]) }, 200, { "cache-control": "public, max-age=300" });
   }
 
   if (path === "/api/finish" && req.method === "POST") {

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { MAX_STEPS, type Card, type FinishResult } from "../../shared/game";
+import { MAX_STEPS, type Card, type FinishResult, type Person } from "../../shared/game";
 import { ShortRoute } from "./components/ShortRoute";
 import { source, type PersonView, type Today } from "./api";
 import { FlipCard } from "./components/FlipCard";
@@ -9,6 +9,7 @@ import { TargetHero } from "./components/TargetHero";
 import { Credits } from "./components/Credits";
 import { EndScreen } from "./components/EndScreen";
 import { HowToPlay } from "./components/HowToPlay";
+import { MoveFeedback, type Grade } from "./components/MoveFeedback";
 import { StatsDialog } from "./components/StatsDialog";
 import { BackIcon, ChartIcon, HelpIcon, Logo } from "./icons";
 import { addHistory, loadGame, markHelpSeen, playerId, saveGame, seenHelp, type SavedGame } from "./storage";
@@ -40,7 +41,7 @@ export default function App() {
 
   const load = useCallback(() => {
     setError(null);
-    setResult(null); setView(null); setReviewing(false); setFlipped(null); views.current.clear();
+    lastDist.current = undefined; graded.current = true; setFeedback(null); setResult(null); setView(null); setReviewing(false); setFlipped(null); views.current.clear();
     source.today(practice ?? undefined).then((t) => {
       setToday(t);
       names.current.set(t.start.id, t.start.name).set(t.target.id, t.target.name);
@@ -63,15 +64,28 @@ export default function App() {
   useEffect(() => {
     if (!today || !current || done) return;
     const cached = views.current.get(current);
-    if (cached) { setView(cached); return; }
+    if (cached) { setView(cached); grade(cached); return; }
     setBusy(true);
     source.person(current, today.date).then((v) => {
       views.current.set(current, v);
       v.cards.forEach((c: Card) => { names.current.set(c.id, c.name); if (!info.current.has(c.id)) info.current.set(c.id, c); });
       info.current.set(v.person.id, v.person);
       setView(v);
+      grade(v);
     }).catch((e) => setError(e.message)).finally(() => setBusy(false));
   }, [today, current, done]);
+
+  // Move feedback: compare how far the new person is from the target with the last one.
+  const lastDist = useRef<number | undefined>(undefined);
+  const graded = useRef(true);
+  const [feedback, setFeedback] = useState<{ key: number; grade: Grade; person: Person } | null>(null);
+  function grade(v: PersonView) {
+    const before = lastDist.current;
+    lastDist.current = v.dist;
+    if (graded.current || before == null || v.dist == null) { graded.current = true; return; }
+    graded.current = true;
+    setFeedback({ key: Date.now(), grade: v.dist < before ? "perfect" : v.dist === before ? "okay" : "bad", person: v.person });
+  }
 
   function finish(t: Today, g: SavedGame) {
     const fin = { ...g, finished: true };
@@ -86,6 +100,7 @@ export default function App() {
   }
 
   function move(next: SavedGame) {
+    graded.current = false;
     setGame(next);
     if (practice == null) saveGame(next);
     setFlipped(null);
@@ -190,6 +205,7 @@ export default function App() {
         <span>A new puzzle every day at midnight</span>
       </footer>
 
+      {feedback && <MoveFeedback key={feedback.key} grade={feedback.grade} person={feedback.person} onDone={() => setFeedback(null)} />}
       {dialog === "help" && <HowToPlay onClose={closeHelp} />}
       {dialog === "stats" && <StatsDialog onClose={closeStats} />}
     </div>
