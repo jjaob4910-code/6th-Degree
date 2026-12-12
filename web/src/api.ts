@@ -1,4 +1,5 @@
 // Data source. Phase 2 reads the pipeline JSON in the browser; Phase 3 calls the Worker API.
+import { loadOverrides } from "./cloud";
 import {
   buildGraph, checkPath, toCard, distancesFrom, shortestRoute, routeReasons, routePerson, visibleNeighbours,
   type Card, type FinishResult, type Graph, type Link, type Person, type Puzzle,
@@ -39,25 +40,30 @@ export const imageUrl = (file: string) =>
 export const USE_API = import.meta.env.VITE_DATA === "api";
 
 class LocalSource implements DataSource {
-  private loaded?: Promise<{ people: Map<string, Person>; g: Graph; puzzles: Puzzle[] }>;
+  private loaded?: Promise<{ people: Map<string, Person>; g: Graph; puzzles: Puzzle[]; base: Puzzle[] }>;
   private dist = new Map<string, Map<string, number>>();
 
   private load() {
     this.loaded ??= (async () => {
-      const [people, links, puzzles] = await Promise.all(
+      const [[people, links, puzzles], overrides] = await Promise.all([Promise.all(
         ["people", "links", "puzzles"].map((n) => fetch(`${import.meta.env.BASE_URL}data/${n}.json`).then((r) => {
           if (!r.ok) throw new Error(`Could not load ${n}`);
           return r.json();
         })),
-      );
-      return {
-        people: new Map((people as Person[]).map((p) => [p.id, p])),
-        g: buildGraph(links as Link[]),
-        puzzles: puzzles as Puzzle[],
-      };
+      ), loadOverrides()]);
+      const byId = new Map((people as Person[]).map((p) => [p.id, p]));
+      // Admin edits replace a day's start and target; ignore any naming people no longer in the data.
+      const merged = (puzzles as Puzzle[]).map((p) => {
+        const o = overrides[p.date];
+        return o && byId.has(o.start) && byId.has(o.target) ? { ...p, start: o.start, target: o.target, shortest: o.shortest } : p;
+      });
+      return { people: byId, g: buildGraph(links as Link[]), puzzles: merged, base: puzzles as Puzzle[] };
     })();
     return this.loaded;
   }
+
+  /** For the admin view: the whole data set, with overrides applied. */
+  async adminData() { const d = await this.load(); return { people: d.people, g: d.g, puzzles: d.base }; }
 
   private puzzleFor(puzzles: Puzzle[], date: string) {
     const p = puzzles.find((x) => x.date === date) ?? puzzles.findLast((x) => x.date <= date) ?? puzzles[0];
@@ -136,4 +142,5 @@ class ApiSource implements DataSource {
   }
 }
 
-export const source: DataSource = USE_API ? new ApiSource() : new LocalSource();
+export const local = new LocalSource();
+export const source: DataSource = USE_API ? new ApiSource() : local;

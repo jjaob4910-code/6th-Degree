@@ -2,6 +2,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { MAX_STEPS, type Card, type FinishResult, type Person } from "../../shared/game";
 import { ShortRoute } from "./components/ShortRoute";
 import { localDateISO, source, type PersonView, type Today } from "./api";
+import { recordResult } from "./cloud";
+import { Admin } from "./components/Admin";
 import { ArchiveDialog } from "./components/ArchiveDialog";
 import { FlipCard } from "./components/FlipCard";
 import { HereStrip } from "./components/HereStrip";
@@ -96,6 +98,7 @@ export default function App() {
       .then((r) => {
         r.shortestRoute.forEach((id) => names.current.set(id, r.routeNames[id]));
         setResult(r);
+        recordResult(t.date, { solved: r.solved, steps: r.steps, archive: archive != null });
         if (archive != null) addArchiveResult(t.date, { solved: r.solved, steps: r.steps });
         else addHistory({ date: t.date, number: t.number, solved: r.solved, steps: r.steps, shortest: r.shortest });
       })
@@ -155,6 +158,7 @@ export default function App() {
   const closeHelp = useCallback(() => { markHelpSeen(); setDialog(null); }, []);
   const closeStats = useCallback(() => setDialog(null), []);
 
+  if (route === "#admin") return <Admin onBack={() => { location.hash = ""; }} />;
   if (route === "#privacy") return <Privacy onBack={() => { location.hash = ""; }} />;
   if (route === "#credits") return <Credits onBack={() => { location.hash = ""; }} />;
 
