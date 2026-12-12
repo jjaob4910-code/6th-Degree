@@ -124,8 +124,21 @@ export async function drawCard(o: { number: number; start: Person; target: Perso
     const [qx, qy] = at(0, 2);
     const box = (f: () => void) => { ctx.save(); ctx.beginPath(); ctx.roundRect(qx, qy, bw, bw, 16); ctx.clip(); f(); ctx.restore(); };
     const moves = o.result.steps, short = o.result.shortest;
-    if (kind === "stats" && quad) {
-      plain(rest);
+    const loops = (cells: [number, number][]) => {
+      const cols = ["#e8743b", "#3c9a50", "#4a7be0", "#d4a72c"];
+      cells.forEach(([col, row], i) => tile(col, row, (x, y) => {
+        ctx.fillStyle = TILE_EMPTY; ctx.fillRect(x, y, ts, ts);
+        ctx.strokeStyle = cols[(i + col) % 4]; ctx.lineWidth = 9; ctx.lineCap = "round";
+        const k = ts / 46; ctx.beginPath();
+        ctx.moveTo(x + 4 * k, y + ts / 2);
+        ctx.bezierCurveTo(x + 18 * k, y + ts / 2 - 18 * k, x + 8 * k, y + ts / 2 + 22 * k, x + 23 * k, y + ts / 2);
+        ctx.bezierCurveTo(x + 38 * k, y + ts / 2 - 22 * k, x + 28 * k, y + ts / 2 + 18 * k, x + 42 * k, y + ts / 2);
+        ctx.stroke();
+      }));
+    };
+    if (kind === "statsloops" && !quad) { loops(spare); return; }
+    if ((kind === "stats" || kind === "statsloops") && quad) {
+      (kind === "statsloops" ? loops : plain)(rest);
       box(() => {
         ctx.fillStyle = INK; ctx.fillRect(qx, qy, bw, bw);
         ctx.textAlign = "left"; ctx.fillStyle = "rgba(241,238,231,.6)"; ctx.font = `600 20px ${MONO}`;
