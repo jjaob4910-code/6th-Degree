@@ -96,24 +96,47 @@ export async function drawCard(o: { number: number; start: Person; target: Perso
   block(2, 2, o.target, b, "TARGET", [3, 3]);
 
   // Move tiles: coloured and numbered in order (number in the corner), no names.
-  const slots: [number, number][] = [[2, 0], [3, 0], [3, 1], [2, 1], [1, 2], [0, 2]];
-  const spare: [number, number][] = [[0, 3], [1, 3]];
   const hops = o.path.slice(1);
   const between = o.result.solved ? hops.slice(0, -1) : hops;
-  slots.forEach(([col, row], i) => tile(col, row, (x, y) => {
-    if (i < between.length) {
+  // Tiles run in route order: each move sits next to the one before, and the last one touches the target.
+  const ROUTES: [number, number][][] = [
+    [],
+    [[2, 1]],
+    [[2, 0], [2, 1]],
+    [[2, 0], [3, 0], [3, 1]],
+    [[2, 0], [3, 0], [3, 1], [2, 1]],
+    [[0, 2], [0, 3], [1, 3], [1, 2], [2, 1]],
+    [[2, 0], [3, 0], [3, 1], [2, 1], [1, 2], [1, 3]],
+  ];
+  const slots = o.result.solved ? ROUTES[Math.min(between.length, 6)] : ROUTES[6];
+  const FREE: [number, number][] = [[2, 0], [3, 0], [2, 1], [3, 1], [0, 2], [1, 2], [0, 3], [1, 3]];
+  const used = new Set(slots.slice(0, between.length).map(([c2, r2]) => `${c2},${r2}`));
+  const spare = FREE.filter(([c2, r2]) => !used.has(`${c2},${r2}`));
+  slots.slice(0, between.length).forEach(([col, row], i) => tile(col, row, (x, y) => {
+    {
       ctx.fillStyle = hueFor(between[i]); ctx.fillRect(x, y, ts, ts);
       ctx.fillStyle = "rgba(255,255,255,.95)"; ctx.font = `700 ${ts * 0.3}px ${SANS}`; ctx.textAlign = "left";
       ctx.fillText(String(i + 1), x + 18, y + ts * 0.32);
-    } else { ctx.fillStyle = TILE_EMPTY; ctx.fillRect(x, y, ts, ts); }
+    }
   }));
   spare.forEach(([col, row]) => tile(col, row, (x, y) => { ctx.fillStyle = TILE_EMPTY; ctx.fillRect(x, y, ts, ts); }));
 
   // Dotted red pen line: start, through each move (away from its number), to the target.
   const spot = (col: number, row: number): [number, number] => { const [x, y] = at(col, row); return [x + ts * 0.62, y + ts * 0.66]; };
-  const [sx, sy] = at(1, 0);
-  const pts: [number, number][] = [[sx + ts * 0.94, sy + ts * 0.66], ...between.map((_, i) => spot(...slots[i]))];
-  if (o.result.solved) { const [tx, ty] = at(2, 2); pts.push([tx + ts * 0.16, ty + ts * 0.14]); }
+  // begin just inside the start block, on the side nearest the first move (or the target)
+  const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
+  const first = between.length ? spot(...slots[0]) : ([at(2, 2)[0], at(2, 2)[1]] as [number, number]);
+  const [sx, sy] = at(0, 0);
+  // keep clear of the START tag in the bottom-left tile
+  const minX = first[1] > sy + bw ? sx + ts + g + ts * 0.3 : sx + ts * 0.2;
+  const pts: [number, number][] = [[clamp(first[0], minX, sx + bw - ts * 0.06), clamp(first[1], sy + ts * 0.2, sy + bw - ts * 0.06)],
+    ...between.map((_, i) => spot(...slots[i]))];
+  if (o.result.solved) {
+    // end just inside the target block, on the side nearest the last move
+    const [tx, ty] = at(2, 2), last = pts[pts.length - 1];
+    const cl = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
+    pts.push([cl(last[0], tx + ts * 0.16, tx + bw - ts * 0.16), cl(last[1], ty + ts * 0.14, ty + bw - ts * 0.16)]);
+  }
   ctx.strokeStyle = RED; ctx.lineWidth = 7; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.setLineDash([2, 16]);
   ctx.beginPath(); ctx.moveTo(...pts[0]);
   for (let i = 1; i < pts.length; i++) {
