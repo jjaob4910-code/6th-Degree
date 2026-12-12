@@ -7,6 +7,7 @@ import { HereStrip } from "./components/HereStrip";
 import { RouteLine, type Node } from "./components/RouteLine";
 import { TargetHero } from "./components/TargetHero";
 import { Credits } from "./components/Credits";
+import { INSTAGRAM, Privacy } from "./components/Privacy";
 import { EndScreen } from "./components/EndScreen";
 import { HowToPlay } from "./components/HowToPlay";
 import { MoveFeedback, type Grade } from "./components/MoveFeedback";
@@ -134,6 +135,7 @@ export default function App() {
   const closeHelp = useCallback(() => { markHelpSeen(); setDialog(null); }, []);
   const closeStats = useCallback(() => setDialog(null), []);
 
+  if (route === "#privacy") return <Privacy onBack={() => { location.hash = ""; }} />;
   if (route === "#credits") return <Credits onBack={() => { location.hash = ""; }} />;
 
   const routeNodes: Node[] = (game?.stack ?? []).map((id, i, st) => {
@@ -201,7 +203,11 @@ export default function App() {
       </main>
 
       <footer className="foot">
-        <a href="#credits">Credits and sources</a>
+        <nav className="foot-links">
+          <a href="#credits">Credits and sources</a>
+          <a href="#privacy">Privacy</a>
+          <a href={INSTAGRAM} target="_blank" rel="noreferrer">Contact: @thesixthdegree.io</a>
+        </nav>
         <span>A new puzzle every day at midnight</span>
       </footer>
 
