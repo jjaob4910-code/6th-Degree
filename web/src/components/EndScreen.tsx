@@ -5,6 +5,7 @@ import { CopyIcon, DownloadIcon, MoreIcon, ShareIcon } from "../icons";
 import { BRANDS, type Brand } from "../share/brands";
 import { Dialog } from "./Dialog";
 import { streaks } from "../storage";
+import { StatGauges } from "./StatGauges";
 
 function useCountdown() {
   const calc = () => {
@@ -74,12 +75,7 @@ export function EndScreen({ number, result, onReview, onAnother, practice, start
           ? <button type="button" className="sub-link" onClick={onReview}>Shortest route: {result.shortest} connections</button>
           : <>Shortest route: {result.shortest} connections</>}
       </p>
-      <div className="stat-row">
-        <div><strong>{result.stats.players}</strong><span>Players today</span></div>
-        <div><strong>{Math.round(result.stats.solvedPct)}%</strong><span>Solved</span></div>
-        <div><strong>{result.stats.avgSteps == null ? "-" : result.stats.avgSteps.toFixed(1)}</strong><span>Avg steps</span></div>
-        <div><strong>{s.current}</strong><span>Your streak</span></div>
-      </div>
+      <StatGauges stats={result.stats} streak={s.current} />
       <figure className="share-card">
         {card ? <img src={card.url} alt={`Result card: ${text}`} width={1080} height={1350} />
           : <div className="share-card-wait">{cardErr ? "Could not make the card" : "Making your card..."}</div>}

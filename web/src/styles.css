@@ -228,3 +228,16 @@ a.btn { text-decoration: none; color: inherit; }
 .share-row { margin-bottom: 22px; }
 .sub-link { border: 0; background: none; padding: 0; min-height: 44px; font: inherit; color: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .sub-link:hover { color: var(--ink); }
+
+.stat-row.gauges { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 480px; --red: light-dark(#d93a2b, #f0715f); }
+.gauge-cell { align-items: center; gap: 6px; }
+.gauge, .week-ring { display: block; overflow: visible; }
+.gauge { width: 88px; height: 54px; }
+.week-ring { width: 54px; height: 54px; }
+.gauge path, .week-ring path { fill: none; stroke-width: 4; stroke-linecap: round; }
+.gauge-bg, .day-none { stroke: var(--line); }
+.week-ring path { stroke-linecap: butt; }
+.day-solved { stroke: var(--good); }
+.day-failed { stroke: var(--red); }
+.gauge text, .week-ring text { fill: var(--ink); font: 700 8px var(--sans); }
+.week-ring text { font-size: 11px; }
