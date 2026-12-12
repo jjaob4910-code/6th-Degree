@@ -275,8 +275,9 @@ a.btn { text-decoration: none; color: inherit; }
 .ht-txt { display: grid; grid-template-columns: auto 1fr; column-gap: 8px; align-items: baseline; }
 .ht-n { margin-right: 0; font-size: 13px; }
 .ht-h { font: 600 12px var(--mono); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 18px 0 8px; }
-.ht-labels { margin: 0 0 14px; display: grid; gap: 6px; }
-.ht-labels div { display: grid; grid-template-columns: 11em 1fr; gap: 10px; font-size: 14px; line-height: 1.35; }
-.ht-labels dt { font-weight: 600; }
-.ht-labels dd { margin: 0; color: var(--muted); }
-@media (max-width: 420px) { .ht-labels div { grid-template-columns: 1fr; gap: 0; } }
+.ht-labels { margin: 0 0 14px; display: grid; }
+.ht-labels div { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.ht-labels div:last-child { border-bottom: 0; }
+.ht-labels dt { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 5px; }
+.ht-chip { font: 600 12px/1 var(--mono); padding: 5px 8px; border-radius: 4px; background: var(--line); color: var(--ink); }
+.ht-labels dd { margin: 0; font-size: 15px; line-height: 1.4; color: var(--ink); }

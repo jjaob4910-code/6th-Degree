@@ -88,7 +88,7 @@ export function HowToPlay({ onClose }: { onClose: () => void }) {
       </ol>
       <h3 className="ht-h">What the labels mean</h3>
       <dl className="ht-labels">
-        {LABELS.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+        {LABELS.map(([k, v]) => <div key={k}><dt>{k.split(", ").map((t) => <span key={t} className="ht-chip">{t}</span>)}</dt><dd>{v}</dd></div>)}
       </dl>
       <p className="muted">Use the target's photo, birth date and origins as clues. New puzzle resets at midnight.</p>
     </Dialog>
