@@ -1,0 +1,27 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<style>
+body{margin:0;background:#f1eee7;color:#1d1c17;font-family:"Inter Tight",system-ui,sans-serif;padding:32px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;max-width:1000px}
+.c{background:#faf8f3;border:1.5px solid #dcd7cb;padding:22px 24px 16px}
+.c.dark{background:#16150f;color:#f0ece2;border-color:#16150f}
+.lock{display:flex;align-items:center;gap:14px;height:72px}
+.wm{font:700 30px/1 "Inter Tight",system-ui;letter-spacing:-.03em}
+.wm small{display:block;font:500 11px "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;opacity:.6;margin-bottom:4px}
+.tag{font:600 12px "IBM Plex Mono",monospace;color:#d93a2b;letter-spacing:.06em;margin-top:12px}
+.note{font-size:13px;color:#6b675d;margin:4px 0 0}
+.icons{display:flex;gap:10px;margin-top:10px;align-items:center}
+.icons span{width:40px;height:40px;border-radius:9px;background:#1d1c17;display:grid;place-items:center}
+</style></head><body><div class="grid" id="g"></div>
+<script>
+const R="#d93a2b",I="currentColor";
+const L={
+"1 · Current: three loops":`<svg viewBox="0 0 46 24" width="92" height="48" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M3 12 C 14 -2, 6 26, 17 12" stroke="#e8743b"/><path d="M17 12 C 28 -2, 20 26, 31 12" stroke="#3c9a50"/><path d="M31 12 C 42 -2, 34 26, 43 12" stroke="#4a7be0"/><circle cx="3" cy="12" r="2.4" fill="${I}" stroke="none"/><circle cx="43" cy="12" r="2.4" fill="${I}" stroke="none"/></svg>`,
+"2 · Six-step route":`<svg viewBox="0 0 64 40" width="96" height="60" fill="none"><path d="M6 30 L16 12 L27 26 L38 10 L48 24 L58 10" stroke="${I}" stroke-width="2" stroke-dasharray="1.5 4" stroke-linecap="round"/>${[[6,30],[16,12],[27,26],[38,10],[48,24]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.6" fill="${I}"/>`).join("")}<circle cx="58" cy="10" r="5.5" fill="${R}"/></svg>`,
+"3 · 6° monogram":`<svg viewBox="0 0 56 56" width="64" height="64"><text x="4" y="48" font-family="Inter Tight,system-ui" font-weight="800" font-size="52" fill="${I}" letter-spacing="-3">6</text><circle cx="42" cy="14" r="7" fill="none" stroke="${R}" stroke-width="4"/></svg>`,
+"4 · Two faces, one line":`<svg viewBox="0 0 72 40" width="108" height="60"><path d="M20 20 C32 2 40 38 52 20" fill="none" stroke="${R}" stroke-width="2.2" stroke-dasharray="1.5 4.5" stroke-linecap="round"/><circle cx="12" cy="20" r="11" fill="${I}"/><circle cx="12" cy="17" r="4" fill="#f1eee7"/><path d="M5 28 a7 6 0 0 1 14 0" fill="#f1eee7"/><circle cx="60" cy="20" r="11" fill="none" stroke="${I}" stroke-width="2.5"/><text x="60" y="25" text-anchor="middle" font-family="Inter Tight,system-ui,sans-serif" font-weight="800" font-size="13" fill="${R}">?</text></svg>`,
+"5 · Hexagon of six":`<svg viewBox="0 0 56 56" width="64" height="64" fill="none">${(()=>{const p=[...Array(6)].map((_,i)=>{const a=Math.PI/3*i-Math.PI/2;return[28+20*Math.cos(a),28+20*Math.sin(a)]});return `<path d="M${p.map(q=>q.join(" ")).join(" L")}" stroke="${I}" stroke-width="2" stroke-dasharray="1.5 4" stroke-linecap="round"/>`+p.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i==5?6:4}" fill="${i==5?R:I}"/>`).join("")})()}<circle cx="28" cy="28" r="5" fill="${I}"/></svg>`,
+"6 · Ticket stamp":`<svg viewBox="0 0 64 64" width="72" height="72"><circle cx="32" cy="32" r="29" fill="none" stroke="${I}" stroke-width="2" stroke-dasharray="3 3"/><circle cx="32" cy="32" r="22" fill="${R}"/><text x="32" y="43" text-anchor="middle" font-family="Inter Tight,system-ui,sans-serif" font-weight="800" font-size="30" fill="#f1eee7">6</text></svg>`,
+"7 · Degrees of a dial":`<svg viewBox="0 0 60 40" width="96" height="64" fill="none" stroke-linecap="round"><path d="M6 34 A24 24 0 0 1 54 34" stroke="#dcd7cb" stroke-width="5"/>${[...Array(6)].map((_,i)=>{const a=Math.PI*(1-(i+.5)/6);return `<circle cx="${30+24*Math.cos(a)}" cy="${34-24*Math.sin(a)}" r="${i==5?4.5:3}" fill="${i==5?R:I}"/>`}).join("")}<path d="M30 34 L47 20" stroke="${I}" stroke-width="3"/><circle cx="30" cy="34" r="3.5" fill="${I}"/></svg>`};
+let h="";for(const [k,v] of Object.entries(L)){for(const dark of [false]){h+=`<div class="c${dark?" dark":""}"><div class="lock">${v}<div class="wm"><small>Daily puzzle</small>The Sixth Degree</div></div><div class="icons"><span style="color:#f0ece2">${v.replace(/width="\d+" height="\d+"/,'width="30" height="30"')}</span><span style="background:#faf8f3;border:1.5px solid #dcd7cb">${v.replace(/width="\d+" height="\d+"/,'width="30" height="30"')}</span><span class="note" style="width:auto;background:none">app icon sizes</span></div><div class="tag">${k}</div></div>`}}
+document.getElementById("g").innerHTML=h;
+</script></body></html>
