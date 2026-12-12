@@ -6,6 +6,7 @@ Output: out/why/w<0-15>.json, each mapping "qidA|qidB" (sorted) to
 {"s": sentence, "in": qid whose article it is from}. Sharded so the game loads only what it needs.
 """
 import json
+import os
 import re
 import zlib
 
@@ -32,19 +33,29 @@ def sentences(text):
 
 
 def name_patterns(p):
-    parts = p["name"].split()
-    names = [p["name"]]
-    if len(parts) > 1 and len(parts[-1]) > 3 and parts[-1][0].isupper():
-        names.append(parts[-1])
-    return [re.compile(r"\b" + re.escape(n) + r"\b") for n in names]
+    # Full name only: a bare surname matches the wrong people too ("Adams House" is not
+    # John Quincy Adams), and a false link is worse than no link.
+    return [re.compile(r"(?<![\w-])" + re.escape(p["name"]) + r"(?![\w-])")]
 
 
-def best(sents, pats):
-    hits = [s for s in sents if any(p.search(s) for p in pats)]
+def born_year(p):
+    m = re.search(r"\d{1,4}", p.get("born") or "")
+    return None if not m or "BC" in (p.get("born") or "") else int(m.group())
+
+
+def plausible(sentence, person):
+    # Same name, different person: "a letter in 1783 to Benjamin Harrison" can't mean the
+    # president born in 1833. Reject when every year in the sentence predates their birth.
+    born = born_year(person)
+    years = [int(y) for y in re.findall(r"\b(1[0-9]{3}|20[0-9]{2})\b", sentence)]
+    return not (born and years and max(years) < born)
+
+
+def best(sents, pats, person=None):
+    hits = [s for s in sents if any(p.search(s) for p in pats) and (person is None or plausible(s, person))]
     if not hits:
         return None
-    full = [s for s in hits if pats[0].search(s)]  # full name beats surname only
-    pool = full or hits
+    pool = hits
     return next((s for s in pool if KEY.search(s)), pool[0])
 
 
@@ -61,9 +72,10 @@ def main():
     links = load("links.json")
     for l in links:
         a, b = l["a"], l["b"]
-        sa, sb = best(sents[a], pats[b]), best(sents[b], pats[a])
+        sa, sb = best(sents[a], pats[b], people[b]), best(sents[b], pats[a], people[a])
         # A sentence can give a vaguely labelled link a real reason ("Contemporary" -> "Spouse").
-        for field, sent in (("reasonAB", sa), ("reasonBA", sb)):
+        # Off by default: the keyword rules misread too many sentences (RELABEL=1 to try).
+        for field, sent in (("reasonAB", sa), ("reasonBA", sb)) if os.environ.get("RELABEL") else ():
             if sent and l[field] == "Contemporary":
                 new = labels.rule_label(sent)
                 if new != "Contemporary":
