@@ -65,15 +65,31 @@ export async function drawCard(o: { number: number; start: Person; target: Perso
       ctx.fillStyle = "rgba(0,0,0,.06)";
       for (let yy = by; yy < by + bw; yy += 5) ctx.fillRect(bx, yy, bw, 1.5);
     });
-    // label sits inside one tile, on a soft shade at its foot, so the face stays clear
+    // label: a solid paper tag inside one tile, so it reads on any photo and the face stays clear
     tile(label[0], label[1], (x, y) => {
-      const gr = ctx.createLinearGradient(0, y + ts * 0.45, 0, y + ts);
-      gr.addColorStop(0, "rgba(20,19,16,0)"); gr.addColorStop(1, "rgba(20,19,16,.85)");
-      ctx.fillStyle = gr; ctx.fillRect(x, y, ts, ts);
-      ctx.textAlign = "left"; ctx.fillStyle = "rgba(241,238,231,.75)"; ctx.font = `600 18px ${MONO}`;
-      ctx.fillText(role, x + 16, y + ts - 52);
-      ctx.fillStyle = PAPER; fitText(ctx, p.name, ts - 32, 30, 700);
-      ctx.fillText(p.name, x + 16, y + ts - 20);
+      const pad = 12, tw = ts - pad * 2;
+      // long names wrap onto two lines instead of shrinking
+      ctx.font = `700 28px ${SANS}`;
+      const words = p.name.split(" ");
+      let lines = [p.name];
+      if (ctx.measureText(p.name).width > tw - 30 && words.length > 1) {
+        let best = 1, bestW = Infinity;
+        for (let k = 1; k < words.length; k++) {
+          const w = Math.max(ctx.measureText(words.slice(0, k).join(" ")).width, ctx.measureText(words.slice(k).join(" ")).width);
+          if (w < bestW) { bestW = w; best = k; }
+        }
+        lines = [words.slice(0, best).join(" "), words.slice(best).join(" ")];
+      }
+      const th = 50 + lines.length * 32, lx = x + pad, ly = y + ts - pad - th;
+      ctx.fillStyle = "rgba(0,0,0,.18)"; ctx.beginPath(); ctx.roundRect(lx + 3, ly + 4, tw, th, 10); ctx.fill();
+      ctx.fillStyle = PAPER; ctx.beginPath(); ctx.roundRect(lx, ly, tw, th, 10); ctx.fill();
+      ctx.fillStyle = hueFor(p.id); ctx.fillRect(lx, ly + 12, 6, th - 24);
+      ctx.textAlign = "left"; ctx.fillStyle = MUTED; ctx.font = `600 17px ${MONO}`;
+      ctx.fillText(role, lx + 18, ly + 28);
+      ctx.fillStyle = INK;
+      const size = Math.min(...lines.map((l) => { fitText(ctx, l, tw - 30, 28, 700); return parseInt(ctx.font.split(" ")[1]); }));
+      ctx.font = `700 ${size}px ${SANS}`;
+      lines.forEach((l, i) => ctx.fillText(l, lx + 18, ly + 62 + i * 32));
     });
   };
   block(0, 0, o.start, a, "START", [0, 1]);
