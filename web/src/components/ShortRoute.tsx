@@ -19,7 +19,7 @@ export function ShortRoute({ result }: { result: FinishResult }) {
           <ul>{common.map((t) => <li key={t}>{t}</li>)}</ul>
         </div>
       )}
-      <h3 className="cap route-how-h">How each link works</h3>
+      <h3 className="cap route-how-h">How each connection is made</h3>
       <ol className="short-route">
         {route.map((id, i) => {
           const prev = route[i - 1];

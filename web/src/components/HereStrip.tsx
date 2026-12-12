@@ -11,7 +11,7 @@ export function HereStrip({ person, isStart }: { person: Person; isStart: boolea
     <section className="here" aria-labelledby="here-name">
       <Portrait id={person.id} name={person.name} image={person.image} className="here-photo" />
       <div className="here-text">
-        <p className="cap">{isStart ? "You start at" : "You are at"}</p>
+        <p className="cap">{isStart ? "Start" : "You are at"}</p>
         <h2 id="here-name">{person.name}</h2>
         <p className="here-known">{person.knownFor} · {lifespan(person)}{origins(person) && ` · ${origins(person)}`}</p>
         <button type="button" className="link-btn" aria-expanded={open} onClick={() => setOpen((o) => !o)}>

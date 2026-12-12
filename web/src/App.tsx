@@ -250,11 +250,11 @@ export default function App() {
 
       <footer className="foot">
         <nav className="foot-links">
-          <a href="#credits">Credits and sources</a>
+          <a href="#credits">Credits</a>
           <a href="#privacy">Privacy</a>
-          <a href={INSTAGRAM} target="_blank" rel="noreferrer">Contact: @thesixthdegree.io</a>
+          <a href={INSTAGRAM} target="_blank" rel="noreferrer" aria-label="Instagram, @thesixthdegree.io">Instagram</a>
         </nav>
-        <span>A new puzzle every day at midnight</span>
+        <span>A new puzzle daily</span>
       </footer>
 
       {feedback && <MoveFeedback key={feedback.key} grade={feedback.grade} person={feedback.person} onDone={() => setFeedback(null)} />}

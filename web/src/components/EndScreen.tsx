@@ -120,7 +120,7 @@ export function EndScreen({ date, number, result, onReview, onArchive, onToday, 
         {onToday && <button className="btn" onClick={onToday}>Back to today</button>}
       </div>
       {archive
-        ? <p className="countdown">Archive game: not counted in your streak.</p>
+        ? <p className="countdown">Archive games do not count towards your streak.</p>
         : <p className="countdown">Next puzzle in <time>{countdown}</time></p>}
       <FeedbackBox key={date} date={date} />
     </section>

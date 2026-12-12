@@ -10,7 +10,7 @@ export function TargetHero({ target, steps, done }: { target: Person; steps: num
     <section className="hero" aria-label="Today's target">
       <Portrait id={target.id} name={target.name} image={target.image} className="hero-photo" />
       <div className="hero-text">
-        <p className="cap">Find this person</p>
+        <p className="cap">Target</p>
         <h1 className="hero-name">{target.name}</h1>
         <p className="hero-known">{target.knownFor}</p>
         {target.bio && (
@@ -26,6 +26,8 @@ export function TargetHero({ target, steps, done }: { target: Person; steps: num
             )}
           </p>
         )}
+      </div>
+      <div className="hero-foot">
         <dl className="hero-facts">
           <div><dt>Lived</dt><dd>{lifespan(target)}</dd></div>
           {origins(target) && <div><dt>From</dt><dd>{origins(target)}</dd></div>}

@@ -19,7 +19,8 @@ export function FlipCard({ card, target, flipped, onFlip, onGo, disabled, index 
             <span className="front-name">{card.name}</span>
           </span>
         </button>
-        <div className="face back" inert={!flipped || undefined}>
+        <div className="face back" inert={!flipped || undefined}
+          onClick={(e) => { if (!(e.target as HTMLElement).closest("button, a")) onFlip(); }}>
           <button type="button" className="back-close" onClick={onFlip} aria-label="Turn card back over">
             <span className="cap">{card.reason}</span>
           </button>

@@ -51,7 +51,7 @@ export function ArchiveDialog({ current, onPick, onClose }: { current: string; o
                   <button className={cls} onClick={() => onPick(date)}
                     title={`${dmy(date)} · No. ${day.number}`}
                     onMouseEnter={() => setFocus(date)} onFocus={() => setFocus(date)}
-                    aria-label={`No. ${day.number}, ${dmy(date)}${day.target ? `, find ${day.target.name}` : ""}${st ? `, ${LABEL[st]}` : ""}${date === today ? ", today" : ""}`}>
+                    aria-label={`No. ${day.number}, ${dmy(date)}${day.target ? `, target ${day.target.name}` : ""}${st ? `, ${LABEL[st]}` : ""}${date === today ? ", today" : ""}`}>
                     {day.target && <Portrait id={day.target.id} name={day.target.name} image={day.target.image} className="cal-face" />}
                     <span className="cal-num">{i + 1}</span>
                   </button>
@@ -64,7 +64,7 @@ export function ArchiveDialog({ current, onPick, onClose }: { current: string; o
       {byDate.get(focus) && (
         <p className="cal-caption" aria-hidden="true">
           <strong>{dmy(focus)}</strong> · No. {byDate.get(focus)!.number}
-          {byDate.get(focus)!.target && <> · Find {byDate.get(focus)!.target!.name}</>}
+          {byDate.get(focus)!.target && <> · Target: {byDate.get(focus)!.target!.name}</>}
           {status[focus] && <> · {LABEL[status[focus]]}</>}
         </p>
       )}
