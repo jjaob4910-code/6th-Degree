@@ -36,12 +36,12 @@ function fitText(ctx: CanvasRenderingContext2D, text: string, max: number, size:
 /** The game's mark: three looping links in a row, as in the site header. */
 function drawLogo(ctx: CanvasRenderingContext2D, x: number, y: number, k: number) {
   ctx.save(); ctx.translate(x, y - 12 * k); ctx.scale(k, k);
-  ctx.lineWidth = 1.8; ctx.lineCap = "round";
-  for (const [d, col] of [["M3 12 C 14 -2, 6 26, 17 12", "#e8743b"], ["M17 12 C 28 -2, 20 26, 31 12", "#3c9a50"], ["M31 12 C 42 -2, 34 26, 43 12", "#4a7be0"]]) {
+  ctx.lineWidth = 3.4; ctx.lineCap = "round";
+  for (const [d, col] of [["M4 12 C 14 -2, 6 26, 17 12", "#e8743b"], ["M17 12 C 28 -2, 20 26, 30 12", "#3c9a50"], ["M30 12 C 41 -2, 33 26, 42 12", "#4a7be0"]]) {
     ctx.strokeStyle = col; ctx.stroke(new Path2D(d));
   }
   ctx.fillStyle = INK;
-  for (const cx of [3, 43]) { ctx.beginPath(); ctx.arc(cx, 12, 2.4, 0, Math.PI * 2); ctx.fill(); }
+  for (const cx of [4, 42]) { ctx.beginPath(); ctx.arc(cx, 12, 3.4, 0, Math.PI * 2); ctx.fill(); }
   ctx.restore();
 }
 

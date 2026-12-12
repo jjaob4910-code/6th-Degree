@@ -14,11 +14,11 @@ export const DownloadIcon = ({ size }: P) => <svg {...base(size)}><path d="M12 3
 export const CopyIcon = ({ size }: P) => <svg {...base(size)}><rect x="9" y="9" width="11" height="11" rx="1.5" /><path d="M5 15V5a1 1 0 0 1 1-1h10" /></svg>;
 export const MoreIcon = ({ size }: P) => <svg {...base(size)}><circle cx="5" cy="12" r="1" /><circle cx="12" cy="12" r="1" /><circle cx="19" cy="12" r="1" /></svg>;
 export const Logo = () => (
-  <svg width="46" height="24" viewBox="0 0 46 24" aria-hidden="true" fill="none" strokeWidth="1.8" strokeLinecap="round">
-    <path d="M3 12 C 14 -2, 6 26, 17 12" stroke="#e8743b" />
-    <path d="M17 12 C 28 -2, 20 26, 31 12" stroke="#3c9a50" />
-    <path d="M31 12 C 42 -2, 34 26, 43 12" stroke="#4a7be0" />
-    <circle cx="3" cy="12" r="2.4" fill="currentColor" stroke="none" />
-    <circle cx="43" cy="12" r="2.4" fill="currentColor" stroke="none" />
+  <svg width="46" height="24" viewBox="0 0 46 24" aria-hidden="true" fill="none" strokeWidth="3.4" strokeLinecap="round">
+    <path d="M4 12 C 14 -2, 6 26, 17 12" stroke="#e8743b" />
+    <path d="M17 12 C 28 -2, 20 26, 30 12" stroke="#3c9a50" />
+    <path d="M30 12 C 41 -2, 33 26, 42 12" stroke="#4a7be0" />
+    <circle cx="4" cy="12" r="3.4" fill="currentColor" stroke="none" />
+    <circle cx="42" cy="12" r="3.4" fill="currentColor" stroke="none" />
   </svg>
 );
