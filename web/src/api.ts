@@ -1,7 +1,7 @@
 // Data source. Phase 2 reads the pipeline JSON in the browser; Phase 3 calls the Worker API.
 import { loadOverrides } from "./cloud";
 import {
-  buildGraph, checkPath, toCard, distancesFrom, shortestRoute, routeReasons, routePerson, visibleNeighbours,
+  buildGraph, checkPath, toCard, distancesFrom, shortestRoute, playableRoute, routeReasons, routePerson, visibleNeighbours,
   type Card, type FinishResult, type Graph, type Link, type Person, type Puzzle,
 } from "../../shared/game";
 
@@ -118,7 +118,7 @@ class LocalSource implements DataSource {
     const pz = this.puzzleFor(puzzles, body.date);
     const v = checkPath(g, pz, body.path, this.distFor(g, pz.target));
     if (!v.ok) throw new Error(v.error);
-    const route = shortestRoute(g, pz.start, pz.target);
+    const route = playableRoute(g, pz.start, pz.target, body.date, this.distFor(g, pz.target));
     return {
       solved: v.solved, steps: v.steps, shortest: pz.shortest, shortestRoute: route, routeReasons: routeReasons(g, route),
       routePeople: Object.fromEntries(route.map((id) => [id, routePerson(people.get(id)!)])),

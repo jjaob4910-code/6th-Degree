@@ -113,6 +113,23 @@ export function shortestRoute(g: Graph, start: string, target: string): string[]
   return path.reverse();
 }
 
+/**
+ * The shortest route a player can actually take on a given day: each step uses only the
+ * cards shown for that person (visibleNeighbours always shows one that moves closer).
+ */
+export function playableRoute(g: Graph, start: string, target: string, date: string, dist?: Map<string, number>): string[] {
+  const d = dist ?? distancesFrom(g, target);
+  if (!d.has(start)) return [];
+  const route = [start];
+  while (route.at(-1) !== target && route.length <= 50) {
+    const here = route.at(-1)!;
+    const next = visibleNeighbours(g, here, date, d).find((n) => (d.get(n.id) ?? Infinity) < (d.get(here) ?? Infinity));
+    if (!next) return shortestRoute(g, start, target);
+    route.push(next.id);
+  }
+  return route;
+}
+
 export const routeReasons = (g: Graph, route: string[]): string[] =>
   route.slice(1).map((id, i) => g.get(route[i])?.find((n) => n.id === id)?.reason ?? "Connected");
 

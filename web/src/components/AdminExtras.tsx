@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { distancesFrom, type Graph, type Person } from "../../../shared/game";
+import { distancesFrom, visibleNeighbours, type Graph, type Person } from "../../../shared/game";
 import { BackIcon } from "../icons";
 import { dmy } from "../dates";
 import { Dialog } from "./Dialog";
@@ -80,10 +80,10 @@ export function Justification({ notes }: { notes: Note[] }) {
 }
 
 /** How the day looks to a player: target, start and the first choices. */
-export function Preview({ g, people, start, target, route }: { g: Graph; people: Map<string, Person>; start: string; target: string; route: string[] }) {
+export function Preview({ g, people, start, target, route, date }: { g: Graph; people: Map<string, Person>; start: string; target: string; route: string[]; date: string }) {
   const [reveal, setReveal] = useState(false);
   const s = people.get(start)!, t = people.get(target)!;
-  const first = (g.get(start) ?? []).slice(0, 8);
+  const first = visibleNeighbours(g, start, date, distancesFrom(g, target));
   return (
     <div className="preview">
       <span className="cap">Player preview</span>

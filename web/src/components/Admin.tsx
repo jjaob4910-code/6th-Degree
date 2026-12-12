@@ -1,6 +1,6 @@
 import { dmy } from "../dates";
 import { useEffect, useMemo, useState } from "react";
-import { distancesFrom, shortestRoute, MAX_STEPS, type Graph, type Person, type Puzzle } from "../../../shared/game";
+import { distancesFrom, playableRoute, MAX_STEPS, type Graph, type Person, type Puzzle } from "../../../shared/game";
 import { local, localDateISO } from "../api";
 import { adminLogout, isOwner, online, readAll, setOverride, type PuzzleOverride } from "../cloud";
 import { Portrait } from "./Portrait";
@@ -205,7 +205,7 @@ function Editor({ data, uses, date, current, initialTarget, onClose, onSaved }: 
   const targetIdeas = useMemo(() => suggest(start, target), [start, target]);
   const startIdeas = useMemo(() => (start ? [] : suggest(target, start)), [start, target]);
 
-  const route = useMemo(() => (start && target && start !== target ? shortestRoute(data.g, start, target) : []), [start, target, data]);
+  const route = useMemo(() => (start && target && start !== target ? playableRoute(data.g, start, target, date) : []), [start, target, data, date]);
   const moves = route.length - 1;
   const valid = start && target && start !== target && moves >= 2 && moves <= MAX_STEPS;
 
@@ -277,7 +277,7 @@ function Editor({ data, uses, date, current, initialTarget, onClose, onSaved }: 
         )}
         {start && target && route.length > 0 && <>
           <Justification notes={justify(data.g, data.people, start, target, moves, usedOn)} />
-          <Preview g={data.g} people={data.people} start={start} target={target} route={route} />
+          <Preview g={data.g} people={data.people} start={start} target={target} route={route} date={date} />
         </>}
         <div className="editor-actions">
           <button className="btn primary" disabled={!valid || busy} onClick={() => save()}>{busy ? "Saving..." : "Save puzzle"}</button>
