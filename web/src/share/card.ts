@@ -33,6 +33,18 @@ function fitText(ctx: CanvasRenderingContext2D, text: string, max: number, size:
   do { ctx.font = `${weight} ${s}px ${SANS}`; s -= 1; } while (ctx.measureText(text).width > max && s > 14);
 }
 
+/** The game's mark: three looping links in a row, as in the site header. */
+function drawLogo(ctx: CanvasRenderingContext2D, x: number, y: number, k: number) {
+  ctx.save(); ctx.translate(x, y - 12 * k); ctx.scale(k, k);
+  ctx.lineWidth = 1.8; ctx.lineCap = "round";
+  for (const [d, col] of [["M3 12 C 14 -2, 6 26, 17 12", "#e8743b"], ["M17 12 C 28 -2, 20 26, 31 12", "#3c9a50"], ["M31 12 C 42 -2, 34 26, 43 12", "#4a7be0"]]) {
+    ctx.strokeStyle = col; ctx.stroke(new Path2D(d));
+  }
+  ctx.fillStyle = INK;
+  for (const cx of [3, 43]) { ctx.beginPath(); ctx.arc(cx, 12, 2.4, 0, Math.PI * 2); ctx.fill(); }
+  ctx.restore();
+}
+
 export async function drawCard(o: { number: number; start: Person; target: Person; result: FinishResult; path: string[]; practice?: boolean }): Promise<Blob> {
   await document.fonts?.ready;
   const c = document.createElement("canvas");
@@ -65,31 +77,15 @@ export async function drawCard(o: { number: number; start: Person; target: Perso
       ctx.fillStyle = "rgba(0,0,0,.06)";
       for (let yy = by; yy < by + bw; yy += 5) ctx.fillRect(bx, yy, bw, 1.5);
     });
-    // label: a solid paper tag inside one tile, so it reads on any photo and the face stays clear
+    // label sits inside one tile, on a soft shade at its foot, so the face stays clear
     tile(label[0], label[1], (x, y) => {
-      const pad = 12, tw = ts - pad * 2;
-      // long names wrap onto two lines instead of shrinking
-      ctx.font = `700 28px ${SANS}`;
-      const words = p.name.split(" ");
-      let lines = [p.name];
-      if (ctx.measureText(p.name).width > tw - 30 && words.length > 1) {
-        let best = 1, bestW = Infinity;
-        for (let k = 1; k < words.length; k++) {
-          const w = Math.max(ctx.measureText(words.slice(0, k).join(" ")).width, ctx.measureText(words.slice(k).join(" ")).width);
-          if (w < bestW) { bestW = w; best = k; }
-        }
-        lines = [words.slice(0, best).join(" "), words.slice(best).join(" ")];
-      }
-      const th = 50 + lines.length * 32, lx = x + pad, ly = y + ts - pad - th;
-      ctx.fillStyle = "rgba(0,0,0,.18)"; ctx.beginPath(); ctx.roundRect(lx + 3, ly + 4, tw, th, 10); ctx.fill();
-      ctx.fillStyle = PAPER; ctx.beginPath(); ctx.roundRect(lx, ly, tw, th, 10); ctx.fill();
-      ctx.fillStyle = hueFor(p.id); ctx.fillRect(lx, ly + 12, 6, th - 24);
-      ctx.textAlign = "left"; ctx.fillStyle = MUTED; ctx.font = `600 17px ${MONO}`;
-      ctx.fillText(role, lx + 18, ly + 28);
-      ctx.fillStyle = INK;
-      const size = Math.min(...lines.map((l) => { fitText(ctx, l, tw - 30, 28, 700); return parseInt(ctx.font.split(" ")[1]); }));
-      ctx.font = `700 ${size}px ${SANS}`;
-      lines.forEach((l, i) => ctx.fillText(l, lx + 18, ly + 62 + i * 32));
+      const gr = ctx.createLinearGradient(0, y + ts * 0.45, 0, y + ts);
+      gr.addColorStop(0, "rgba(20,19,16,0)"); gr.addColorStop(1, "rgba(20,19,16,.85)");
+      ctx.fillStyle = gr; ctx.fillRect(x, y, ts, ts);
+      ctx.textAlign = "left"; ctx.fillStyle = "rgba(241,238,231,.75)"; ctx.font = `600 18px ${MONO}`;
+      ctx.fillText(role, x + 16, y + ts - 52);
+      ctx.fillStyle = PAPER; fitText(ctx, p.name, ts - 32, 30, 700);
+      ctx.fillText(p.name, x + 16, y + ts - 20);
     });
   };
   block(0, 0, o.start, a, "START", [0, 1]);
@@ -149,7 +145,8 @@ export async function drawCard(o: { number: number; start: Person; target: Perso
   for (const [px, py] of [pts[0], pts[pts.length - 1]]) { ctx.beginPath(); ctx.arc(px, py, 13, 0, Math.PI * 2); ctx.fill(); }
 
   // header
-  ctx.textAlign = "left"; ctx.fillStyle = INK; ctx.font = `700 50px ${SANS}`; ctx.fillText("The Sixth Degree", 80, 96);
+  drawLogo(ctx, 80, 78, 2.4);
+  ctx.textAlign = "left"; ctx.fillStyle = INK; ctx.font = `700 50px ${SANS}`; ctx.fillText("The Sixth Degree", 80 + 46 * 2.4 + 20, 96);
   ctx.textAlign = "right"; ctx.font = `600 24px ${MONO}`; ctx.fillStyle = MUTED;
   ctx.fillText(o.practice ? "TEST MODE" : `DAILY NO. ${String(o.number).padStart(5, "0")}`, W - 80, 92);
 
