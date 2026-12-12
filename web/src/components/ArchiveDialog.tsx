@@ -30,7 +30,7 @@ export function ArchiveDialog({ current, onPick, onClose }: { current: string; o
   const played = (days ?? []).filter((d) => ym(d.date) === month).length;
 
   return (
-    <Dialog title="Archive" onClose={onClose}>
+    <Dialog title="Archive" onClose={onClose} className="dialog-wide">
       <div className="cal-head">
         <button className="icon-btn" aria-label="Previous month" disabled={month <= ym(first)} onClick={() => shift(-1)}><BackIcon size={20} /></button>
         <h3>{MONTHS[m - 1]} {y}</h3>
