@@ -9,6 +9,20 @@ from lib.wiki import batches, get_json, save, sparql
 
 POOL = int(os.environ.get("POOL", "2500"))
 BANDS = [(150, 1000), (100, 150), (85, 100), (70, 85), (60, 70), (50, 60)]
+# Extra pool of recent, mainstream people (born 1950+), ranked by coverage, on top of POOL.
+MODERN = int(os.environ.get("MODERN", "0"))
+MODERN_MIN_SL = int(os.environ.get("MODERN_MIN_SL", "35"))
+
+
+def modern(skip):
+    q = f"""SELECT ?p ?sl WHERE {{
+      ?p wikibase:sitelinks ?sl . hint:Prior hint:rangeSafe true .
+      FILTER(?sl >= {MODERN_MIN_SL})
+      ?p wdt:P31 wd:Q5 ; wdt:P569 ?b ; wdt:P18 [] . FILTER(YEAR(?b) >= 1950) }}"""
+    found = {b["p"]["value"].rsplit("/", 1)[1]: int(b["sl"]["value"]) for b in sparql(q)["results"]["bindings"]}
+    ranked = [kv for kv in sorted(found.items(), key=lambda kv: -kv[1]) if kv[0] not in skip][:MODERN]
+    print(f"modern: {len(found)} found, adding {len(ranked)}")
+    return dict(ranked)
 
 
 def candidates():
@@ -69,6 +83,8 @@ def fmt_time(v):
 
 def main():
     fame = candidates()
+    if MODERN:
+        fame.update(modern(set(fame)))
     ents = entities(list(fame), "labels|descriptions|claims|sitelinks")
     people, place_ids = [], set()
     for qid, e in ents.items():
