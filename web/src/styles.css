@@ -181,7 +181,7 @@ button { font: inherit; color: inherit; }
 .credits { max-width: 720px; }
 .credits h2 { font-size: 1.05rem; margin-top: 24px; }
 .ad-slot:empty { display: none; }
-.foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; max-width: 1120px; width: 100%; margin: 0 auto; padding: 16px max(4vw, 16px); font: 12px var(--mono); color: var(--muted); border-top: 1px solid var(--line); }
+.foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; width: calc(100% - 2 * max(4vw, 16px)); max-width: calc(1120px - 2 * max(4vw, 16px)); margin: 0 auto; padding: 16px 0; font: 12px var(--mono); color: var(--muted); border-top: 1px solid var(--line); }
 .foot a { min-height: 44px; display: inline-flex; align-items: center; }
 
 @media (prefers-reduced-motion: reduce) {
