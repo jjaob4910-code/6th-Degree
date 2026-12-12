@@ -18,6 +18,8 @@ export function TargetHero({ target, steps, done }: { target: Person; steps: num
             {bioOpen ? "Less about them" : "More about them"}
           </button>
         )}
+      </div>
+      <div className="hero-foot">
         {target.bio && (
           <p className={`hero-bio${bioOpen ? " open" : ""}`}>
             {target.bio}
@@ -26,8 +28,6 @@ export function TargetHero({ target, steps, done }: { target: Person; steps: num
             )}
           </p>
         )}
-      </div>
-      <div className="hero-foot">
         <dl className="hero-facts">
           <div><dt>Lived</dt><dd>{lifespan(target)}</dd></div>
           {origins(target) && <div><dt>From</dt><dd>{origins(target)}</dd></div>}

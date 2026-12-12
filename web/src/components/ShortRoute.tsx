@@ -15,7 +15,7 @@ export function ShortRoute({ result }: { result: FinishResult }) {
       <p className="route-story">{routeStory(route, names, result.routeReasons)}</p>
       {common.length > 0 && (
         <div className="route-common">
-          <h3 className="cap">What they have in common</h3>
+          <h3 className="cap route-common-h">What they have in common</h3>
           <ul>{common.map((t) => <li key={t}>{t}</li>)}</ul>
         </div>
       )}

@@ -34,13 +34,18 @@ button { font: inherit; color: inherit; }
 /* Header */
 .top { display: flex; align-items: center; gap: 12px; max-width: 1120px; width: 100%; margin: 0 auto; padding: 10px max(4vw, 16px); }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; font-size: 1.05rem; letter-spacing: -.01em; min-height: 44px; }
-.issue { margin-left: auto; white-space: nowrap; text-align: right; line-height: 1.25; }
+.issue { flex: none; margin-left: auto; white-space: nowrap; text-align: right; line-height: 1.25; }
 .issue .tag { display: block; color: #4a7be0; }
-.brand span { white-space: nowrap; }
-@media (max-width: 420px) { .top:has(.tag) .brand span { display: none; } .top { gap: 6px; } .icon-btn { width: 38px; } .brand { gap: 8px; } }
+.brand { min-width: 0; }
+.brand span { white-space: nowrap; overflow: hidden; text-overflow: clip; }
+.route-common-h { text-align: center; }
 .top-actions { display: flex; }
 .icon-btn { width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: none; border-radius: 50%; cursor: pointer; color: var(--muted); }
 .icon-btn:hover { color: var(--ink); background: var(--line); }
+@media (max-width: 520px) { .top { gap: 4px; } .brand { gap: 8px; font-size: 15px; } .icon-btn { width: 36px; } }
+@media (max-width: 420px) { .top { padding-inline: 12px; } .icon-btn { width: 34px; } }
+@media (max-width: 374px) { .brand span { display: none; } }
+@media (max-width: 420px) { .top:has(.tag) .brand span { display: none; } .top { gap: 6px; } .brand { gap: 8px; } }
 
 /* Portrait: duotone halftone */
 .portrait { position: relative; overflow: hidden; background: var(--hue); isolation: isolate; }
