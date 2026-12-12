@@ -64,12 +64,12 @@ def get_json(url, params=None, data=None, cache=True, tries=6):
     raise RuntimeError(f"gave up on {url} {params}")
 
 
-def get_bytes(url, tries=5):
-    delay = 2.0
+def get_bytes(url, tries=8):
+    delay = 5.0
     for _ in range(tries):
         r = _session.get(url, timeout=90)
         if r.status_code == 429 or r.status_code >= 500:
-            time.sleep(delay)
+            time.sleep(min(float(r.headers.get("Retry-After", delay)), 120))
             delay *= 2
             continue
         r.raise_for_status()

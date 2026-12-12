@@ -7,6 +7,7 @@ from lib.wiki import OUT, batches, commons_api, get_bytes, load, save
 
 IMG_DIR = OUT / "images"
 IMG_DIR.mkdir(exist_ok=True)
+OVERRIDES = {k: v for k, v in load("../image_overrides.json").items() if not k.startswith("_")} if (OUT.parent / "image_overrides.json").exists() else {}
 
 
 def allowed(lic):
@@ -28,6 +29,12 @@ def main():
     if os.environ.get("ONLY_FINAL") and (OUT / "people.json").exists():
         keep = {p["id"] for p in load("people.json")}
         people = [p for p in people if p["id"] in keep]
+    for p in people:  # hand-checked replacements for portraits with a licence we can't use
+        if p["id"] in OVERRIDES:
+            p["imageFile"] = OVERRIDES[p["id"]]
+    prev = load("images.json") if os.environ.get("ONLY_MISSING") and (OUT / "images.json").exists() else {}
+    if prev:  # only fetch people who have no photo yet, and keep everyone else's
+        people = [p for p in people if p["id"] not in prev]
     files = {p["imageFile"]: p["id"] for p in people if p.get("imageFile")}
     images = {}
     for chunk in batches(list(files), 50):
@@ -67,6 +74,7 @@ def main():
         got += 1
     images = {k: {kk: v[kk] for kk in ("file", "author", "licence", "sourceUrl")}
               for k, v in images.items() if "file" in v}
+    images = {**prev, **images}
     save(os.environ.get("IMAGES_OUT", "images.json"), images)
     print(f"images: {got}/{len(people)} people")
 

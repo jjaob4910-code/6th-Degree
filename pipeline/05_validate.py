@@ -9,6 +9,8 @@ from lib.graph import adjacency, components
 from lib.wiki import OUT, load, save
 
 MIN_LINKS = 5
+_ov = OUT.parent / "image_overrides.json"
+OVERRIDES = {k: v for k, v in __import__("json").loads(_ov.read_text()).items() if not k.startswith("_")} if _ov.exists() else {}
 MIN_PEOPLE = int(os.environ.get("MIN_PEOPLE", "1000"))
 
 
@@ -31,7 +33,7 @@ def main():
     bad_images = []
     for pid, im in list(images.items()):
         path = OUT / "images" / im.get("file", "")
-        want = (raw.get(pid, {}).get("imageFile") or "").replace(" ", "_")
+        want = (OVERRIDES.get(pid) or raw.get(pid, {}).get("imageFile") or "").replace(" ", "_")
         got = unquote(im.get("sourceUrl", "").rsplit("File:", 1)[-1]).replace(" ", "_")
         head = path.read_bytes()[:12] if path.is_file() else b""
         is_image = head[:3] == b"\xff\xd8\xff" or head[:8] == b"\x89PNG\r\n\x1a\n" or head[:4] in (b"GIF8", b"RIFF")
