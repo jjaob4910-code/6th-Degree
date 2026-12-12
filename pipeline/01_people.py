@@ -18,11 +18,38 @@ def modern(skip):
     q = f"""SELECT ?p ?sl WHERE {{
       ?p wikibase:sitelinks ?sl . hint:Prior hint:rangeSafe true .
       FILTER(?sl >= {MODERN_MIN_SL})
-      ?p wdt:P31 wd:Q5 ; wdt:P569 ?b ; wdt:P18 [] . FILTER(YEAR(?b) >= 1950) }}"""
+      ?p wdt:P31 wd:Q5 ; wdt:P569 ?b ; wdt:P18 [] . FILTER(YEAR(?b) >= 1955)
+      FILTER NOT EXISTS {{ ?p wdt:P570 [] }} }}"""
     found = {b["p"]["value"].rsplit("/", 1)[1]: int(b["sl"]["value"]) for b in sparql(q)["results"]["bindings"]}
     ranked = [kv for kv in sorted(found.items(), key=lambda kv: -kv[1]) if kv[0] not in skip][:MODERN]
     print(f"modern: {len(found)} found, adding {len(ranked)}")
     return dict(ranked)
+
+
+# Not suitable as puzzle subjects in a light daily game.
+BLOCK_OCC = re.compile(r"terroris|criminal|murder|drug lord|serial killer|mobster|gangster|pornographic|militant", re.I)
+POLITICS = re.compile(r"politician|diplomat|monarch|ruler|military|head of state|statesperson", re.I)
+POLITICS_SHARE = float(os.environ.get("POLITICS_SHARE", "0.2"))
+
+
+def balance(people, modern_ids):
+    """Among the living additions: drop unsuitable people, cap politics at about a fifth."""
+    keep, mod = [], []
+    for p in people:
+        (mod if p["id"] in modern_ids else keep).append(p)
+    mod = [p for p in mod if not BLOCK_OCC.search(p["occupation"] or "")
+           and not BLOCK_OCC.search(p["description"] or "")]
+    mod.sort(key=lambda p: -p["fame"])
+    cap = int(len(mod) * POLITICS_SHARE)
+    out, pol = [], 0
+    for p in mod:
+        if POLITICS.search((p["occupation"] or "") + " " + (p["description"] or "")):
+            if pol >= cap:
+                continue
+            pol += 1
+        out.append(p)
+    print(f"living additions kept {len(out)} (politics {pol})")
+    return keep + out
 
 
 def candidates():
@@ -83,8 +110,11 @@ def fmt_time(v):
 
 def main():
     fame = candidates()
+    modern_ids = set()
     if MODERN:
-        fame.update(modern(set(fame)))
+        extra = modern(set(fame))
+        modern_ids = set(extra)
+        fame.update(extra)
     ents = entities(list(fame), "labels|descriptions|claims|sitelinks")
     people, place_ids = [], set()
     for qid, e in ents.items():
@@ -113,6 +143,7 @@ def main():
         p["birthplace"] = labels.get(p.pop("birthplaceId"))
         p["country"] = labels.get(p.pop("countryId"))
         p["occupation"] = labels.get(p.pop("occupationId"))
+    people = balance(people, modern_ids)
     people.sort(key=lambda p: -p["fame"])
     save("people_raw.json", people)
     print(f"saved {len(people)} people")

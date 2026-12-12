@@ -52,7 +52,7 @@ def get_json(url, params=None, data=None, cache=True, tries=6):
             return None
         if r.status_code == 429 or r.status_code >= 500:
             wait = float(r.headers.get("Retry-After", delay))
-            time.sleep(min(wait, 120))
+            time.sleep(min(wait, 120 if tries > 2 else 5))
             delay *= 2
             continue
         r.raise_for_status()
@@ -96,9 +96,19 @@ def wp_api(params):
     return get_json("https://en.wikipedia.org/w/api.php", params=p)
 
 
+_commons_off = [0.0]
+
+
 def commons_api(params):
+    """Commons first; when it rate-limits us, English Wikipedia's API serves the same
+    Commons file data (licence, author, thumbnail) for 10 minutes before trying again."""
     p = {"format": "json", "formatversion": "2", **params}
-    return get_json("https://commons.wikimedia.org/w/api.php", params=p)
+    if time.time() >= _commons_off[0]:
+        try:
+            return get_json("https://commons.wikimedia.org/w/api.php", params=p, tries=2)
+        except RuntimeError:
+            _commons_off[0] = time.time() + 600
+    return get_json("https://en.wikipedia.org/w/api.php", params=p)
 
 
 def load(name):
