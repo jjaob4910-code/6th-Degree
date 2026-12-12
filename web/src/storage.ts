@@ -1,5 +1,5 @@
 // Browser-only persistence: player id, today's game in progress, streak and history.
-const K = { player: "sd.player", game: "sd.game", history: "sd.history", seen: "sd.seenHelp" };
+const K = { player: "sd.player", game: "sd.game", history: "sd.history", seen: "sd.seenHelp", archive: "sd.archive", archiveGames: "sd.archiveGames" };
 
 export type HistoryEntry = { date: string; number: number; solved: boolean; steps: number; shortest: number };
 export type SavedGame = { date: string; path: string[]; stack: string[]; startedAt: number; finished?: boolean };
@@ -42,3 +42,26 @@ function dayDiff(a: string, b: string) {
 }
 export const seenHelp = () => read(K.seen, false);
 export const markHelpSeen = () => write(K.seen, true);
+
+// Archive: past puzzles replayed later. Kept apart from the daily history so they never
+// change the streak, which counts days solved on the day.
+export type ArchiveResult = { solved: boolean; steps: number };
+export const archiveResults = () => read<Record<string, ArchiveResult>>(K.archive, {});
+export function addArchiveResult(date: string, r: ArchiveResult) {
+  write(K.archive, { ...archiveResults(), [date]: r });
+}
+const archiveGames = () => read<Record<string, SavedGame>>(K.archiveGames, {});
+export const loadArchiveGame = (date: string) => archiveGames()[date] ?? null;
+export function saveArchiveGame(g: SavedGame) {
+  write(K.archiveGames, { ...archiveGames(), [g.date]: g });
+}
+/** Status of every day the player has touched: daily results first, then archive replays. */
+export function dayStatus(): Record<string, "solved" | "failed" | "started"> {
+  const out: Record<string, "solved" | "failed" | "started"> = {};
+  for (const [d, g] of Object.entries(archiveGames())) if (!g.finished) out[d] = "started";
+  const daily = read<SavedGame | null>(K.game, null);
+  if (daily && !daily.finished) out[daily.date] = "started";
+  for (const [d, r] of Object.entries(archiveResults())) out[d] = r.solved ? "solved" : "failed";
+  for (const h of history()) out[h.date] = h.solved ? "solved" : "failed";
+  return out;
+}

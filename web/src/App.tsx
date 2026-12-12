@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { MAX_STEPS, type Card, type FinishResult, type Person } from "../../shared/game";
 import { ShortRoute } from "./components/ShortRoute";
-import { source, type PersonView, type Today } from "./api";
+import { localDateISO, source, type PersonView, type Today } from "./api";
+import { ArchiveDialog } from "./components/ArchiveDialog";
 import { FlipCard } from "./components/FlipCard";
 import { HereStrip } from "./components/HereStrip";
 import { RouteLine, type Node } from "./components/RouteLine";
@@ -12,10 +13,10 @@ import { EndScreen } from "./components/EndScreen";
 import { HowToPlay } from "./components/HowToPlay";
 import { MoveFeedback, type Grade } from "./components/MoveFeedback";
 import { StatsDialog } from "./components/StatsDialog";
-import { BackIcon, ChartIcon, HelpIcon, Logo } from "./icons";
-import { addHistory, loadGame, markHelpSeen, playerId, saveGame, seenHelp, type SavedGame } from "./storage";
+import { BackIcon, CalendarIcon, ChartIcon, HelpIcon, Logo } from "./icons";
+import { addArchiveResult, addHistory, loadArchiveGame, loadGame, saveArchiveGame, markHelpSeen, playerId, saveGame, seenHelp, type SavedGame } from "./storage";
 
-type Dialogs = "help" | "stats" | null;
+type Dialogs = "help" | "stats" | "archive" | null;
 
 export default function App() {
   const [route, setRoute] = useState(location.hash);
@@ -30,8 +31,8 @@ export default function App() {
   const names = useRef(new Map<string, string>());
   const info = useRef(new Map<string, Node>());
   const [flipped, setFlipped] = useState<string | null>(null);
-  // Test mode: play random puzzles back to back. Not counted in streak or history.
-  const [practice, setPractice] = useState<number | null>(null);
+  // Archive: a past day being replayed. Saved apart from the daily game; never counts to the streak.
+  const [archive, setArchive] = useState<string | null>(null);
   const views = useRef(new Map<string, PersonView>());
 
   useEffect(() => {
@@ -43,11 +44,11 @@ export default function App() {
   const load = useCallback(() => {
     setError(null);
     lastDist.current = undefined; graded.current = true; setFeedback(null); setResult(null); setView(null); setReviewing(false); setFlipped(null); views.current.clear();
-    source.today(practice ?? undefined).then((t) => {
+    source.today(archive ?? undefined).then((t) => {
       setToday(t);
       names.current.set(t.start.id, t.start.name).set(t.target.id, t.target.name);
       info.current.set(t.start.id, t.start).set(t.target.id, t.target);
-      const prev = practice != null ? null : loadGame(t.date);
+      const prev = archive != null ? loadArchiveGame(t.date) : loadGame(t.date);
       // A save from an older data build can name a different start: start fresh then.
       const saved = prev?.path[0] === t.start.id && prev.stack[0] === t.start.id ? prev : null;
       const g = saved ?? { date: t.date, path: [t.start.id], stack: [t.start.id], startedAt: Date.now() };
@@ -55,7 +56,7 @@ export default function App() {
       if (saved?.finished) finish(t, g);
     }).catch((e) => setError(e.message));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [practice]);
+  }, [archive]);
   useEffect(load, [load]);
 
   const current = game?.stack[game.stack.length - 1];
@@ -90,20 +91,28 @@ export default function App() {
 
   function finish(t: Today, g: SavedGame) {
     const fin = { ...g, finished: true };
-    if (practice == null) saveGame(fin);
+    save(fin);
     source.finish({ date: t.date, playerId: playerId(), path: g.path, seconds: Math.round((Date.now() - g.startedAt) / 1000) })
       .then((r) => {
         r.shortestRoute.forEach((id) => names.current.set(id, r.routeNames[id]));
         setResult(r);
-        if (practice == null) addHistory({ date: t.date, number: t.number, solved: r.solved, steps: r.steps, shortest: r.shortest });
+        if (archive != null) addArchiveResult(t.date, { solved: r.solved, steps: r.steps });
+        else addHistory({ date: t.date, number: t.number, solved: r.solved, steps: r.steps, shortest: r.shortest });
       })
       .catch((e) => setError(e.message));
+  }
+
+  const save = (g: SavedGame) => (archive != null ? saveArchiveGame(g) : saveGame(g));
+  function openDay(date: string) {
+    setDialog(null);
+    setArchive(date === localDateISO() ? null : date);
+    window.scrollTo({ top: 0 });
   }
 
   function move(next: SavedGame) {
     graded.current = false;
     setGame(next);
-    if (practice == null) saveGame(next);
+    save(next);
     setFlipped(null);
     const last = next.stack[next.stack.length - 1];
     const ending = !!today && (last === today.target.id || next.path.length - 1 >= MAX_STEPS);
@@ -148,9 +157,10 @@ export default function App() {
     <div className="app">
       <header className="top">
         <a className="brand" href="#" aria-label="The Sixth Degree home"><Logo /><span>The Sixth Degree</span></a>
-        {today && <span className="cap issue">{practice != null ? "Test mode" : `No. ${today.number}`}</span>}
+        {today && <span className="cap issue">{archive != null && <span className="tag">Archive</span>}No. {today.number}</span>}
         <div className="top-actions">
           <button className="icon-btn" aria-label="How to play" onClick={() => setDialog("help")}><HelpIcon /></button>
+          <button className="icon-btn" aria-label="Archive" onClick={() => setDialog("archive")}><CalendarIcon /></button>
           <button className="icon-btn" aria-label="Your record" onClick={() => setDialog("stats")}><ChartIcon /></button>
         </div>
       </header>
@@ -170,7 +180,7 @@ export default function App() {
               reached={current === today.target.id} />
             {done && !reviewing ? (
               result ? <EndScreen number={today.number} result={result} start={today.start} target={today.target} path={game.path} onReview={() => setReviewing(true)}
-                onAnother={() => { setPractice((p) => { let n; do { n = Math.floor(Math.random() * 1e6); } while (n === p); return n; }); window.scrollTo({ top: 0 }); }} practice={practice != null} /> : <p className="loading">Checking your route...</p>
+                onArchive={() => setDialog("archive")} onToday={archive != null ? () => openDay(localDateISO()) : undefined} archive={archive != null} /> : <p className="loading">Checking your route...</p>
             ) : done ? (
               <section className="end">
                 <h2 className="cap">The shortest route</h2>
@@ -214,6 +224,7 @@ export default function App() {
       {feedback && <MoveFeedback key={feedback.key} grade={feedback.grade} person={feedback.person} onDone={() => setFeedback(null)} />}
       {dialog === "help" && <HowToPlay onClose={closeHelp} />}
       {dialog === "stats" && <StatsDialog onClose={closeStats} />}
+      {dialog === "archive" && <ArchiveDialog current={today?.date ?? localDateISO()} onPick={openDay} onClose={closeStats} />}
     </div>
   );
 }

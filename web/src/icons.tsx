@@ -12,6 +12,7 @@ export const ArrowIcon = ({ size }: P) => <svg {...base(size)}><path d="M5 12h14
 export const ShareIcon = ({ size }: P) => <svg {...base(size)}><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13" /></svg>;
 export const DownloadIcon = ({ size }: P) => <svg {...base(size)}><path d="M12 3v12M7 10l5 5 5-5M4 20h16" /></svg>;
 export const CopyIcon = ({ size }: P) => <svg {...base(size)}><rect x="9" y="9" width="11" height="11" rx="1.5" /><path d="M5 15V5a1 1 0 0 1 1-1h10" /></svg>;
+export const CalendarIcon = ({ size }: P) => <svg {...base(size)}><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /></svg>;
 export const MoreIcon = ({ size }: P) => <svg {...base(size)}><circle cx="5" cy="12" r="1" /><circle cx="12" cy="12" r="1" /><circle cx="19" cy="12" r="1" /></svg>;
 export const Logo = () => (
   <svg width="46" height="24" viewBox="0 0 46 24" aria-hidden="true" fill="none" strokeWidth="3.4" strokeLinecap="round">

@@ -4,13 +4,16 @@ import {
   type Card, type FinishResult, type Graph, type Link, type Person, type Puzzle,
 } from "../../shared/game";
 
+export type ArchiveDay = { date: string; number: number };
 export type Today = { date: string; number: number; start: Person; target: Person };
 /** dist: moves from this person to the target, used for the move feedback. */
 export type PersonView = { person: Person; cards: Card[]; dist?: number };
 
 export interface DataSource {
-  /** practice: index of a puzzle to play in test mode instead of today's. */
-  today(practice?: number): Promise<Today>;
+  /** date: a past day to replay from the archive; today's puzzle when left out. */
+  today(date?: string): Promise<Today>;
+  /** Every puzzle up to and including today, oldest first. */
+  archive(): Promise<ArchiveDay[]>;
   person(id: string, date: string): Promise<PersonView>;
   finish(body: { date: string; playerId: string; path: string[]; seconds: number }): Promise<FinishResult>;
 }
@@ -67,11 +70,17 @@ class LocalSource implements DataSource {
     return d;
   }
 
-  async today(practice?: number) {
+  async today(day?: string) {
     const { people, puzzles } = await this.load();
-    const p = practice != null ? puzzles[practice % puzzles.length] : this.puzzleFor(puzzles, localDateISO());
+    const p = this.puzzleFor(puzzles, day && day <= localDateISO() ? day : localDateISO());
     const date = p.date;
     return { date, number: p.number, start: people.get(p.start)!, target: people.get(p.target)! };
+  }
+
+  async archive() {
+    const { puzzles } = await this.load();
+    const today = localDateISO();
+    return puzzles.filter((p) => p.date <= today).map((p) => ({ date: p.date, number: p.number }));
   }
 
   async person(id: string, date: string) {
@@ -111,7 +120,8 @@ class ApiSource implements DataSource {
     }
     return r.json();
   }
-  today() { return this.call<Today>(`/api/today?date=${localDateISO()}`); } // test mode is local-only
+  today(date?: string) { return this.call<Today>(`/api/today?date=${date ?? localDateISO()}`); }
+  archive() { return this.call<ArchiveDay[]>(`/api/archive?date=${localDateISO()}`); }
   person(id: string, date: string) {
     return this.call<PersonView>(`/api/person/${encodeURIComponent(id)}?date=${date}`);
   }

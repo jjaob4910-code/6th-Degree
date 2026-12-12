@@ -20,8 +20,8 @@ function useCountdown() {
   return t;
 }
 
-export function EndScreen({ number, result, onReview, onAnother, practice, start, target, path }: {
-  number: number; result: FinishResult; onReview?: () => void; onAnother?: () => void; practice?: boolean;
+export function EndScreen({ number, result, onReview, onArchive, onToday, archive, start, target, path }: {
+  number: number; result: FinishResult; onReview?: () => void; onArchive?: () => void; onToday?: () => void; archive?: boolean;
   start: Person; target: Person; path: string[];
 }) {
   const countdown = useCountdown();
@@ -32,11 +32,11 @@ export function EndScreen({ number, result, onReview, onAnother, practice, start
   const [cardErr, setCardErr] = useState(false);
   useEffect(() => {
     let url = "";
-    drawCard({ number, start, target, result, path, practice })
+    drawCard({ number, start, target, result, path })
       .then((blob) => { url = URL.createObjectURL(blob); setCard({ blob, url }); })
       .catch(() => setCardErr(true));
     return () => { if (url) URL.revokeObjectURL(url); };
-  }, [number, start, target, result, path, practice]);
+  }, [number, start, target, result, path]);
   const fileName = `sixth-degree-${number}.png`;
   const file = card ? new File([card.blob], fileName, { type: "image/png" }) : null;
   const canShareFile = !!file && !!navigator.canShare?.({ files: [file] });
@@ -115,10 +115,11 @@ export function EndScreen({ number, result, onReview, onAnother, practice, start
       )}
       <div className="end-actions">
         {onReview && <button className="btn" onClick={onReview}>See the shortest route</button>}
-        {onAnother && <button className="btn" onClick={onAnother}>Play another puzzle</button>}
+        {onArchive && <button className="btn" onClick={onArchive}>Play Archive</button>}
+        {onToday && <button className="btn" onClick={onToday}>Back to today</button>}
       </div>
-      {practice
-        ? <p className="countdown">Test mode: this game is not counted in your streak.</p>
+      {archive
+        ? <p className="countdown">Archive game: not counted in your streak.</p>
         : <p className="countdown">Next puzzle in <time>{countdown}</time></p>}
     </section>
   );

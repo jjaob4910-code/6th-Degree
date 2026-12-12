@@ -35,11 +35,11 @@ const bad = (error: string, status = 400) => json({ error }, status);
 
 const DATE_RE = /^\d{4}-\d\d-\d\d$/;
 const todayUTC = () => new Date().toISOString().slice(0, 10);
-// Players use their local date; accept anything within a day of UTC.
+// Players use their local date, and can replay past days from the archive:
+// accept any date up to a day ahead of UTC, never later (no peeking at future puzzles).
 function validDate(d: string | null): d is string {
   if (!d || !DATE_RE.test(d)) return false;
-  const diff = Math.abs(Date.parse(d) - Date.parse(todayUTC())) / 86400000;
-  return diff <= 1;
+  return (Date.parse(d) - Date.parse(todayUTC())) / 86400000 <= 1;
 }
 
 async function puzzleFor(env: Env, date: string): Promise<Puzzle | null> {
@@ -74,6 +74,12 @@ async function handle(req: Request, env: Env, ctx: ExecutionContext): Promise<Re
     const obj = await env.IMAGES.get(key);
     if (!obj) return bad("Not found", 404);
     return new Response(obj.body, { headers: { "content-type": "image/jpeg", "cache-control": "public, max-age=2592000, immutable" } });
+  }
+
+  if (path === "/api/archive" && req.method === "GET") {
+    const upTo = validDate(url.searchParams.get("date")) ? url.searchParams.get("date")! : todayUTC();
+    const { results } = await env.DB.prepare("SELECT date, number FROM puzzles WHERE date <= ? ORDER BY date").bind(upTo).all<{ date: string; number: number }>();
+    return json(results, 200, { "cache-control": "no-store" });
   }
 
   if (path === "/api/today" && req.method === "GET") {
