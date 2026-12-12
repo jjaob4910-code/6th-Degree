@@ -453,3 +453,10 @@ span.admin-face { background: var(--line); }
 @keyframes splash-draw { 0% { stroke-dashoffset: 40; } 45%, 70% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -40; } }
 @keyframes splash-pulse { 0%, 100% { transform: scale(.6); opacity: .4; } 50% { transform: scale(1); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .splash-logo path { animation: none; stroke-dashoffset: 0; } .splash-dots i { animation: none; opacity: 1; transform: none; } }
+@media (max-width: 380px) {
+  .top { gap: 4px; padding-inline: 12px; }
+  .icon-btn { width: 34px; }
+  .brand { gap: 6px; font-size: .95rem; }
+  .brand svg { width: 38px; }
+  .issue { font-size: 11px; }
+}

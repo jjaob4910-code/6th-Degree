@@ -3,6 +3,7 @@ import { MAX_STEPS, type Card, type FinishResult, type Person } from "../../shar
 import { ShortRoute } from "./components/ShortRoute";
 import { localDateISO, source, type PersonView, type Today } from "./api";
 import { recordResult } from "./cloud";
+import { play, setSoundOn, soundOn } from "./sound";
 import { Splash } from "./components/Splash";
 import { dmy } from "./dates";
 import { Admin } from "./components/Admin";
@@ -17,7 +18,7 @@ import { EndScreen } from "./components/EndScreen";
 import { HowToPlay } from "./components/HowToPlay";
 import { MoveFeedback, type Grade } from "./components/MoveFeedback";
 import { StatsDialog } from "./components/StatsDialog";
-import { BackIcon, CalendarIcon, ChartIcon, HelpIcon, Logo } from "./icons";
+import { BackIcon, CalendarIcon, SoundOffIcon, SoundOnIcon, ChartIcon, HelpIcon, Logo } from "./icons";
 import { addArchiveResult, addHistory, loadArchiveGame, loadGame, saveArchiveGame, markHelpSeen, playerId, saveGame, seenHelp, type SavedGame } from "./storage";
 
 type Dialogs = "help" | "stats" | "archive" | null;
@@ -37,6 +38,7 @@ export default function App() {
   const [flipped, setFlipped] = useState<string | null>(null);
   // Archive: a past day being replayed. Saved apart from the daily game; never counts to the streak.
   const [archive, setArchive] = useState<string | null>(null);
+  const [sound, setSound] = useState(soundOn);
   const views = useRef(new Map<string, PersonView>());
 
   useEffect(() => {
@@ -98,7 +100,9 @@ export default function App() {
     lastDist.current = v.dist;
     if (graded.current || before == null || v.dist == null) { graded.current = true; return; }
     graded.current = true;
-    setFeedback({ key: Date.now(), grade: v.dist < before ? "perfect" : v.dist === before ? "okay" : "bad", person: v.person });
+    const g = v.dist < before ? "perfect" : v.dist === before ? "okay" : "bad";
+    play(g);
+    setFeedback({ key: Date.now(), grade: g, person: v.person });
   }
 
   function finish(t: Today, g: SavedGame) {
@@ -144,7 +148,10 @@ export default function App() {
     const route = document.querySelector(".here") ?? document.querySelector(".route");
     if (!ending && route && window.matchMedia("(max-width: 759px)").matches) route.scrollIntoView({ block: "start" });
     else window.scrollTo({ top: 0 });
-    if (ending && today) finish(today, next);
+    if (ending && today) {
+      play(last === today.target.id ? "solved" : "failed");
+      finish(today, next);
+    }
   }
   const pick = (id: string) => game && !done && move({ ...game, path: [...game.path, id], stack: [...game.stack, id] });
   const back = () => {
@@ -184,6 +191,10 @@ export default function App() {
         <a className="brand" href="#" aria-label="The Sixth Degree, go to today's puzzle" onClick={goToday}><Logo /><span>The Sixth Degree</span></a>
         {today && <span className="cap issue">{archive != null && <span className="tag" title={dmy(today.date)}>Archive</span>}No. {today.number}</span>}
         <div className="top-actions">
+          <button className="icon-btn" aria-label={sound ? "Sound on. Turn sound off" : "Sound off. Turn sound on"} aria-pressed={sound}
+            onClick={() => { const on = !sound; setSoundOn(on); setSound(on); if (on) play("perfect", true); }}>
+            {sound ? <SoundOnIcon /> : <SoundOffIcon />}
+          </button>
           <button className="icon-btn" aria-label="How to play" onClick={() => setDialog("help")}><HelpIcon /></button>
           <button className="icon-btn" aria-label="Archive" onClick={() => setDialog("archive")}><CalendarIcon /></button>
           <button className="icon-btn" aria-label="Your record" onClick={() => setDialog("stats")}><ChartIcon /></button>

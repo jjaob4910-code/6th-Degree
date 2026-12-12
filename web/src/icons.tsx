@@ -13,6 +13,8 @@ export const ShareIcon = ({ size }: P) => <svg {...base(size)}><path d="M4 12v7a
 export const DownloadIcon = ({ size }: P) => <svg {...base(size)}><path d="M12 3v12M7 10l5 5 5-5M4 20h16" /></svg>;
 export const CopyIcon = ({ size }: P) => <svg {...base(size)}><rect x="9" y="9" width="11" height="11" rx="1.5" /><path d="M5 15V5a1 1 0 0 1 1-1h10" /></svg>;
 export const CalendarIcon = ({ size }: P) => <svg {...base(size)}><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /></svg>;
+export const SoundOnIcon = ({ size }: P) => <svg {...base(size)}><path d="M4 9v6h4l5 4V5L8 9H4z" /><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" /></svg>;
+export const SoundOffIcon = ({ size }: P) => <svg {...base(size)}><path d="M4 9v6h4l5 4V5L8 9H4z" /><path d="M17 9l5 6M22 9l-5 6" /></svg>;
 export const MoreIcon = ({ size }: P) => <svg {...base(size)}><circle cx="5" cy="12" r="1" /><circle cx="12" cy="12" r="1" /><circle cx="19" cy="12" r="1" /></svg>;
 export const Logo = () => (
   <svg width="46" height="24" viewBox="0 0 46 24" aria-hidden="true" fill="none" strokeWidth="3.4" strokeLinecap="round">
