@@ -49,8 +49,8 @@ export const toCard = (p: Person, reason: string): Card => ({
   born: p.born, died: p.died, birthplace: p.birthplace, country: p.country,
 });
 
-export type RoutePerson = { knownFor: string; born: string; died?: string; country?: string; wikiTitle?: string };
-export const routePerson = (p: Person): RoutePerson => ({ knownFor: p.knownFor, born: p.born, died: p.died, country: p.country, wikiTitle: p.wikiTitle });
+export type RoutePerson = { image?: Image; knownFor: string; born: string; died?: string; country?: string; wikiTitle?: string };
+export const routePerson = (p: Person): RoutePerson => ({ image: p.image, knownFor: p.knownFor, born: p.born, died: p.died, country: p.country, wikiTitle: p.wikiTitle });
 
 export type Stats = { players: number; solvedPct: number; avgSteps: number | null };
 

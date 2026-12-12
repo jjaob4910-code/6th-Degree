@@ -211,10 +211,11 @@ button { font: inherit; color: inherit; }
 @media (min-width: 760px) { .bio-toggle { display: none; } }
 
 /* Shortest route review */
-.short-route { list-style: none; margin: 10px auto 20px; padding: 0 0 0 8px; text-align: left; max-width: 420px; }
+.short-route { list-style: none; margin: 10px auto 20px; padding: 0 0 0 34px; text-align: left; max-width: 420px; }
 .short-route li { display: flex; flex-direction: column; align-items: flex-start; padding-left: 18px; border-left: 2px solid var(--line); }
-.short-route .short-name { font: 600 20px/1.2 var(--sans); padding: 4px 0; position: relative; }
-.short-route .short-name::before { content: ""; position: absolute; left: -25px; top: 11px; width: 12px; height: 12px; border-radius: 50%; background: var(--ink); }
+.short-route .short-name { font: 600 20px/1.2 var(--sans); padding: 4px 0; position: relative; display: flex; align-items: center; gap: 12px; margin-left: -45px; }
+.short-route .short-face { width: 52px; height: 52px; border-radius: 50%; overflow: hidden; flex: none; border: 3px solid var(--bg); box-shadow: 0 0 0 1px rgba(0,0,0,.12); }
+.short-route .short-face img { width: 100%; height: 100%; object-fit: cover; }
 .short-route .short-reason { font: 500 12px/1.4 var(--mono); text-transform: uppercase; color: var(--muted); padding: 8px 0 2px; }
 
 /* Share card */
@@ -288,7 +289,7 @@ a.btn { text-decoration: none; color: inherit; }
 .route-common ul { margin: 6px 0 0; padding-left: 18px; }
 .route-common li { margin: 2px 0; }
 .route-how-h { margin: 6px 0 4px; }
-.short-link { display: grid; gap: 4px; margin: 2px 0 8px; }
+.short-link { display: grid; gap: 4px; margin: 2px 0 8px; padding-left: 19px; }
 .short-why { margin: 0; font-size: 14px; line-height: 1.45; color: var(--ink); max-width: 52ch; }
 .short-why p { margin: 0; font-style: italic; }
 .short-why cite { display: block; font: 11px/1.4 var(--mono); font-style: normal; color: var(--muted); margin-top: 3px; }

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { linkFacts, routeCommon, routeStory, type FinishResult } from "../../../shared/game";
+import { Portrait } from "./Portrait";
 import { loadWhy, whyKey, type Why } from "../why";
 
 const wikiUrl = (title: string) => `https://en.wikipedia.org/wiki/${encodeURIComponent(title.replace(/ /g, "_"))}`;
@@ -39,7 +40,7 @@ export function ShortRoute({ result }: { result: FinishResult }) {
                   )}
                 </div>
               )}
-              <span className="short-name">{names[id]}</span>
+              <span className="short-name"><Portrait id={id} name={names[id]} image={people[id]?.image} className="short-face" />{names[id]}</span>
             </li>
           );
         })}
